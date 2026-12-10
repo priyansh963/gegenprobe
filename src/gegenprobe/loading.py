@@ -149,6 +149,9 @@ def _read_html(path: Path) -> list[str]:
         tag.clear()
         if title:
             tag.append(f"{HEADING_MARK}{tag.name[1]}{title}")
+    for table in soup.find_all("table"):
+        if not table.find("table"):  # layout tables that hold other tables stay as they are
+            _replace_table(table)
     for cell in soup.find_all(["td", "th"]):
         if cell.find_next_sibling(["td", "th"]):
             cell.append(" | ")
@@ -158,11 +161,65 @@ def _read_html(path: Path) -> list[str]:
     return _paragraphs(soup.get_text())
 
 
+def _table_rows(rows: list[list[str]], marked: bool, merged: bool) -> list[str]:
+    """Write each row as text, naming each value after its column where that is safe.
+
+    The first row counts as the column headings if the file marks it so, or if the
+    table has at least three columns. Tables with merged cells are not labelled.
+    """
+    plain = [" | ".join(row) for row in rows]
+    if len(rows) < 2 or merged or not (marked or len(rows[0]) >= 3):
+        return plain
+    headings = [cell.rstrip(":").strip() for cell in rows[0]]
+    written, odd_width = [], False
+    for row, unchanged in zip(rows[1:], plain[1:]):
+        if len(row) != len(headings):
+            written.append(unchanged)
+            odd_width = True
+            continue
+        written.append(
+            " | ".join(f"{name}: {value}" if name else value
+                       for name, value in zip(headings, row) if value)
+        )
+    # Keep the heading row if some row could not be matched to it.
+    return [plain[0], *written] if odd_width else written
+
+
+def _replace_table(table) -> None:
+    rows, marked, merged = [], False, False
+    for tr in table.find_all("tr"):
+        cells = tr.find_all(["td", "th"], recursive=False)
+        if not cells:
+            continue
+        if not rows:
+            marked = tr.parent.name == "thead" or all(c.name == "th" for c in cells)
+        merged = merged or any(c.get(a, "1") != "1" for c in cells for a in ("colspan", "rowspan"))
+        for cell in cells:
+            for inner in cell.find_all(BLOCK_TAGS):  # keep one row on one line
+                inner.insert_before(" ")
+                inner.unwrap()
+        rows.append([" ".join(c.get_text().replace(HEADING_MARK, "").split()) for c in cells])
+    caption = table.find("caption")
+    lines = [caption.get_text()] if caption else []
+    lines += _table_rows(rows, marked, merged)
+    table.replace_with("\n\n" + "\n\n".join(lines) + "\n\n")
+
+
+def _docx_table_rows(table: Table) -> list[str]:
+    rows = [[" ".join(cell.text.split()) for cell in row.cells] for row in table.rows]
+    if not rows:
+        return []
+    marked = bool(table.rows[0]._tr.xpath("./w:trPr/w:tblHeader"))
+    # A cell merged sideways appears twice in the same row.
+    merged = any(len({cell._tc for cell in row.cells}) < len(row.cells) for row in table.rows)
+    return _table_rows(rows, marked, merged)
+
+
 def _read_docx(path: Path) -> list[str]:
     blocks = []
     for item in docx.Document(str(path)).iter_inner_content():
         if isinstance(item, Table):
-            blocks.extend(" | ".join(cell.text for cell in row.cells) for row in item.rows)
+            blocks.extend(_docx_table_rows(item))
         else:
             blocks.append(_mark_docx_heading(item))
     return blocks
