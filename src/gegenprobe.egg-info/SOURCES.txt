@@ -1,9 +1,0 @@
-README.md
-pyproject.toml
-src/gegenprobe/__init__.py
-src/gegenprobe.egg-info/PKG-INFO
-src/gegenprobe.egg-info/SOURCES.txt
-src/gegenprobe.egg-info/dependency_links.txt
-src/gegenprobe.egg-info/requires.txt
-src/gegenprobe.egg-info/top_level.txt
-tests/test_package.py

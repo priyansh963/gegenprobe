@@ -30,10 +30,10 @@
 ### Task 1: Load documents
 **Files:** Create `src/gegenprobe/loading.py`; Test `tests/test_loading.py`. Add pypdf, python-docx, beautifulsoup4 to `pyproject.toml`.
 **Produces:** `Passage(source: str, position: int, text: str)`; `load_document(path: Path, max_bytes: int = 20_000_000) -> list[Passage]`; `LoadError(ValueError)`.
-- [ ] Tests: `.txt`, `.html`, `.docx`, `.pdf` each return the planted sentence; HTML script text is absent; a line containing `SYNTHETIC TEST` is absent; empty file, `.exe`, oversize file and text-less PDF raise `LoadError`.
-- [ ] Run `pytest tests/test_loading.py`: FAIL.
-- [ ] Implement. One passage per paragraph; chunk size becomes an experiment later.
-- [ ] Run: PASS. Commit.
+- [x] Tests: `.txt`, `.html`, `.docx`, `.pdf` each return the planted sentence; HTML script text is absent; a line containing `SYNTHETIC TEST` is absent; empty file, `.exe`, oversize file and text-less PDF raise `LoadError`.
+- [x] Run `pytest tests/test_loading.py`: FAIL.
+- [x] Implement. One passage per paragraph; chunk size becomes an experiment later.
+- [x] Run: PASS. Commit.
 
 ### Task 2: Store and add incrementally
 **Files:** Create `src/gegenprobe/store.py`; Test `tests/test_store.py`.
