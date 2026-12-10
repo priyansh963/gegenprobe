@@ -22,7 +22,8 @@ CREATE TABLE IF NOT EXISTS passages (
     id INTEGER PRIMARY KEY,
     doc_id INTEGER NOT NULL REFERENCES documents (id),
     position INTEGER NOT NULL,
-    text TEXT NOT NULL
+    text TEXT NOT NULL,
+    heading TEXT NOT NULL DEFAULT ''
 );
 """
 
@@ -61,17 +62,17 @@ class Store:
                 (path.name, sha256, origin),
             ).lastrowid
             self._db.executemany(
-                "INSERT INTO passages (doc_id, position, text) VALUES (?, ?, ?)",
-                [(doc_id, p.position, p.text) for p in passages],
+                "INSERT INTO passages (doc_id, position, text, heading) VALUES (?, ?, ?, ?)",
+                [(doc_id, p.position, p.text, p.heading) for p in passages],
             )
         return AddResult(doc_id, True)
 
     def passages(self) -> list[tuple[int, Passage]]:
         rows = self._db.execute(
-            "SELECT p.id, d.name, p.position, p.text FROM passages p "
+            "SELECT p.id, d.name, p.position, p.text, p.heading FROM passages p "
             "JOIN documents d ON d.id = p.doc_id ORDER BY p.id"
         )
-        return [(pid, Passage(name, position, text)) for pid, name, position, text in rows]
+        return [(pid, Passage(*fields)) for pid, *fields in rows]
 
     def origin(self, doc_id: int) -> Origin:
         row = self._db.execute(

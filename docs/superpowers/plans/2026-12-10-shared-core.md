@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Load documents, add them incrementally, spot copies, search them two ways, label trust and score retrieval, for either domain.
+**Goal:** Load documents, add them incrementally, spot copies, search them two ways, label trust and score retrieval, for the patient records domain.
 
 **Architecture:** Documents become passages stored in SQLite. Search methods read passages and return ranked ids. Trust labels are plain rules outside any model.
 
 **Tech Stack:** Python 3.10+, SQLite (standard library), pypdf, python-docx, beautifulsoup4, sentence-transformers, pytest.
 
-**Spec:** https://claude.ai/artifact/9M1A5NvYAgebZLYSomMxTB (finance design). Patient records: https://claude.ai/artifact/BTUyzPxSwAzP8fi3U76cxA
+**Spec:** https://claude.ai/artifact/BTUyzPxSwAzP8fi3U76cxA (patient records; approved by the professor on 2026-12-10). The finance design is not being built.
 
 ## Global Constraints
 - Everything runs locally on a MacBook Air M5, 24 GB.
