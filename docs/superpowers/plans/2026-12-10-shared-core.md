@@ -73,3 +73,20 @@ IDF is `ln(1 + (N - df + 0.5) / (df + 0.5))`, so it is never negative.
 - [ ] Tests: ranked `[3,1,2]`, relevant `{1}`: recall@1 = 0, recall@2 = 1, MRR = 0.5, nDCG@3 = `1/log2(3)`.
 - [ ] FAIL, implement, PASS, commit.
 - [ ] Run BM25, three embedding models and fusion on tuning questions once the data exists.
+
+---
+
+## Decided for later: status classifier with context (not built yet)
+
+Decision (Priyansh, 2026-12-10): leave nested TXT/PDF headings as they are in the loader and let a
+BERT-family classifier read the neighbouring lines. Hypothesis until measured.
+
+Inputs to compare:
+1. sentence only (baseline)
+2. heading + sentence
+3. 1 previous passage + heading + sentence
+4. 3 previous passages + heading + sentence
+
+Also compare against medSpaCy rules and a ready-made assertion model (licence to be checked).
+Training and test data must include nested headings such as `Ruled out:` / `Cardiac:` / `Infarction`.
+Fallback if it fails: nest consecutive headings in `loading.py`.
