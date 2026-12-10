@@ -39,8 +39,8 @@
 **Files:** Create `src/gegenprobe/store.py`; Test `tests/test_store.py`.
 **Consumes:** `load_document`.
 **Produces:** `Store(db_path)`; `add(path: Path, origin: Literal["official","member"]) -> AddResult(doc_id: int, added: bool)`; `passages() -> list[tuple[int, Passage]]`.
-- [ ] Tests: same bytes twice gives `added is False` and the same `doc_id`; a second file keeps earlier passage ids unchanged; a failed load leaves the count unchanged.
-- [ ] FAIL, implement with SHA-256 of the file bytes, PASS, commit.
+- [x] Tests: same bytes twice gives `added is False` and the same `doc_id`; a second file keeps earlier passage ids unchanged; a failed load leaves the count unchanged.
+- [x] FAIL, implement with SHA-256 of the file bytes, PASS, commit.
 
 ### Task 3: Near-copies and altered copies
 **Files:** Create `src/gegenprobe/duplicates.py`; Test `tests/test_duplicates.py`.
