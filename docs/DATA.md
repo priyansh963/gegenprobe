@@ -37,3 +37,11 @@ One JSON file per living patient in `data/truth/`. This is the answer key and is
 - Added allergies never name a medicine the patient was prescribed.
 - Split by patient: 24 train, 8 tune, 8 test (7/2/3 of the allergy patients).
 - First run: 5 patients have no long-term illness on the list, 4 have no listed medicine.
+
+## Documents (`scripts/make_corpus.py`, seed 7)
+- `data/corpus/Pxx/`: what the system reads. `data/key/Pxx.json`: what each sentence means; never indexed.
+- 8 dated documents per patient (PDF, DOCX, TXT, HTML), plus an undated list for every second patient.
+- Three styles (British, American, German clinic in English): drug and illness words, date order, lab units.
+- First run: 336 documents, 2054 labelled statements, all found again by the loader.
+- Planted pairs: 40 real conflict, 34 different context, 28 different dose or use, 16 cannot tell.
+- Limits: sentences come from templates; hand-checked and hand-written test letters are still to do.

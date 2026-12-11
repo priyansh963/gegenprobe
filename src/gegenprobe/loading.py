@@ -6,6 +6,7 @@ from pathlib import Path
 
 import docx
 from bs4 import BeautifulSoup
+from bs4.element import PreformattedString
 from docx.table import Table
 from pypdf import PdfReader
 
@@ -143,7 +144,10 @@ def _read_html(path: Path) -> list[str]:
         tag.decompose()
     # Line breaks inside the HTML source are only spacing.
     for string in soup.find_all(string=True):
-        string.replace_with(re.sub(r"\s+", " ", string))
+        if isinstance(string, PreformattedString):  # comments, doctype and the like are not shown
+            string.extract()
+        else:
+            string.replace_with(re.sub(r"\s+", " ", string))
     for tag in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
         title = tag.get_text().replace(HEADING_MARK, "").strip()
         tag.clear()
