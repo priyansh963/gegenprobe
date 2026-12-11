@@ -24,3 +24,16 @@ java -jar synthea-with-dependencies.jar -s 42 -cs 42 -r 20261201 -p 40 -a 30-80 
 - all patients are US-based; names carry numeric suffixes
 
 `data/` is not committed. Re-running the command with the same jar should recreate it.
+
+## Truth sheets (`scripts/make_truth.py`, seed 42)
+One JSON file per living patient in `data/truth/`. This is the answer key and is never indexed.
+
+- Kept from Synthea: a fixed list of long-term illnesses, a fixed list of medicines shortened to
+  name and dose, medicine allergies, the last two values of five measurements.
+- Left out: social findings, sensitive entries, minor injuries and infections, combination
+  products, contraceptives, anaesthetics.
+- Added and marked `"from": "added"`: medicine allergies up to 12 patients, 1-2 family history
+  entries, 2 denials and 1 suspicion per patient.
+- Added allergies never name a medicine the patient was prescribed.
+- Split by patient: 24 train, 8 tune, 8 test (7/2/3 of the allergy patients).
+- First run: 5 patients have no long-term illness on the list, 4 have no listed medicine.
