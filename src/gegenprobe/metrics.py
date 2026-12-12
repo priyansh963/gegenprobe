@@ -39,3 +39,19 @@ def paired_difference(a: list[float], b: list[float], rounds: int = 2000, seed: 
     diffs = [x - y for x, y in zip(a, b)]
     low, high = bootstrap_ci(diffs, rounds, seed)
     return sum(diffs) / len(diffs), low, high
+
+
+def classification_report(true: list[str], predicted: list[str], labels: list[str]) -> dict:
+    """Accuracy, and per label precision / recall / F1. macro_f1 weights every label equally."""
+    report = {}
+    for label in labels:
+        tp = sum(t == label and p == label for t, p in zip(true, predicted))
+        fp = sum(t != label and p == label for t, p in zip(true, predicted))
+        fn = sum(t == label and p != label for t, p in zip(true, predicted))
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+        report[label] = {"precision": precision, "recall": recall, "f1": f1, "support": tp + fn}
+    report["accuracy"] = sum(t == p for t, p in zip(true, predicted)) / len(true)
+    report["macro_f1"] = sum(report[label]["f1"] for label in labels) / len(labels)
+    return report
