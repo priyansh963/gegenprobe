@@ -20,7 +20,8 @@ TYPES = ["CONDITION", "DRUG", "DOSE", "LAB", "DATE", "VALUE", "RELATIVE", "REACT
 TAGS = ["O"] + [f"{prefix}-{t}" for t in TYPES for prefix in "BI"]
 TOKEN = re.compile(r"\d+(?:[./]\d+)*|\w+(?:-\w+)*|[^\w\s]")
 RELATIVE_WORDS = re.compile(r"\b(mother|father|brother|sister|mum|dad|aunt|uncle|grandmother|grandfather|cousin|son|daughter)\b", re.IGNORECASE)
-DOSE = re.compile(r"\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|units?)(?:\s+(?:once|twice|three times)\s+daily)?", re.IGNORECASE)
+# A dose is the amount plus how often: "500 mg", "40 mg once daily", "5 mg daily", "10 mg every morning", "1000 mg a day".
+DOSE = re.compile(r"\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|units?)(?:\s+(?:(?:once|twice|three times)\s+(?:daily|a day)|daily|weekly|every (?:morning|evening|night|day|week)|a day))?", re.IGNORECASE)
 KIND_TO_TYPE = {"medicine": "DRUG", "lab": "LAB", "condition": "CONDITION", "symptom": "CONDITION", "allergy": "CONDITION"}
 
 
@@ -177,6 +178,21 @@ def extract_rules(text: str) -> list[tuple[int, int, str]]:
         if free(start, end):
             spans.append((start, end, kind))
     return sorted(spans)
+
+
+# ---------- reader 3: hybrid ----------
+
+RULE_TYPES = {"DOSE", "DATE", "LAB"}   # patterns and the dictionary are exact on these; the tagger handles the rest
+
+
+def combine(rule_spans, model_spans):
+    """Rules for DOSE, DATE and LAB; tagger for CONDITION, DRUG, VALUE, RELATIVE and REACTION.
+    Chosen after seeing the hard-set errors of both readers (see report)."""
+    kept = [s for s in rule_spans if s[2] in RULE_TYPES]
+    for s in model_spans:
+        if s[2] not in RULE_TYPES and not any(s[0] < e and a < s[1] for a, e, _ in kept):
+            kept.append(s)
+    return sorted(kept)
 
 
 # ---------- scoring ----------

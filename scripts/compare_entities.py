@@ -26,8 +26,10 @@ hard = {"texts": [t for t, _ in hard_items], "gold": [s for _, s in hard_items],
 model, tokenizer = ner_model.load(args.folder)
 out = {}
 for name, data in (("letters", letters), ("hard", hard)):
-    readers = {"rules": [entities.extract_rules(t) for t in data["texts"]],
-               "fine-tuned": ner_model.predict(model, tokenizer, data["texts"])}
+    rule_pred = [entities.extract_rules(t) for t in data["texts"]]
+    model_pred = ner_model.predict(model, tokenizer, data["texts"])
+    readers = {"rules": rule_pred, "fine-tuned": model_pred,
+               "hybrid": [entities.combine(r, m) for r, m in zip(rule_pred, model_pred)]}
     gold_rel = [entities.pair_relations(t, g, c) for t, g, c in zip(data["texts"], data["gold"], data["ctx"])]
     out[name] = {}
     print(f"\n=== {name} ({len(data['texts'])} sentences) ===")

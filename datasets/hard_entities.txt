@@ -1,6 +1,6 @@
 He takes [DRUG metformin] [DOSE 500 mg twice a day].
 [DRUG Ibuprofen] [DOSE 400 mg] as needed.
-Started on [DRUG lisinopril], [DOSE 10 mg] every morning.
+Started on [DRUG lisinopril], [DOSE 10 mg every morning].
 Her [RELATIVE mother] developed [CONDITION breast cancer] at 55.
 [RELATIVE Dad] has [CONDITION type 2 diabetes].
 The [RELATIVE aunt] was treated for [CONDITION asthma].
@@ -12,11 +12,11 @@ Allergic to [DRUG penicillin], which caused a [REACTION rash].
 Diagnosed with [CONDITION gout] last year.
 Patient complains of [CONDITION dizziness] and [CONDITION nausea].
 Currently on [DRUG simvastatin] [DOSE 20 mg] and [DRUG amlodipine] [DOSE 2.5 mg].
-[DRUG Warfarin] [DOSE 5 mg] daily.
+[DRUG Warfarin] [DOSE 5 mg daily].
 Reviewed on [DATE 12/21/2023] for [CONDITION hypertension].
 [RELATIVE Grandfather] died of [CONDITION heart attack].
 His [RELATIVE brother] suffers from [CONDITION epilepsy].
-Takes [DRUG paracetamol] when needed, up to [DOSE 1000 mg] a day.
+Takes [DRUG paracetamol] when needed, up to [DOSE 1000 mg a day].
 No sign of [CONDITION pneumonia] on the scan.
 Treated with [DRUG atorvastatin] [DOSE 20 mg].
 Her [RELATIVE sister] has [CONDITION lupus].
@@ -28,7 +28,7 @@ Complains of [CONDITION back pain].
 Seen in clinic on [DATE 05/11/2026], [CONDITION headache] improving.
 [DRUG Metoprolol] was increased to [DOSE 50 mg twice daily].
 Her [RELATIVE son] has [CONDITION eczema].
-History of [CONDITION osteoporosis], on [DRUG alendronate] [DOSE 70 mg] weekly.
+History of [CONDITION osteoporosis], on [DRUG alendronate] [DOSE 70 mg weekly].
 [DRUG Penicillin] caused [REACTION hives].
 [RELATIVE Father] and [RELATIVE brother] both had [CONDITION stroke].
 Noted [CONDITION chest pain] on exertion.

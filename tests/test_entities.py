@@ -68,3 +68,18 @@ def test_hard_entity_file_is_valid():
     for line in open(ROOT / "datasets/hard_entities.txt"):
         text, spans = E.parse_markup(line.strip())
         E.spans_to_tags(text, spans)
+
+
+def test_dose_includes_frequency_words():
+    for text, dose in [("Warfarin 5 mg daily.", "5 mg daily"), ("takes 500 mg twice a day.", "500 mg twice a day"),
+                       ("Lisinopril 10 mg every morning.", "10 mg every morning"), ("Insulin 10 units before meals.", "10 units")]:
+        found = [text[a:b] for a, b, k in E.extract_rules(text) if k == "DOSE"]
+        assert found == [dose]
+
+
+def test_hybrid_takes_dose_from_rules_and_rest_from_tagger():
+    text = "Warfarin 5 mg daily."
+    rules = [(0, 8, "DRUG"), (9, 19, "DOSE")]
+    model = [(0, 8, "DRUG"), (9, 13, "DOSE"), (14, 19, "REACTION")]
+    out = E.combine(rules, model)
+    assert (9, 19, "DOSE") in out and (0, 8, "DRUG") in out and (14, 19, "REACTION") not in out and (9, 13, "DOSE") not in out
