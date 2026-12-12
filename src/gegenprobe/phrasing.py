@@ -53,6 +53,12 @@ PATIENT = [
     ("Patient reports {c}.", "present", "current"), ("Complains of {c}.", "present", "current"),
     ("{c} at this appointment.", "present", "current"), ("{c} this morning.", "present", "current"),
     ("{c} at present.", "present", "current"), ("Examination shows {c}.", "present", "current"),
+    # present, with a negation word that belongs to the description, not to the claim
+    ("{c} not eased by painkillers.", "present", "current"), ("{c} that has not settled.", "present", "current"),
+    ("{c}, no better after a week.", "present", "current"), ("{c} with no obvious cause.", "present", "current"),
+    ("{c} not yet under control.", "present", "current"), ("{c} not linked to exertion.", "present", "current"),
+    ("{c}, not improving.", "present", "current"), ("{c} with no relief from sleep.", "present", "current"),
+    ("{c} but no fever.", "present", "current"), ("{c} despite no change in diet.", "present", "current"),
     # past, present then
     ("Remote history of {c}.", "present", "past"), ("{c} some years back.", "present", "past"),
     ("{c} at age 12.", "present", "past"), ("Episode of {c} long ago.", "present", "past"),
@@ -63,6 +69,17 @@ PATIENT = [
     # past, denied then
     ("Has never experienced {c}.", "denied", "past"), ("No earlier episodes of {c}.", "denied", "past"),
     ("No record of {c} at any time.", "denied", "past"), ("Never suffered from {c}.", "denied", "past"),
+]
+
+# Two claims in one sentence: (frame, status of {a}, status of {b}). Each gives two rows, one per target.
+COMPOUND = [
+    ("{a} was not found, although {b} was.", "denied", "present"),
+    ("{a} noted, but {b} not seen.", "present", "denied"),
+    ("Consider {a}, while {b} was not found.", "suspected", "denied"),
+    ("{a} is a possibility; {b} is established.", "suspected", "present"),
+    ("Has {a} and probable {b}.", "present", "suspected"),
+    ("{a} and {b} were not found.", "denied", "denied"),
+    ("Known {a}; {b} still to be tested for.", "present", "suspected"),
 ]
 
 RELATIVES = ["aunt", "cousin", "grandfather", "sister", "brother", "son", "daughter"]
@@ -93,6 +110,16 @@ CONTEXT = [
     ("Relatives who died", "", "present", "relative", "past"),
 ]
 
+# Abbreviated writing. The conditions are abbreviations the hard set does not use.
+ABBREV_CONCEPTS = ["AF", "COPD", "GERD", "UTI", "RA", "OA", "CHF", "TIA", "BPH", "URTI", "PE", "DVT"]
+ABBREV = [
+    ("Dx: {c}.", "present", "current"), ("Pt has {c}.", "present", "current"), ("Pt w/ {c}.", "present", "current"),
+    ("{c} on ECG.", "present", "current"), ("Known {c}, on Rx.", "present", "current"),
+    ("?{c}.", "suspected", "current"), ("Ddx: {c}.", "suspected", "current"), ("Prob {c}, awaiting labs.", "suspected", "current"),
+    ("Neg {c}.", "denied", "current"), ("No {c} on ROS.", "denied", "current"), ("Pt w/o {c}.", "denied", "current"),
+    ("{c}: neg.", "denied", "current"),
+]
+
 CONCEPTS = [
     "hypertension", "type 2 diabetes", "asthma", "anaemia", "migraine", "gout", "sleep apnea", "hypothyroidism",
     "osteoporosis", "heart failure", "kidney disease", "atrial fibrillation", "depression", "epilepsy",
@@ -112,23 +139,41 @@ def build_phrases(seed: int = 5, per_template: int = 4) -> list[dict]:
     rng = random.Random(seed)
     rows = []
 
-    def add(text, heading, lead, status, subject, time):
-        rows.append({"text": _cap(text), "heading": heading, "lead": lead, "status": status,
-                     "subject": subject, "time": time, "kind": "phrase"})
+    def add(text, heading, lead, status, subject, time, target, template=""):
+        rows.append({"text": _cap(text), "heading": heading, "lead": lead, "target": target,
+                     "status": status, "subject": subject, "time": time, "kind": "phrase", "template": template})
 
     for frame, status, time in PATIENT:
         for concept in rng.sample(CONCEPTS, per_template):
-            add(frame.format(c=concept), "", "", status, "patient", time)
+            add(frame.format(c=concept), "", "", status, "patient", time, concept, frame)
     for frame, status, time in RELATIVE:
         for concept in rng.sample(CONCEPTS, per_template):
-            add(frame.format(c=concept, r=rng.choice(RELATIVES)), "", "", status, "relative", time)
+            add(frame.format(c=concept, r=rng.choice(RELATIVES)), "", "", status, "relative", time, concept, frame)
     for heading, lead, status, subject, time in CONTEXT:
         for concept in rng.sample(CONCEPTS, per_template):
-            add(f"{concept}.", heading, lead, status, subject, time)
+            add(f"{concept}.", heading, lead, status, subject, time, concept, f"{heading}|{lead}")
+    for frame, first, second in COMPOUND:
+        for _ in range(per_template):
+            a, b = rng.sample(CONCEPTS, 2)
+            text = frame.format(a=a, b=b)
+            add(text, "", "", first, "patient", "current", a, frame)
+            add(text, "", "", second, "patient", "current", b, frame)
+    for frame, status, time in ABBREV:
+        for concept in rng.sample(ABBREV_CONCEPTS, per_template):
+            add(frame.format(c=concept), "", "", status, "patient", time, concept, frame)
     seen, unique = set(), []
     for row in rows:
-        key = (row["text"].lower(), row["heading"], row["lead"])
+        key = (row["text"].lower(), row["heading"], row["lead"], row["target"])
         if key not in seen:
             seen.add(key)
             unique.append(row)
     return unique
+
+
+def split_by_template(rows: list[dict], fraction: float = 0.2, seed: int = 7) -> tuple[list[dict], list[dict]]:
+    """Keep whole templates apart: (train rows, held-out rows). A held-out template is never trained on,
+    so a model that does well on it has learned the meaning, not memorised that wording."""
+    templates = sorted({r["template"] for r in rows})
+    random.Random(seed).shuffle(templates)
+    held = set(templates[:max(1, round(len(templates) * fraction))])
+    return [r for r in rows if r["template"] not in held], [r for r in rows if r["template"] in held]

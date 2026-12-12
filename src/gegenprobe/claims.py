@@ -45,6 +45,11 @@ def labels_from_key(statement: dict) -> tuple[str, str]:
     return status, ("patient" if statement["subject"] == "patient" else "relative")
 
 
+def time_from_text(text: str) -> str:
+    """The letters carry no time label. The only past wording they write is 'No history of X'."""
+    return "past" if norm(text).startswith("no history of") else "current"
+
+
 def build_examples(split: str, key_dir="data/key", corpus_dir="data/corpus") -> tuple[list[dict], int]:
     """Labelled sentences for the patients in a split, and how many key statements could not be matched."""
     examples, missed = [], 0
@@ -65,7 +70,8 @@ def build_examples(split: str, key_dir="data/key", corpus_dir="data/corpus") -> 
                 status, subject = labels_from_key(statement)
                 examples.append({**sentences[found], "id": statement["id"], "patient": key["patient"],
                                  "file": document["file"], "doc_type": document["type"], "status": status,
-                                 "subject": subject, "kind": statement["kind"], "concept": statement["concept"],
+                                 "subject": subject, "time": time_from_text(sentences[found]["text"]), "target": "",
+                                 "kind": statement["kind"], "concept": statement["concept"],
                                  "value": statement["value"]})
     return examples, missed
 
