@@ -80,6 +80,20 @@ COMPOUND = [
     ("Has {a} and probable {b}.", "present", "suspected"),
     ("{a} and {b} were not found.", "denied", "denied"),
     ("Known {a}; {b} still to be tested for.", "present", "suspected"),
+    ("{a} is present, whereas {b} is not.", "present", "denied"),
+    ("{a} confirmed while {b} remains unproven.", "present", "suspected"),
+    ("{a} and {b} were both looked for, and only {a} was found.", "present", "denied"),
+    ("Unsure about {a}, yet {b} is clear cut.", "suspected", "present"),
+    ("{a} was not seen and {b} was only suspected.", "denied", "suspected"),
+    ("Patient mentions {a} but has no {b}.", "present", "denied"),
+    ("{a} is established; {b} is doubtful.", "present", "suspected"),
+    ("Besides {a}, there is some doubt about {b}.", "present", "suspected"),
+    ("{a} was documented and {b} was searched for in vain.", "present", "denied"),
+    ("There is no {a}, nor any {b}.", "denied", "denied"),
+    ("{a} and {b} are both established.", "present", "present"),
+    ("Maybe {a}, maybe {b}.", "suspected", "suspected"),
+    ("While {a} is doubtful, {b} is not in doubt.", "suspected", "present"),
+    ("{a} yes, {b} no.", "present", "denied"),
 ]
 
 RELATIVES = ["aunt", "cousin", "grandfather", "sister", "brother", "son", "daughter"]
@@ -134,7 +148,7 @@ def _cap(text: str) -> str:
     return text[0].upper() + text[1:]
 
 
-def build_phrases(seed: int = 5, per_template: int = 4) -> list[dict]:
+def build_phrases(seed: int = 5, per_template: int = 4, compound_each: int = 6) -> list[dict]:
     """Labelled training sentences. Each template meets per_template different conditions."""
     rng = random.Random(seed)
     rows = []
@@ -153,7 +167,7 @@ def build_phrases(seed: int = 5, per_template: int = 4) -> list[dict]:
         for concept in rng.sample(CONCEPTS, per_template):
             add(f"{concept}.", heading, lead, status, subject, time, concept, f"{heading}|{lead}")
     for frame, first, second in COMPOUND:
-        for _ in range(per_template):
+        for _ in range(compound_each):
             a, b = rng.sample(CONCEPTS, 2)
             text = frame.format(a=a, b=b)
             add(text, "", "", first, "patient", "current", a, frame)

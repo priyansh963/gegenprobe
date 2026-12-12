@@ -2,6 +2,7 @@
 
     python scripts/compare_status.py tune
     python scripts/compare_status.py hard
+    python scripts/compare_status.py blind --final    (once, at the very end)
     python scripts/compare_status.py test --final     (once, at the very end)
 """
 import argparse
@@ -11,18 +12,18 @@ from collections import defaultdict
 from gegenprobe import claims, metrics, status_models
 
 parser = argparse.ArgumentParser()
-parser.add_argument("split", choices=["tune", "hard", "test"])
+parser.add_argument("split", choices=["tune", "hard", "blind", "test"])
 parser.add_argument("--final", action="store_true", help="required for the test split")
 parser.add_argument("--folder", default="data/models/status_bge")
 parser.add_argument("--tag", default="", help="added to the saved file name, e.g. s42")
 parser.add_argument("--skip-ready", action="store_true")
 args = parser.parse_args()
-if args.split == "test" and not args.final:
-    raise SystemExit("The test split is for the final numbers only. Add --final when you really mean it.")
+if args.split in ("test", "blind") and not args.final:
+    raise SystemExit("The test and blind sets are for the final numbers only. Add --final when you really mean it.")
 
-if args.split == "hard":
-    examples, reviewed = claims.load_hard_set()
-    print(f"hard set: {len(examples)} sentences ({reviewed} marked reviewed)")
+if args.split in ("hard", "blind"):
+    examples, reviewed = claims.load_hard_set("datasets/blind_claims.csv" if args.split == "blind" else "datasets/hard_claims.csv")
+    print(f"{args.split} set: {len(examples)} sentences ({reviewed} marked reviewed)")
 else:
     examples = [json.loads(line) for line in open(f"data/claims_{args.split}.jsonl")]
     print(f"{args.split}: {len(examples)} sentences")
@@ -51,7 +52,7 @@ for task in status_models.TASKS:
     mean, low, high = metrics.paired_difference(right["fine-tuned"], right["rules"])
     print(f"  {task:8}{mean:+.3f}  [{low:+.3f}, {high:+.3f}]")
 
-if args.split == "hard":
+if args.split in ("hard", "blind"):
     print("\nstatus accuracy by category:")
     cats = sorted({e["category"] for e in examples})
     print(f"{'':20}" + "".join(f"{n:>12}" for n in predictions if "status" in predictions[n]))
