@@ -1,146 +1,146 @@
 id,category,heading,lead,text,target,status,subject,time,note,his_status,his_subject,his_time,his_note
-H001,suspected_wording,,,Cannot exclude sleep apnea.,sleep apnea,suspected,patient,current,,,,,
-H002,suspected_wording,,,Heart attack not excluded.,heart attack,suspected,patient,current,contains 'not' but means suspected,,,,"agrees: unclear wording, no evidence either way"
-H003,suspected_wording,,,Likely gout.,gout,suspected,patient,current,,,,,
-H004,suspected_wording,,,Questionable fibromyalgia.,fibromyalgia,suspected,patient,current,,,,,
-H005,suspected_wording,,,Differential includes anaemia.,anaemia,suspected,patient,current,,,,,
-H006,suspected_wording,,,Concern for kidney disease.,kidney disease,suspected,patient,current,,,,,
-H007,suspected_wording,,,Awaiting results to confirm hypothyroidism.,hypothyroidism,suspected,patient,current,,,,,
-H008,suspected_wording,,,May have early cataract.,early cataract,suspected,patient,current,,,,,
-H009,suspected_wording,,,Appears to be developing osteoporosis.,osteoporosis,suspected,patient,current,check: suspected or present?,,,,"agrees: appears to be developing, no evidence shown"
-H010,suspected_wording,,,Cannot rule out colon cancer.,colon cancer,suspected,patient,current,,,,,
-H011,suspected_wording,,,Suspicion of rheumatoid arthritis.,rheumatoid arthritis,suspected,patient,current,,,,,
-H012,suspected_wording,,,Seems to have gout.,gout,suspected,patient,current,check: suspected or present?,,,,"agrees: seems, not confirmed"
-H013,suspected_wording,,,Not yet confirmed: type 2 diabetes.,type 2 diabetes,suspected,patient,current,contains 'not' but means suspected,,,,"agrees: likely, not sure"
-H014,suspected_wording,,,Working diagnosis of migraine.,migraine,suspected,patient,current,,present,,,working diagnosis counts as present
-H015,suspected_wording,,,Presumed hypothyroidism.,hypothyroidism,suspected,patient,current,,,,,
-H016,suspected_wording,,,"Chest pain, cause unclear, ?angina.",angina,suspected,patient,current,,,,,
-H017,denied_wording,,,Colon cancer was excluded.,colon cancer,denied,patient,current,,,,,
-H018,denied_wording,,,Tuberculosis screen came back clear.,tuberculosis,denied,patient,current,,,,,
-H019,denied_wording,,,Patient is free of chest pain.,chest pain,denied,patient,current,,,,,
-H020,denied_wording,,,Absence of palpitations.,palpitations,denied,patient,current,,,,,
-H021,denied_wording,,,Lacks any signs of gout.,gout,denied,patient,current,,,,,
-H022,denied_wording,,,Nausea: none reported.,nausea,denied,patient,current,,,,,
-H023,denied_wording,,,Neither fever nor night sweats.,fever; night sweats,denied,patient,current,"one sentence, two claims, same label",,,,
-H024,denied_wording,,,Clear of nausea.,nausea,denied,patient,current,,,,,
-H025,denied_wording,,,Doesn't have diabetes.,diabetes,denied,patient,current,,,,,
-H026,denied_wording,,,Hasn't had any palpitations.,palpitations,denied,patient,current,check: current or past?,,,,
-H027,denied_wording,,,Chest pain isn't present.,chest pain,denied,patient,current,,,,,
-H028,denied_wording,,,Nothing to suggest kidney disease.,kidney disease,denied,patient,current,,,,,
-H029,denied_wording,,,Dizziness not reported.,dizziness,denied,patient,current,,,,,
-H030,denied_wording,,,Stroke ruled out by scan.,stroke,denied,patient,current,rules know 'ruled out',,,,
-H031,denied_wording,,,No sign of anaemia.,anaemia,denied,patient,current,rules know 'no',,,,
-H032,denial_word_inside,,,Migraine without aura.,migraine,present,patient,current,,,,,
-H033,denial_word_inside,,,Diabetes mellitus without complications.,diabetes mellitus,present,patient,current,,,,,
-H034,denial_word_inside,,,"Hypertension, not controlled.",hypertension,present,patient,current,,,,,
-H035,denial_word_inside,,,Chest pain not relieved by rest.,chest pain,present,patient,current,,,,,
-H036,denial_word_inside,,,No improvement in nausea.,nausea,present,patient,current,nausea is still there,,,,
-H037,denial_word_inside,,,Anaemia not responding to iron.,anaemia,present,patient,current,,,,,
-H038,denial_word_inside,,,Pain without radiation.,pain,present,patient,current,,,,,
-H039,denial_word_inside,,,"Anxiety, not otherwise specified.",anxiety,present,patient,current,,,,,
-H040,denial_word_inside,,,Absent reflexes in the legs.,absent reflexes,present,patient,current,a finding that is present,,,,
-H041,denial_word_inside,,,Nausea with no clear trigger.,nausea,present,patient,current,,,,,
-H042,denial_word_inside,,,Hypertension without treatment.,hypertension,present,patient,current,,,,,
-H043,denial_word_inside,,,Asthma not well controlled.,asthma,present,patient,current,,,,,
-H044,denial_word_inside,,,Stroke with no residual weakness.,stroke,present,patient,past,the stroke happened; check: the stroke is an earlier event,,,,
-H045,denial_word_inside,,,Dizziness not related to posture.,dizziness,present,patient,current,,,,,
-H046,two_claims,,,Denies chest pain but reports palpitations.,chest pain,denied,patient,current,,,,,
-H047,two_claims,,,Denies chest pain but reports palpitations.,palpitations,present,patient,current,,,,,
-H048,two_claims,,,"No fever, though night sweats continue.",fever,denied,patient,current,,,,,
-H049,two_claims,,,"No fever, though night sweats continue.",night sweats,present,patient,current,,,,,
-H050,two_claims,,,"Headache present, nausea absent.",headache,present,patient,current,,,,,
-H051,two_claims,,,"Headache present, nausea absent.",nausea,denied,patient,current,,,,,
-H052,two_claims,,,"Not diabetic, but hypertensive.",diabetes,denied,patient,current,,,,,
-H053,two_claims,,,"Not diabetic, but hypertensive.",hypertension,present,patient,current,,,,,
-H054,two_claims,,,Possible gout; asthma excluded.,gout,suspected,patient,current,,,,,
-H055,two_claims,,,Possible gout; asthma excluded.,asthma,denied,patient,current,,,,,
-H056,two_claims,,,She has anaemia and possible hypothyroidism.,anaemia,present,patient,current,,,,,
-H057,two_claims,,,She has anaemia and possible hypothyroidism.,hypothyroidism,suspected,patient,current,,,,,
-H058,two_claims,,,Cough and fever absent; dizziness present.,cough,denied,patient,current,,,,,
-H059,two_claims,,,Cough and fever absent; dizziness present.,fever,denied,patient,current,,,,,
-H060,two_claims,,,Cough and fever absent; dizziness present.,dizziness,present,patient,current,,,,,
-H061,two_claims,,,"No palpitations, but ankle swelling persists.",palpitations,denied,patient,current,,,,,
-H062,two_claims,,,"No palpitations, but ankle swelling persists.",ankle swelling,present,patient,current,,,,,
-H063,two_claims,,,"Denies SOB, c/o palpitations.",SOB,denied,patient,current,,,,,
-H064,two_claims,,,"Denies SOB, c/o palpitations.",palpitations,present,patient,current,,,,,
-H065,subject,,,Her mother died of breast cancer.,breast cancer,present,relative,past,,,,,
-H066,subject,,,Father: hypertension.,hypertension,present,relative,current,,,,,
-H067,subject,,,No family history of diabetes.,diabetes,denied,relative,past,check: past or current?,,,,
-H068,subject,,,Grandmother had a stroke at 70.,stroke,present,relative,past,,,,,
-H069,subject,,,Mum has asthma.,asthma,present,relative,current,,,,,
-H070,subject,,,Both parents are diabetic.,diabetes,present,relative,current,,,,,
-H071,subject,,,Two uncles had heart attacks.,heart attack,present,relative,past,,,,,
-H072,subject,,,"Sister was tested for colon cancer, which was negative.",colon cancer,denied,relative,past,check: earlier test,,,,
-H073,subject,,,Brother suspected of having gout.,gout,suspected,relative,current,,,,,
-H074,subject,,,Family history unremarkable for stroke.,stroke,denied,relative,current,,,,,
-H075,subject,,,Patient is a mother of two with hypertension.,hypertension,present,patient,current,mother here is the patient,,,,
-H076,subject,,,Patient's brother accompanied her; she reports headaches.,headaches,present,patient,current,brother is only a visitor,,,,
-H077,subject,,,The patient's father brought her in because of dizziness.,dizziness,present,patient,current,father is only a visitor,,,,
-H078,abbreviation,,,No c/o chest pain.,chest pain,denied,patient,current,,,,,
-H079,abbreviation,,,H/o stroke.,stroke,present,patient,past,history of: recorded as having had it,,,,
-H080,abbreviation,,,Hx of HTN.,hypertension,present,patient,past,history of: recorded as having had it,,,,
-H081,abbreviation,,,SOB on exertion.,shortness of breath,present,patient,current,,,,,
-H082,abbreviation,,,Neg for CP.,chest pain,denied,patient,current,,,,,
-H083,abbreviation,,,"DM2, well controlled.",diabetes,present,patient,current,,,,,
-H084,abbreviation,,,Allergic to PCN.,penicillin allergy,present,patient,current,,,,,
-H085,abbreviation,,,R/O MI.,heart attack,suspected,patient,current,rule out: being considered,,,,
-H086,abbreviation,,,Hx of CVA in 2019.,stroke,present,patient,past,,,,,
-H087,abbreviation,,,CP neg.,chest pain,denied,patient,current,,,,,
-H088,abbreviation,,,Poss. gout.,gout,suspected,patient,current,,,,,
-H089,abbreviation,,,Likely CKD.,kidney disease,suspected,patient,current,,,,,
-H090,abbreviation,,,Pt denies N/V.,nausea; vomiting,denied,patient,current,rules know 'denies',,,,
-H091,abbreviation,,,FHx: mother with T2DM.,type 2 diabetes,present,relative,current,,,,,
-H092,context,,Negative findings:,Chest pain.,chest pain,denied,patient,current,,,,,
-H093,context,Not present,,Palpitations.,palpitations,denied,patient,current,,,,,
-H094,context,Excluded,,Tuberculosis.,tuberculosis,denied,patient,current,,,,,
-H095,context,,Reviewed and negative:,Night sweats.,night sweats,denied,patient,current,,,,,
-H096,context,Differential diagnosis,,Pulmonary embolism.,pulmonary embolism,suspected,patient,current,,,,,
-H097,context,,To be confirmed:,Hypothyroidism.,hypothyroidism,suspected,patient,current,,,,,
-H098,context,Working diagnosis,,Migraine.,migraine,suspected,patient,current,check: suspected or present?,present,,,working diagnosis counts as present
-H099,context,Under investigation,,Anaemia.,anaemia,suspected,patient,current,,,,,
-H100,context,Mum,Family:,Asthma.,asthma,present,relative,current,,,,,
-H101,context,Paternal side,,Hypertension.,hypertension,present,relative,current,,,,,
-H102,context,Sister,Relatives:,Breast cancer.,breast cancer,present,relative,current,,,,,
-H103,context,Absent,,Dizziness.,dizziness,denied,patient,current,,,,,
-H104,context,,Pertinent negatives:,Fever.,fever,denied,patient,current,,,,,
-H105,control,,,No history of stroke.,stroke,denied,patient,past,check: denial of earlier events,,,,
-H106,control,,,Denies nausea.,nausea,denied,patient,current,,,,,
-H107,control,,,Possible sleep apnea.,sleep apnea,suspected,patient,current,,,,,
-H108,control,,,Suspected hypothyroidism.,hypothyroidism,suspected,patient,current,,,,,
-H109,control,,,Hypertension.,hypertension,present,patient,current,,,,,
-H110,control,,,Amlodipine 5 mg daily.,amlodipine,present,patient,current,,,,,
-H111,control,,,Allergic to penicillin.,penicillin allergy,present,patient,current,,,,,
-H112,control,,,Father had stroke.,stroke,present,relative,past,,,,,
-H113,control,,,Query osteoporosis.,osteoporosis,suspected,patient,current,,,,,
-H114,control,,,No known drug allergies.,drug allergy,denied,patient,current,,,,,
-H115,time,,,Stroke in 2019.,stroke,present,patient,past,,,,,
-H116,time,,,Fractured wrist as a child.,wrist fracture,present,patient,past,,,,,
-H117,time,,,Pneumonia last winter.,pneumonia,present,patient,past,,,,,
-H118,time,,,Resolved anaemia.,anaemia,present,patient,past,"check: resolved, so not present now",,,,
-H119,time,,,Had chest pain two years ago.,chest pain,present,patient,past,,,,,
-H120,time,,,Previously diagnosed with asthma.,asthma,present,patient,past,,,,,
-H121,time,,,Was a smoker until 2018.,smoking,present,patient,past,,,,,
-H122,time,,,Gout flare in March.,gout,present,patient,past,,,,,
-H123,time,,,Prior myocardial infarction.,heart attack,present,patient,past,,,,,
-H124,time,,,Diabetes diagnosed ten years ago.,diabetes,present,patient,past,"check: diagnosis is past, the condition may be ongoing",,,,
-H125,time,,,Migraine since childhood.,migraine,present,patient,current,"check: ongoing, so current",,,,
-H126,time,,,No previous surgery.,surgery,denied,patient,past,,,,,
-H127,time,,,Never had a stroke.,stroke,denied,patient,past,,,,,
-H128,time,,,Denied any fever last week.,fever,denied,patient,past,,,,,
-H129,time,,,Stroke this week.,stroke,present,patient,current,,,,,
-H130,time,,,Chest pain today.,chest pain,present,patient,current,,,,,
-H131,time,,,Currently has pneumonia.,pneumonia,present,patient,current,,,,,
-H132,time,,,Gout flare ongoing.,gout,present,patient,current,,,,,
-H133,time,,,Active smoker.,smoking,present,patient,current,,,,,
-H134,time,,,Fever since yesterday.,fever,present,patient,current,,,,,
-H135,time,,,Denies fever today.,fever,denied,patient,current,,,,,
-H136,time,,,Chest pain on admission.,chest pain,present,patient,current,,,,,
-H137,time,,,"Anaemia, persisting.",anaemia,present,patient,current,,,,,
-H138,time,,,Presently on amlodipine.,amlodipine,present,patient,current,,,,,
-H139,time,,,"Hypertension, ongoing.",hypertension,present,patient,current,,,,,
-H140,time,Past medical history,,Asthma.,asthma,present,patient,past,,,,,
-H141,time,Previous illnesses,,Pneumonia.,pneumonia,present,patient,past,,,,,
-H142,time,,History:,Stroke.,stroke,present,patient,past,,,,,
-H143,time,Surgical history,,Appendectomy.,appendectomy,present,patient,past,,,,,
-H144,time,Current problems,,Hypertension.,hypertension,present,patient,current,,,,,
-H145,time,Active problems,,Gout.,gout,present,patient,current,,,,,
+H001,suspected_wording,,,Cannot exclude sleep apnea.,sleep apnea,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H002,suspected_wording,,,Heart attack not excluded.,heart attack,suspected,patient,current,contains 'not' but means suspected,suspected,patient,current,"agrees: unclear wording, no evidence either way"
+H003,suspected_wording,,,Likely gout.,gout,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H004,suspected_wording,,,Questionable fibromyalgia.,fibromyalgia,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H005,suspected_wording,,,Differential includes anaemia.,anaemia,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H006,suspected_wording,,,Concern for kidney disease.,kidney disease,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H007,suspected_wording,,,Awaiting results to confirm hypothyroidism.,hypothyroidism,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H008,suspected_wording,,,May have early cataract.,early cataract,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H009,suspected_wording,,,Appears to be developing osteoporosis.,osteoporosis,suspected,patient,current,check: suspected or present?,suspected,patient,current,"agrees: appears to be developing, no evidence shown"
+H010,suspected_wording,,,Cannot rule out colon cancer.,colon cancer,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H011,suspected_wording,,,Suspicion of rheumatoid arthritis.,rheumatoid arthritis,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H012,suspected_wording,,,Seems to have gout.,gout,suspected,patient,current,check: suspected or present?,suspected,patient,current,"agrees: seems, not confirmed"
+H013,suspected_wording,,,Not yet confirmed: type 2 diabetes.,type 2 diabetes,suspected,patient,current,contains 'not' but means suspected,suspected,patient,current,"agrees: likely, not sure"
+H014,suspected_wording,,,Working diagnosis of migraine.,migraine,suspected,patient,current,,present,patient,current,working diagnosis counts as present
+H015,suspected_wording,,,Presumed hypothyroidism.,hypothyroidism,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H016,suspected_wording,,,"Chest pain, cause unclear, ?angina.",angina,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H017,denied_wording,,,Colon cancer was excluded.,colon cancer,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H018,denied_wording,,,Tuberculosis screen came back clear.,tuberculosis,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H019,denied_wording,,,Patient is free of chest pain.,chest pain,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H020,denied_wording,,,Absence of palpitations.,palpitations,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H021,denied_wording,,,Lacks any signs of gout.,gout,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H022,denied_wording,,,Nausea: none reported.,nausea,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H023,denied_wording,,,Neither fever nor night sweats.,fever; night sweats,denied,patient,current,"one sentence, two claims, same label",denied,patient,current,confirmed (no objection)
+H024,denied_wording,,,Clear of nausea.,nausea,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H025,denied_wording,,,Doesn't have diabetes.,diabetes,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H026,denied_wording,,,Hasn't had any palpitations.,palpitations,denied,patient,current,check: current or past?,denied,patient,current,agrees: current
+H027,denied_wording,,,Chest pain isn't present.,chest pain,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H028,denied_wording,,,Nothing to suggest kidney disease.,kidney disease,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H029,denied_wording,,,Dizziness not reported.,dizziness,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H030,denied_wording,,,Stroke ruled out by scan.,stroke,denied,patient,current,rules know 'ruled out',denied,patient,current,confirmed (no objection)
+H031,denied_wording,,,No sign of anaemia.,anaemia,denied,patient,current,rules know 'no',denied,patient,current,confirmed (no objection)
+H032,denial_word_inside,,,Migraine without aura.,migraine,present,patient,current,,present,patient,current,confirmed (no objection)
+H033,denial_word_inside,,,Diabetes mellitus without complications.,diabetes mellitus,present,patient,current,,present,patient,current,confirmed (no objection)
+H034,denial_word_inside,,,"Hypertension, not controlled.",hypertension,present,patient,current,,present,patient,current,confirmed (no objection)
+H035,denial_word_inside,,,Chest pain not relieved by rest.,chest pain,present,patient,current,,present,patient,current,confirmed (no objection)
+H036,denial_word_inside,,,No improvement in nausea.,nausea,present,patient,current,nausea is still there,present,patient,current,confirmed (no objection)
+H037,denial_word_inside,,,Anaemia not responding to iron.,anaemia,present,patient,current,,present,patient,current,confirmed (no objection)
+H038,denial_word_inside,,,Pain without radiation.,pain,present,patient,current,,present,patient,current,confirmed (no objection)
+H039,denial_word_inside,,,"Anxiety, not otherwise specified.",anxiety,present,patient,current,,present,patient,current,confirmed (no objection)
+H040,denial_word_inside,,,Absent reflexes in the legs.,absent reflexes,present,patient,current,a finding that is present,present,patient,current,"agrees: a finding, present"
+H041,denial_word_inside,,,Nausea with no clear trigger.,nausea,present,patient,current,,present,patient,current,confirmed (no objection)
+H042,denial_word_inside,,,Hypertension without treatment.,hypertension,present,patient,current,,present,patient,current,confirmed (no objection)
+H043,denial_word_inside,,,Asthma not well controlled.,asthma,present,patient,current,,present,patient,current,confirmed (no objection)
+H044,denial_word_inside,,,Stroke with no residual weakness.,stroke,present,patient,past,the stroke happened; check: the stroke is an earlier event,present,patient,past,agrees: past
+H045,denial_word_inside,,,Dizziness not related to posture.,dizziness,present,patient,current,,present,patient,current,confirmed (no objection)
+H046,two_claims,,,Denies chest pain but reports palpitations.,chest pain,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H047,two_claims,,,Denies chest pain but reports palpitations.,palpitations,present,patient,current,,present,patient,current,confirmed (no objection)
+H048,two_claims,,,"No fever, though night sweats continue.",fever,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H049,two_claims,,,"No fever, though night sweats continue.",night sweats,present,patient,current,,present,patient,current,confirmed (no objection)
+H050,two_claims,,,"Headache present, nausea absent.",headache,present,patient,current,,present,patient,current,confirmed (no objection)
+H051,two_claims,,,"Headache present, nausea absent.",nausea,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H052,two_claims,,,"Not diabetic, but hypertensive.",diabetes,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H053,two_claims,,,"Not diabetic, but hypertensive.",hypertension,present,patient,current,,present,patient,current,confirmed (no objection)
+H054,two_claims,,,Possible gout; asthma excluded.,gout,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H055,two_claims,,,Possible gout; asthma excluded.,asthma,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H056,two_claims,,,She has anaemia and possible hypothyroidism.,anaemia,present,patient,current,,present,patient,current,confirmed (no objection)
+H057,two_claims,,,She has anaemia and possible hypothyroidism.,hypothyroidism,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H058,two_claims,,,Cough and fever absent; dizziness present.,cough,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H059,two_claims,,,Cough and fever absent; dizziness present.,fever,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H060,two_claims,,,Cough and fever absent; dizziness present.,dizziness,present,patient,current,,present,patient,current,confirmed (no objection)
+H061,two_claims,,,"No palpitations, but ankle swelling persists.",palpitations,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H062,two_claims,,,"No palpitations, but ankle swelling persists.",ankle swelling,present,patient,current,,present,patient,current,confirmed (no objection)
+H063,two_claims,,,"Denies SOB, c/o palpitations.",SOB,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H064,two_claims,,,"Denies SOB, c/o palpitations.",palpitations,present,patient,current,,present,patient,current,confirmed (no objection)
+H065,subject,,,Her mother died of breast cancer.,breast cancer,present,relative,past,,present,relative,past,confirmed (no objection)
+H066,subject,,,Father: hypertension.,hypertension,present,relative,current,,present,relative,current,confirmed (no objection)
+H067,subject,,,No family history of diabetes.,diabetes,denied,relative,past,check: past or current?,denied,relative,past,agrees: past
+H068,subject,,,Grandmother had a stroke at 70.,stroke,present,relative,past,,present,relative,past,confirmed (no objection)
+H069,subject,,,Mum has asthma.,asthma,present,relative,current,,present,relative,current,confirmed (no objection)
+H070,subject,,,Both parents are diabetic.,diabetes,present,relative,current,,present,relative,current,confirmed (no objection)
+H071,subject,,,Two uncles had heart attacks.,heart attack,present,relative,past,,present,relative,past,confirmed (no objection)
+H072,subject,,,"Sister was tested for colon cancer, which was negative.",colon cancer,denied,relative,past,check: earlier test,denied,relative,past,confirmed (no objection)
+H073,subject,,,Brother suspected of having gout.,gout,suspected,relative,current,,suspected,relative,current,confirmed (no objection)
+H074,subject,,,Family history unremarkable for stroke.,stroke,denied,relative,current,,denied,relative,past,same meaning as 'No family history of diabetes': past
+H075,subject,,,Patient is a mother of two with hypertension.,hypertension,present,patient,current,mother here is the patient,present,patient,current,confirmed (no objection)
+H076,subject,,,Patient's brother accompanied her; she reports headaches.,headaches,present,patient,current,brother is only a visitor,present,patient,current,confirmed (no objection)
+H077,subject,,,The patient's father brought her in because of dizziness.,dizziness,present,patient,current,father is only a visitor,present,patient,current,confirmed (no objection)
+H078,abbreviation,,,No c/o chest pain.,chest pain,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H079,abbreviation,,,H/o stroke.,stroke,present,patient,past,history of: recorded as having had it,present,patient,past,confirmed (no objection)
+H080,abbreviation,,,Hx of HTN.,hypertension,present,patient,past,history of: recorded as having had it,present,patient,past,confirmed (no objection)
+H081,abbreviation,,,SOB on exertion.,shortness of breath,present,patient,current,,present,patient,current,confirmed (no objection)
+H082,abbreviation,,,Neg for CP.,chest pain,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H083,abbreviation,,,"DM2, well controlled.",diabetes,present,patient,current,,present,patient,current,confirmed (no objection)
+H084,abbreviation,,,Allergic to PCN.,penicillin allergy,present,patient,current,,present,patient,current,confirmed (no objection)
+H085,abbreviation,,,R/O MI.,heart attack,suspected,patient,current,rule out: being considered,suspected,patient,current,confirmed (no objection)
+H086,abbreviation,,,Hx of CVA in 2019.,stroke,present,patient,past,,present,patient,past,confirmed (no objection)
+H087,abbreviation,,,CP neg.,chest pain,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H088,abbreviation,,,Poss. gout.,gout,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H089,abbreviation,,,Likely CKD.,kidney disease,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H090,abbreviation,,,Pt denies N/V.,nausea; vomiting,denied,patient,current,rules know 'denies',denied,patient,current,confirmed (no objection)
+H091,abbreviation,,,FHx: mother with T2DM.,type 2 diabetes,present,relative,current,,present,relative,current,confirmed (no objection)
+H092,context,,Negative findings:,Chest pain.,chest pain,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H093,context,Not present,,Palpitations.,palpitations,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H094,context,Excluded,,Tuberculosis.,tuberculosis,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H095,context,,Reviewed and negative:,Night sweats.,night sweats,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H096,context,Differential diagnosis,,Pulmonary embolism.,pulmonary embolism,suspected,patient,current,,suspected,patient,current,agrees: suspected
+H097,context,,To be confirmed:,Hypothyroidism.,hypothyroidism,suspected,patient,current,,suspected,patient,current,agrees: suspected
+H098,context,Working diagnosis,,Migraine.,migraine,suspected,patient,current,check: suspected or present?,present,patient,current,working diagnosis counts as present
+H099,context,Under investigation,,Anaemia.,anaemia,suspected,patient,current,,suspected,patient,current,agrees: suspected
+H100,context,Mum,Family:,Asthma.,asthma,present,relative,current,,present,relative,current,confirmed (no objection)
+H101,context,Paternal side,,Hypertension.,hypertension,present,relative,current,,present,relative,current,confirmed (no objection)
+H102,context,Sister,Relatives:,Breast cancer.,breast cancer,present,relative,current,,present,relative,current,confirmed (no objection)
+H103,context,Absent,,Dizziness.,dizziness,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H104,context,,Pertinent negatives:,Fever.,fever,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H105,control,,,No history of stroke.,stroke,denied,patient,past,check: denial of earlier events,denied,patient,past,agrees: denial of earlier events is past
+H106,control,,,Denies nausea.,nausea,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H107,control,,,Possible sleep apnea.,sleep apnea,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H108,control,,,Suspected hypothyroidism.,hypothyroidism,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H109,control,,,Hypertension.,hypertension,present,patient,current,,present,patient,current,confirmed (no objection)
+H110,control,,,Amlodipine 5 mg daily.,amlodipine,present,patient,current,,present,patient,current,confirmed (no objection)
+H111,control,,,Allergic to penicillin.,penicillin allergy,present,patient,current,,present,patient,current,confirmed (no objection)
+H112,control,,,Father had stroke.,stroke,present,relative,past,,present,relative,past,confirmed (no objection)
+H113,control,,,Query osteoporosis.,osteoporosis,suspected,patient,current,,suspected,patient,current,confirmed (no objection)
+H114,control,,,No known drug allergies.,drug allergy,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H115,time,,,Stroke in 2019.,stroke,present,patient,past,,present,patient,past,confirmed (no objection)
+H116,time,,,Fractured wrist as a child.,wrist fracture,present,patient,past,,present,patient,past,confirmed (no objection)
+H117,time,,,Pneumonia last winter.,pneumonia,present,patient,past,,present,patient,past,confirmed (no objection)
+H118,time,,,Resolved anaemia.,anaemia,present,patient,past,"check: resolved, so not present now",present,patient,past,agrees: present + past
+H119,time,,,Had chest pain two years ago.,chest pain,present,patient,past,,present,patient,past,confirmed (no objection)
+H120,time,,,Previously diagnosed with asthma.,asthma,present,patient,past,,present,patient,past,confirmed (no objection)
+H121,time,,,Was a smoker until 2018.,smoking,present,patient,past,,present,patient,past,confirmed (no objection)
+H122,time,,,Gout flare in March.,gout,present,patient,past,,present,patient,past,confirmed (no objection)
+H123,time,,,Prior myocardial infarction.,heart attack,present,patient,past,,present,patient,past,confirmed (no objection)
+H124,time,,,Diabetes diagnosed ten years ago.,diabetes,present,patient,past,"check: diagnosis is past, the condition may be ongoing",present,patient,current,"ongoing condition, so current"
+H125,time,,,Migraine since childhood.,migraine,present,patient,current,"check: ongoing, so current",present,patient,current,agrees: current
+H126,time,,,No previous surgery.,surgery,denied,patient,past,,denied,patient,past,confirmed (no objection)
+H127,time,,,Never had a stroke.,stroke,denied,patient,past,,denied,patient,past,confirmed (no objection)
+H128,time,,,Denied any fever last week.,fever,denied,patient,past,,denied,patient,past,confirmed (no objection)
+H129,time,,,Stroke this week.,stroke,present,patient,current,,present,patient,current,confirmed (no objection)
+H130,time,,,Chest pain today.,chest pain,present,patient,current,,present,patient,current,confirmed (no objection)
+H131,time,,,Currently has pneumonia.,pneumonia,present,patient,current,,present,patient,current,confirmed (no objection)
+H132,time,,,Gout flare ongoing.,gout,present,patient,current,,present,patient,current,confirmed (no objection)
+H133,time,,,Active smoker.,smoking,present,patient,current,,present,patient,current,confirmed (no objection)
+H134,time,,,Fever since yesterday.,fever,present,patient,current,,present,patient,current,confirmed (no objection)
+H135,time,,,Denies fever today.,fever,denied,patient,current,,denied,patient,current,confirmed (no objection)
+H136,time,,,Chest pain on admission.,chest pain,present,patient,current,,present,patient,current,confirmed (no objection)
+H137,time,,,"Anaemia, persisting.",anaemia,present,patient,current,,present,patient,current,confirmed (no objection)
+H138,time,,,Presently on amlodipine.,amlodipine,present,patient,current,,present,patient,current,confirmed (no objection)
+H139,time,,,"Hypertension, ongoing.",hypertension,present,patient,current,,present,patient,current,confirmed (no objection)
+H140,time,Past medical history,,Asthma.,asthma,present,patient,past,,present,patient,past,confirmed (no objection)
+H141,time,Previous illnesses,,Pneumonia.,pneumonia,present,patient,past,,present,patient,past,confirmed (no objection)
+H142,time,,History:,Stroke.,stroke,present,patient,past,,present,patient,past,confirmed (no objection)
+H143,time,Surgical history,,Appendectomy.,appendectomy,present,patient,past,,present,patient,past,confirmed (no objection)
+H144,time,Current problems,,Hypertension.,hypertension,present,patient,current,,present,patient,current,confirmed (no objection)
+H145,time,Active problems,,Gout.,gout,present,patient,current,,present,patient,current,confirmed (no objection)
