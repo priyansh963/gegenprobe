@@ -5,7 +5,7 @@ from gegenprobe import claims, metrics
 
 examples, reviewed = claims.load_hard_set()
 print(f"{len(examples)} hard sentences, {reviewed} reviewed by him (labels are mine until he reviews)")
-for task, rule in (("status", claims.rule_status), ("subject", claims.rule_subject)):
+for task, rule in (("status", claims.rule_status), ("subject", claims.rule_subject), ("time", claims.rule_time)):
     for use_context in (False, True):
         hits = defaultdict(list)
         for e in examples:

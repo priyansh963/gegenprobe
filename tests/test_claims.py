@@ -36,8 +36,9 @@ def test_hard_set_has_valid_labels_unique_ids_and_his_label_wins(tmp_path):
     assert len({e["id"] for e in examples}) == len(examples)
     assert {e["status"] for e in examples} <= set(claims.STATUSES)
     assert {e["subject"] for e in examples} <= set(claims.SUBJECTS)
+    assert {e["time"] for e in examples} == set(claims.TIMES)
     sheet = tmp_path / "h.csv"
-    sheet.write_text("id,category,heading,lead,text,target,status,subject,note,his_status,his_subject,his_note\n"
-                     "H1,c,,,Gout.,gout,present,patient,,suspected,,\n")
+    sheet.write_text("id,category,heading,lead,text,target,status,subject,time,note,his_status,his_subject,his_time,his_note\n"
+                     "H1,c,,,Gout.,gout,present,patient,current,,suspected,,past,\n")
     loaded, reviewed = claims.load_hard_set(sheet)
-    assert loaded[0]["status"] == "suspected" and loaded[0]["subject"] == "patient" and reviewed == 1
+    assert loaded[0]["status"] == "suspected" and loaded[0]["subject"] == "patient" and loaded[0]["time"] == "past" and reviewed == 1

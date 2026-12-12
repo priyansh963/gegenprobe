@@ -158,10 +158,26 @@ for text, target, status, subject in [
 ]:
     add("control", text, target, status, subject)
 
+# time: "past" means the sentence describes an earlier time (history, "had", a dated event). Everything else is current.
+# "No history of X" counts as past: it denies earlier events, so it clashes with "stroke in 2019" but not with "denies chest pain".
+PAST = {
+    "H/o stroke.": "", "Hx of HTN.": "", "Hx of CVA in 2019.": "",
+    "Grandmother had a stroke at 70.": "", "Her mother died of breast cancer.": "", "Two uncles had heart attacks.": "",
+    "Father had stroke.": "", "No history of stroke.": "check: denial of earlier events",
+    "Stroke with no residual weakness.": "check: the stroke is an earlier event",
+    "Sister was tested for colon cancer, which was negative.": "check: earlier test",
+    "No family history of diabetes.": "check: past or current?",
+}
+CHECK_CURRENT = {"Hasn't had any palpitations.": "check: current or past?"}
+
 with open("datasets/hard_claims.csv", "w", newline="") as out:
     writer = csv.writer(out)
-    writer.writerow(["id", "category", "heading", "lead", "text", "target", "status", "subject", "note",
-                     "his_status", "his_subject", "his_note"])
+    writer.writerow(["id", "category", "heading", "lead", "text", "target", "status", "subject", "time", "note",
+                     "his_status", "his_subject", "his_time", "his_note"])
     for number, row in enumerate(ROWS, 1):
-        writer.writerow([f"H{number:03}", *row, "", "", ""])
+        category, heading, lead, text, target, status, subject, note = row
+        time = "past" if text in PAST else "current"
+        note = "; ".join(x for x in (note, PAST.get(text, ""), CHECK_CURRENT.get(text, "")) if x)
+        writer.writerow([f"H{number:03}", category, heading, lead, text, target, status, subject, time, note,
+                         "", "", "", ""])
 print(len(ROWS), "rows")

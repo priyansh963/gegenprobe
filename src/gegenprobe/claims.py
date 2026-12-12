@@ -4,7 +4,9 @@ Training and scoring examples are built the way the real pipeline sees text: the
 splits a document into passages, each passage has a heading, and a short line such as
 "Ruled out:" can sit in the passage just above. Labels come from the answer key.
 Status says whether the claim is present, denied or suspected. Subject says whether it is
-about the patient or a relative (a denied family claim stays denied).
+about the patient or a relative (a denied family claim stays denied). Time says whether the
+sentence describes now or an earlier time (history, "had", a dated event), so that a past
+stroke is never mixed up with a current one.
 """
 import json
 import re
@@ -15,6 +17,7 @@ from gegenprobe.loading import load_document
 _SENTENCE_END = re.compile(r"(?<=\.)\s+(?=[A-Z])")
 STATUSES = ["present", "denied", "suspected"]
 SUBJECTS = ["patient", "relative"]
+TIMES = ["current", "past"]
 
 
 def norm(text: str) -> str:
@@ -91,16 +94,27 @@ def rule_subject(example: dict, use_context: bool) -> str:
     return "relative" if RELATIVE.search(text) else "patient"
 
 
+PAST = re.compile(r"\b(history of|h/o|hx|had|died|previously|prior|past|ago|(19|20)\d\d)\b")
+
+
+def rule_time(example: dict, use_context: bool) -> str:
+    text = norm(example["text"])
+    if use_context:
+        text = norm(f"{example['lead']} {example['heading']} {example['text']}")
+    return "past" if PAST.search(text) else "current"
+
+
 def load_hard_set(path="datasets/hard_claims.csv") -> tuple[list[dict], int]:
-    """Hard examples. A label he wrote in his_status / his_subject replaces mine. Also returns how many are reviewed."""
+    """Hard examples. A label he wrote in his_status / his_subject / his_time replaces mine. Also returns how many are reviewed."""
     import csv
     examples, reviewed = [], 0
     with open(path, newline="") as handle:
         for row in csv.DictReader(handle):
             status = row["his_status"].strip() or row["status"]
             subject = row["his_subject"].strip() or row["subject"]
-            reviewed += bool(row["his_status"].strip() or row["his_subject"].strip())
+            time = row["his_time"].strip() or row["time"]
+            reviewed += bool(row["his_status"].strip() or row["his_subject"].strip() or row["his_time"].strip())
             examples.append({"id": row["id"], "category": row["category"], "heading": row["heading"],
                              "lead": row["lead"], "text": row["text"], "target": row["target"],
-                             "status": status, "subject": subject})
+                             "status": status, "subject": subject, "time": time})
     return examples, reviewed
