@@ -2,7 +2,7 @@
 
 An answer says: these two quotes, from these two letters, with these dates and sources, differ in this way
 (one of the five answers in reasons.py). The verifier does not trust it. It checks:
-  evidence  1. each quote appears word for word in the stored letter it names
+  evidence  1. each quote appears word for word in the stored letter it names; its heading and lead match the store
             2. each date and source matches what the store and the date reader say for that letter
             3. a verdict other than "cannot tell" needs both dates, and the earlier letter must come first
   readers   4. a second, independent reader (the pair model) gives the same answer
@@ -38,8 +38,23 @@ def quote_in_letter(quote: str, letter_text: str) -> bool:
     return bool(quote) and _squash(quote) in _sentences(letter_text)
 
 
+def context_problems(claim: dict, side: str, stored: dict | None) -> list[str]:
+    """The heading and the line above a sentence ('Family history' / 'Brother') can change who it is about, so they travel with
+    the quote. Many letters have no heading line (the referral is plain prose), so a heading cannot be looked up in the letter.
+    What can be checked: the answer carries the same heading and lead the store holds for that sentence."""
+    if stored is None:
+        return []
+    out = []
+    if (claim.get("heading") or "") != (stored.get("heading") or ""):
+        out.append(f"heading {side} differs from the stored one")
+    if (claim.get("lead") or "") != (stored.get("lead") or ""):
+        out.append(f"lead {side} differs from the stored one")
+    return out
+
+
 def evidence_problems(answer: dict, evidence: dict | None) -> list[str]:
-    """evidence: {'text': {file: letter text}, 'meta': {file: {'date', 'origin'}}} or None when no letters are available."""
+    """evidence: {'text': {file: letter text}, 'meta': {file: {'date', 'origin'}}, 'claims': {id: stored claim}} or None when no letters
+    are available. 'claims' is optional; with it the heading and lead of each quote are checked too."""
     problems = []
     a, b = answer["a"], answer["b"]
     if answer["label"] != "cannot tell" and (not a.get("date") or not b.get("date")):
@@ -51,6 +66,7 @@ def evidence_problems(answer: dict, evidence: dict | None) -> list[str]:
             text = evidence["text"].get(claim.get("file"))
             if text is None or not quote_in_letter(claim["text"], text):
                 problems.append(f"quote {side} is not in letter {claim.get('file')}")
+            problems.extend(context_problems(claim, side, (evidence.get("claims") or {}).get(claim.get("id"))))
             meta = evidence["meta"].get(claim.get("file"), {})
             if (claim.get("date") or None) != (meta.get("date") or None):
                 problems.append(f"date {side} does not match the letter")

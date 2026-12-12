@@ -62,3 +62,18 @@ def test_a_fragment_of_a_sentence_is_not_a_quote():
     assert not verifier.quote_in_letter("T2DM.", evidence["text"]["d.pdf"])
     assert not verifier.quote_in_letter("Simvastatin 10 mg", evidence["text"]["d.pdf"])
     assert verifier.quote_in_letter("Simvastatin 10 mg twice daily.", evidence["text"]["d.pdf"])
+
+
+def test_heading_and_lead_must_match_the_store():
+    from gegenprobe import verifier
+    letter = "Brother:\nHigh blood pressure."
+    ev = {"text": {"f.txt": letter}, "meta": {"f.txt": {"date": "2023-01-01", "origin": "member"}},
+          "claims": {"s1": {"heading": "Brother", "lead": "Family history:"}}}
+    def answer(heading, lead="Family history:"):
+        c = {"id": "s1", "text": "High blood pressure.", "file": "f.txt", "date": "2023-01-01", "origin": "member", "heading": heading, "lead": lead}
+        return {"label": "cannot tell", "a": c, "b": dict(c)}
+    assert verifier.evidence_problems(answer("Brother"), ev) == []
+    assert any("heading a" in p for p in verifier.evidence_problems(answer("Diagnoses"), ev))
+    assert any("lead a" in p for p in verifier.evidence_problems(answer("Brother", ""), ev))
+    del ev["claims"]
+    assert verifier.evidence_problems(answer("Diagnoses"), ev) == []     # no stored claims given: nothing to compare with

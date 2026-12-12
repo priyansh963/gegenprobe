@@ -11,6 +11,7 @@ with one fault added. Catch rate = share of faulty answers that were not passed 
   swapped dates        the two dates exchanged
   date missing         one date dropped while the answer still says it is a conflict or difference
   wrong date           a date taken from another letter
+  wrong heading        the real quote under a different heading than the store holds (the heading can change who it is about)
   wrong answer         a different one of the five answers
 Part 2, clean answers: correct answers with nothing wrong. Pass rate shows how often it wrongly stops a good answer.
 Part 3, the real pipeline: the answers the rules reader actually gives; how many are verified, abstained, right or wrong.
@@ -43,8 +44,11 @@ for patient, k in keys.items():
     meta_of[patient] = {d["file"]: {"date": resolved[d["file"]]["date"], "origin": d["origin"]} for d in k["documents"]}
 
 
+stored_claims = {r["id"]: r for r in map(json.loads, open("data/claims_tune.jsonl"))}
+
+
 def evidence_for(pair):
-    return {"text": text_of[pair["patient"]], "meta": meta_of[pair["patient"]]}
+    return {"text": text_of[pair["patient"]], "meta": meta_of[pair["patient"]], "claims": stored_claims}
 
 
 def answer_of(pair, label):
@@ -77,6 +81,8 @@ def faults(pair, predicted_label):
     if dates:
         a["b"]["date"] = rng.choice(dates)
     out["wrong date"] = a if dates else None
+    a = answer_of(pair, good); a["a"]["heading"] = "Invented heading"
+    out["wrong heading"] = a if pair["a"].get("heading") else None
     out["wrong answer"] = answer_of(pair, rng.choice([c for c in reasons.CLASSES if c != good]))
     return out
 
