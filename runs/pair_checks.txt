@@ -1,0 +1,287 @@
+312 training pairs, 580 selection pairs, seed 42
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 32710.21it/s]
+epoch 1: loss 1.155  tune macro-F1 0.485
+epoch 2: loss 0.377  tune macro-F1 0.572
+epoch 3: loss 0.201  tune macro-F1 0.576
+epoch 4: loss 0.127  tune macro-F1 0.597
+epoch 5: loss 0.094  tune macro-F1 0.621
+epoch 6: loss 0.086  tune macro-F1 0.619
+saved to data/models/pairs_bge_nophr
+2131 training pairs, 580 selection pairs, seed 43
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 24956.39it/s]
+epoch 1: loss 0.839  tune macro-F1 0.830
+epoch 2: loss 0.200  tune macro-F1 0.904
+epoch 3: loss 0.049  tune macro-F1 0.921
+epoch 4: loss 0.032  tune macro-F1 0.922
+epoch 5: loss 0.019  tune macro-F1 0.921
+epoch 6: loss 0.018  tune macro-F1 0.923
+saved to data/models/pairs_bge_s43
+2131 training pairs, 580 selection pairs, seed 44
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 23409.52it/s]
+epoch 1: loss 0.796  tune macro-F1 0.857
+epoch 2: loss 0.118  tune macro-F1 0.917
+epoch 3: loss 0.031  tune macro-F1 0.918
+epoch 4: loss 0.028  tune macro-F1 0.917
+epoch 5: loss 0.016  tune macro-F1 0.918
+epoch 6: loss 0.015  tune macro-F1 0.917
+saved to data/models/pairs_bge_s44
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 29472.69it/s]
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 11447.16it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 16260.48it/s]
+
+=== letters, key-labelled (75 pairs) ===
+rules                  accuracy 1.000 [1.000, 1.000]   macro-F1 1.000
+    recall per answer: real-conflict 1.00  different-context 1.00  different-dose 1.00  cannot-tell 1.00  no real difference -
+NLI only               accuracy 0.413 [0.307, 0.520]   macro-F1 0.146
+    recall per answer: real-conflict 1.00  different-context 0.00  different-dose 0.00  cannot-tell 0.00  no real difference -
+fine-tuned pair model  accuracy 0.973 [0.933, 1.000]   macro-F1 0.976
+    recall per answer: real-conflict 0.97  different-context 0.94  different-dose 1.00  cannot-tell 1.00  no real difference -
+  fine-tuned pair model minus rules: -0.027 [-0.067, +0.000]
+  fine-tuned pair model minus NLI only: +0.560 [+0.440, +0.667]
+  rules minus NLI only: +0.587 [+0.480, +0.693]
+
+=== letters, policy-labelled (51 pairs) ===
+rules                  accuracy 1.000 [1.000, 1.000]   macro-F1 1.000
+    recall per answer: real conflict -  different-context 1.00  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+NLI only               accuracy 0.490 [0.353, 0.627]   macro-F1 0.219
+    recall per answer: real conflict -  different-context 0.78  different-dose 0.00  cannot-tell 0.00  no-real 0.00
+fine-tuned pair model  accuracy 1.000 [1.000, 1.000]   macro-F1 1.000
+    recall per answer: real conflict -  different-context 1.00  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+  fine-tuned pair model minus rules: +0.000 [+0.000, +0.000]
+  fine-tuned pair model minus NLI only: +0.510 [+0.373, +0.647]
+  rules minus NLI only: +0.510 [+0.373, +0.647]
+
+=== hard pairs (60 pairs) ===
+rules                  accuracy 0.967 [0.917, 1.000]   macro-F1 0.967
+    recall per answer: real-conflict 0.92  different-context 0.92  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+NLI only               accuracy 0.433 [0.317, 0.567]   macro-F1 0.357
+    recall per answer: real-conflict 0.92  different-context 0.33  different-dose 0.00  cannot-tell 0.00  no-real 0.92
+fine-tuned pair model  accuracy 0.717 [0.600, 0.817]   macro-F1 0.649
+    recall per answer: real-conflict 0.83  different-context 0.92  different-dose 1.00  cannot-tell 0.83  no-real 0.00
+  fine-tuned pair model minus rules: -0.250 [-0.367, -0.150]
+  fine-tuned pair model minus NLI only: +0.283 [+0.067, +0.483]
+  rules minus NLI only: +0.533 [+0.383, +0.667]
+  mistakes per method:
+   rules: 2 wrong
+     HP003: gold real conflict, said no real difference
+     HP021: gold different context, said real conflict
+   NLI only: 34 wrong
+     HP005: gold real conflict, said different context
+     HP013: gold different context, said real conflict
+     HP014: gold different context, said real conflict
+     HP015: gold different context, said real conflict
+     HP017: gold different context, said real conflict
+     HP019: gold different context, said real conflict
+     HP020: gold different context, said real conflict
+     HP021: gold different context, said real conflict
+     HP023: gold different context, said real conflict
+     HP025: gold different dose or use, said real conflict
+     HP026: gold different dose or use, said real conflict
+     HP027: gold different dose or use, said real conflict
+     HP028: gold different dose or use, said real conflict
+     HP029: gold different dose or use, said real conflict
+     HP030: gold different dose or use, said real conflict
+     HP031: gold different dose or use, said real conflict
+     HP032: gold different dose or use, said real conflict
+     HP033: gold different dose or use, said real conflict
+     HP034: gold different dose or use, said real conflict
+     HP035: gold different dose or use, said real conflict
+     HP036: gold different dose or use, said real conflict
+     HP037: gold cannot tell, said real conflict
+     HP038: gold cannot tell, said real conflict
+     HP039: gold cannot tell, said real conflict
+     HP040: gold cannot tell, said different context
+     HP041: gold cannot tell, said real conflict
+     HP042: gold cannot tell, said real conflict
+     HP043: gold cannot tell, said real conflict
+     HP044: gold cannot tell, said real conflict
+     HP045: gold cannot tell, said real conflict
+     HP046: gold cannot tell, said real conflict
+     HP047: gold cannot tell, said real conflict
+     HP048: gold cannot tell, said real conflict
+     HP056: gold no real difference, said different context
+   fine-tuned pair model: 17 wrong
+     HP003: gold real conflict, said different context
+     HP012: gold real conflict, said different context
+     HP021: gold different context, said real conflict
+     HP040: gold cannot tell, said different context
+     HP044: gold cannot tell, said different context
+     HP049: gold no real difference, said different context
+     HP050: gold no real difference, said real conflict
+     HP051: gold no real difference, said real conflict
+     HP052: gold no real difference, said different context
+     HP053: gold no real difference, said real conflict
+     HP054: gold no real difference, said real conflict
+     HP055: gold no real difference, said different context
+     HP056: gold no real difference, said real conflict
+     HP057: gold no real difference, said different dose or use
+     HP058: gold no real difference, said real conflict
+     HP059: gold no real difference, said real conflict
+     HP060: gold no real difference, said different context
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 25164.05it/s]
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 17704.53it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 14939.97it/s]
+
+=== letters, key-labelled (75 pairs) ===
+rules                  accuracy 1.000 [1.000, 1.000]   macro-F1 1.000
+    recall per answer: real-conflict 1.00  different-context 1.00  different-dose 1.00  cannot-tell 1.00  no real difference -
+NLI only               accuracy 0.413 [0.307, 0.520]   macro-F1 0.146
+    recall per answer: real-conflict 1.00  different-context 0.00  different-dose 0.00  cannot-tell 0.00  no real difference -
+fine-tuned pair model  accuracy 0.960 [0.920, 1.000]   macro-F1 0.964
+    recall per answer: real-conflict 0.97  different-context 0.88  different-dose 1.00  cannot-tell 1.00  no real difference -
+  fine-tuned pair model minus rules: -0.040 [-0.080, +0.000]
+  fine-tuned pair model minus NLI only: +0.547 [+0.427, +0.653]
+  rules minus NLI only: +0.587 [+0.480, +0.693]
+
+=== letters, policy-labelled (51 pairs) ===
+rules                  accuracy 1.000 [1.000, 1.000]   macro-F1 1.000
+    recall per answer: real conflict -  different-context 1.00  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+NLI only               accuracy 0.490 [0.353, 0.627]   macro-F1 0.219
+    recall per answer: real conflict -  different-context 0.78  different-dose 0.00  cannot-tell 0.00  no-real 0.00
+fine-tuned pair model  accuracy 0.902 [0.824, 0.961]   macro-F1 0.913
+    recall per answer: real conflict -  different-context 0.84  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+  fine-tuned pair model minus rules: -0.098 [-0.176, -0.020]
+  fine-tuned pair model minus NLI only: +0.412 [+0.275, +0.569]
+  rules minus NLI only: +0.510 [+0.373, +0.647]
+
+=== hard pairs (60 pairs) ===
+rules                  accuracy 0.967 [0.917, 1.000]   macro-F1 0.967
+    recall per answer: real-conflict 0.92  different-context 0.92  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+NLI only               accuracy 0.433 [0.317, 0.567]   macro-F1 0.357
+    recall per answer: real-conflict 0.92  different-context 0.33  different-dose 0.00  cannot-tell 0.00  no-real 0.92
+fine-tuned pair model  accuracy 0.867 [0.767, 0.950]   macro-F1 0.870
+    recall per answer: real-conflict 0.75  different-context 0.83  different-dose 1.00  cannot-tell 1.00  no-real 0.75
+  fine-tuned pair model minus rules: -0.100 [-0.183, -0.017]
+  fine-tuned pair model minus NLI only: +0.433 [+0.250, +0.583]
+  rules minus NLI only: +0.533 [+0.383, +0.667]
+  mistakes per method:
+   rules: 2 wrong
+     HP003: gold real conflict, said no real difference
+     HP021: gold different context, said real conflict
+   NLI only: 34 wrong
+     HP005: gold real conflict, said different context
+     HP013: gold different context, said real conflict
+     HP014: gold different context, said real conflict
+     HP015: gold different context, said real conflict
+     HP017: gold different context, said real conflict
+     HP019: gold different context, said real conflict
+     HP020: gold different context, said real conflict
+     HP021: gold different context, said real conflict
+     HP023: gold different context, said real conflict
+     HP025: gold different dose or use, said real conflict
+     HP026: gold different dose or use, said real conflict
+     HP027: gold different dose or use, said real conflict
+     HP028: gold different dose or use, said real conflict
+     HP029: gold different dose or use, said real conflict
+     HP030: gold different dose or use, said real conflict
+     HP031: gold different dose or use, said real conflict
+     HP032: gold different dose or use, said real conflict
+     HP033: gold different dose or use, said real conflict
+     HP034: gold different dose or use, said real conflict
+     HP035: gold different dose or use, said real conflict
+     HP036: gold different dose or use, said real conflict
+     HP037: gold cannot tell, said real conflict
+     HP038: gold cannot tell, said real conflict
+     HP039: gold cannot tell, said real conflict
+     HP040: gold cannot tell, said different context
+     HP041: gold cannot tell, said real conflict
+     HP042: gold cannot tell, said real conflict
+     HP043: gold cannot tell, said real conflict
+     HP044: gold cannot tell, said real conflict
+     HP045: gold cannot tell, said real conflict
+     HP046: gold cannot tell, said real conflict
+     HP047: gold cannot tell, said real conflict
+     HP048: gold cannot tell, said real conflict
+     HP056: gold no real difference, said different context
+   fine-tuned pair model: 8 wrong
+     HP004: gold real conflict, said no real difference
+     HP005: gold real conflict, said no real difference
+     HP012: gold real conflict, said no real difference
+     HP014: gold different context, said real conflict
+     HP021: gold different context, said real conflict
+     HP050: gold no real difference, said real conflict
+     HP051: gold no real difference, said real conflict
+     HP058: gold no real difference, said real conflict
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 41072.06it/s]
+Loading weights:   0%|          | 0/106 [00:00<?, ?it/s]Loading weights: 100%|██████████| 106/106 [00:00<00:00, 16250.46it/s]
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 17349.49it/s]
+
+=== letters, key-labelled (75 pairs) ===
+rules                  accuracy 1.000 [1.000, 1.000]   macro-F1 1.000
+    recall per answer: real-conflict 1.00  different-context 1.00  different-dose 1.00  cannot-tell 1.00  no real difference -
+NLI only               accuracy 0.413 [0.307, 0.520]   macro-F1 0.146
+    recall per answer: real-conflict 1.00  different-context 0.00  different-dose 0.00  cannot-tell 0.00  no real difference -
+fine-tuned pair model  accuracy 0.960 [0.920, 1.000]   macro-F1 0.964
+    recall per answer: real-conflict 0.97  different-context 0.88  different-dose 1.00  cannot-tell 1.00  no real difference -
+  fine-tuned pair model minus rules: -0.040 [-0.080, +0.000]
+  fine-tuned pair model minus NLI only: +0.547 [+0.427, +0.653]
+  rules minus NLI only: +0.587 [+0.480, +0.693]
+
+=== letters, policy-labelled (51 pairs) ===
+rules                  accuracy 1.000 [1.000, 1.000]   macro-F1 1.000
+    recall per answer: real conflict -  different-context 1.00  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+NLI only               accuracy 0.490 [0.353, 0.627]   macro-F1 0.219
+    recall per answer: real conflict -  different-context 0.78  different-dose 0.00  cannot-tell 0.00  no-real 0.00
+fine-tuned pair model  accuracy 0.902 [0.824, 0.961]   macro-F1 0.913
+    recall per answer: real conflict -  different-context 0.84  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+  fine-tuned pair model minus rules: -0.098 [-0.176, -0.020]
+  fine-tuned pair model minus NLI only: +0.412 [+0.275, +0.569]
+  rules minus NLI only: +0.510 [+0.373, +0.647]
+
+=== hard pairs (60 pairs) ===
+rules                  accuracy 0.967 [0.917, 1.000]   macro-F1 0.967
+    recall per answer: real-conflict 0.92  different-context 0.92  different-dose 1.00  cannot-tell 1.00  no-real 1.00
+NLI only               accuracy 0.433 [0.317, 0.567]   macro-F1 0.357
+    recall per answer: real-conflict 0.92  different-context 0.33  different-dose 0.00  cannot-tell 0.00  no-real 0.92
+fine-tuned pair model  accuracy 0.883 [0.783, 0.967]   macro-F1 0.885
+    recall per answer: real-conflict 0.75  different-context 0.92  different-dose 1.00  cannot-tell 1.00  no-real 0.75
+  fine-tuned pair model minus rules: -0.083 [-0.183, +0.000]
+  fine-tuned pair model minus NLI only: +0.450 [+0.283, +0.600]
+  rules minus NLI only: +0.533 [+0.383, +0.667]
+  mistakes per method:
+   rules: 2 wrong
+     HP003: gold real conflict, said no real difference
+     HP021: gold different context, said real conflict
+   NLI only: 34 wrong
+     HP005: gold real conflict, said different context
+     HP013: gold different context, said real conflict
+     HP014: gold different context, said real conflict
+     HP015: gold different context, said real conflict
+     HP017: gold different context, said real conflict
+     HP019: gold different context, said real conflict
+     HP020: gold different context, said real conflict
+     HP021: gold different context, said real conflict
+     HP023: gold different context, said real conflict
+     HP025: gold different dose or use, said real conflict
+     HP026: gold different dose or use, said real conflict
+     HP027: gold different dose or use, said real conflict
+     HP028: gold different dose or use, said real conflict
+     HP029: gold different dose or use, said real conflict
+     HP030: gold different dose or use, said real conflict
+     HP031: gold different dose or use, said real conflict
+     HP032: gold different dose or use, said real conflict
+     HP033: gold different dose or use, said real conflict
+     HP034: gold different dose or use, said real conflict
+     HP035: gold different dose or use, said real conflict
+     HP036: gold different dose or use, said real conflict
+     HP037: gold cannot tell, said real conflict
+     HP038: gold cannot tell, said real conflict
+     HP039: gold cannot tell, said real conflict
+     HP040: gold cannot tell, said different context
+     HP041: gold cannot tell, said real conflict
+     HP042: gold cannot tell, said real conflict
+     HP043: gold cannot tell, said real conflict
+     HP044: gold cannot tell, said real conflict
+     HP045: gold cannot tell, said real conflict
+     HP046: gold cannot tell, said real conflict
+     HP047: gold cannot tell, said real conflict
+     HP048: gold cannot tell, said real conflict
+     HP056: gold no real difference, said different context
+   fine-tuned pair model: 7 wrong
+     HP004: gold real conflict, said no real difference
+     HP005: gold real conflict, said no real difference
+     HP012: gold real conflict, said no real difference
+     HP014: gold different context, said real conflict
+     HP050: gold no real difference, said real conflict
+     HP051: gold no real difference, said real conflict
+     HP058: gold no real difference, said real conflict
