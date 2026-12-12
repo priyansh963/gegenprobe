@@ -44,3 +44,16 @@ def test_cache_reuses_saved_vectors_and_recomputes_when_text_or_model_changes(tm
     dense.cached(tmp_path, "model-b", ["aa", "b"], compute)
     dense.cached(tmp_path, "model-a", ["aa", "c"], compute)
     assert calls == [2, 2, 2]
+
+
+def test_each_text_is_encoded_once_even_when_the_list_grows(tmp_path):
+    calls = []
+
+    def compute(texts):
+        calls.append(list(texts))
+        return [[float(len(t)), 0.0] for t in texts]
+
+    first = dense.cached_each(tmp_path, "m", ["aa", "b"], compute)
+    second = dense.cached_each(tmp_path, "m", ["b", "ccc", "aa"], compute)
+    assert calls == [["aa", "b"], ["ccc"]]
+    assert second.tolist() == [[1.0, 0.0], [3.0, 0.0], [2.0, 0.0]] and first.shape == (2, 2)

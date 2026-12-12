@@ -46,6 +46,22 @@ def cached(folder: str | Path, label: str, texts: list, compute) -> np.ndarray:
     return vectors
 
 
+def cached_each(folder: str | Path, label: str, texts: list[str], compute) -> np.ndarray:
+    """Like cached, but remembers every text on its own, so new texts only cost their own encoding."""
+    safe = hashlib.sha256(label.encode()).hexdigest()[:24]
+    path = Path(folder) / f"each_{safe}.npz"
+    known: dict[str, np.ndarray] = {}
+    if path.exists():
+        with np.load(path, allow_pickle=False) as saved:
+            known = dict(zip(saved["texts"].tolist(), saved["vectors"]))
+    missing = [t for t in dict.fromkeys(texts) if t not in known]
+    if missing:
+        known.update(zip(missing, np.asarray(compute(missing), dtype=np.float32)))
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(path, texts=np.array(list(known)), vectors=np.vstack(list(known.values())))
+    return np.vstack([known[t] for t in texts])
+
+
 class SentenceEncoder:
     """Any model that works with the sentence-transformers library."""
 

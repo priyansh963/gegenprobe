@@ -31,3 +31,24 @@ def test_every_built_query_has_at_least_one_correct_passage():
     built = queries.build_queries(POOL, STATEMENTS)
     assert built and all(q["relevant"] for q in built)
     assert {"allergic to aspirin", "family history of heart attack", "gout"} <= {q["text"] for q in built}
+
+
+def test_value_queries_keep_the_number_and_only_count_passages_with_that_number():
+    pool = [
+        {"pid": 0, "patient": "P1", "file": "a.txt", "heading": "", "text": "Test: HbA1c (%) | 2025: 5.8 | 2026: 6.3."},
+        {"pid": 1, "patient": "P2", "file": "a.txt", "heading": "", "text": "Test: HbA1c (%) | 2026: 7.1."},
+        {"pid": 2, "patient": "P1", "file": "a.txt", "heading": "", "text": "Amlodipine 2.5 mg."},
+    ]
+    statements = [
+        {"patient": "P1", "file": "a.txt", "kind": "lab", "concept": "HbA1c", "value": "5.8 ; 6.3",
+         "text": "test: hba1c (%) | 2025: 5.8 | 2026: 6.3."},
+        {"patient": "P2", "file": "a.txt", "kind": "lab", "concept": "HbA1c", "value": "7.1",
+         "text": "test: hba1c (%) | 2026: 7.1."},
+        {"patient": "P1", "file": "a.txt", "kind": "medicine", "concept": "amlodipine", "value": "2.5 mg",
+         "text": "amlodipine 2.5 mg."},
+    ]
+    built = {q["text"]: q for q in queries.build_value_queries(pool, statements)}
+    assert built["HbA1c 6.3"]["relevant"] == [0]
+    assert built["HbA1c 7.1"]["relevant"] == [1]
+    assert built["amlodipine 2.5 mg"]["relevant"] == [2]
+    assert all(q["style"] == "value" for q in built.values())

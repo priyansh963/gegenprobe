@@ -1,0 +1,84 @@
+method                                                        style       recall@10    MRR  nDCG@10  ms/query
+bm25_heading_and_text                                         exact           0.862  0.916    0.878      0.04
+bm25_heading_and_text                                         paraphrase      0.190  0.141    0.148      0.04
+bm25_heading_and_text                                         value           0.989  0.986    0.986      0.04
+bm25_heading_and_text                                         all             0.659  0.662    0.650      0.04
+dense:medembed-small:text                                     exact           0.809  0.918    0.814      4.24
+dense:medembed-small:text                                     paraphrase      0.666  0.757    0.667      4.24
+dense:medembed-small:text                                     value           0.854  0.821    0.750      4.24
+dense:medembed-small:text                                     all             0.770  0.837    0.746      4.24
+dense:medcpt:heading                                          exact           0.817  0.935    0.836     12.20
+dense:medcpt:heading                                          paraphrase      0.640  0.756    0.649     12.20
+dense:medcpt:heading                                          value           0.885  0.567    0.594     12.20
+dense:medcpt:heading                                          all             0.772  0.780    0.710     12.20
+rrf:bm25_heading_and_text+dense:medembed-small:text           exact           0.870  0.928    0.880      4.25
+rrf:bm25_heading_and_text+dense:medembed-small:text           paraphrase      0.532  0.477    0.460      4.25
+rrf:bm25_heading_and_text+dense:medembed-small:text           value           0.938  0.924    0.893      4.25
+rrf:bm25_heading_and_text+dense:medembed-small:text           all             0.769  0.769    0.736      4.25
+rrf:0.1*bm25_heading_and_text+dense:medembed-small:text       exact           0.840  0.919    0.848      4.22
+rrf:0.1*bm25_heading_and_text+dense:medembed-small:text       paraphrase      0.663  0.710    0.643      4.22
+rrf:0.1*bm25_heading_and_text+dense:medembed-small:text       value           0.863  0.821    0.757      4.22
+rrf:0.1*bm25_heading_and_text+dense:medembed-small:text       all             0.784  0.821    0.753      4.22
+rrf:0.2*bm25_heading_and_text+dense:medembed-small:text       exact           0.860  0.921    0.865      4.19
+rrf:0.2*bm25_heading_and_text+dense:medembed-small:text       paraphrase      0.634  0.651    0.600      4.19
+rrf:0.2*bm25_heading_and_text+dense:medembed-small:text       value           0.882  0.825    0.774      4.19
+rrf:0.2*bm25_heading_and_text+dense:medembed-small:text       all             0.786  0.802    0.749      4.19
+rrf:0.3*bm25_heading_and_text+dense:medembed-small:text       exact           0.862  0.922    0.867      4.20
+rrf:0.3*bm25_heading_and_text+dense:medembed-small:text       paraphrase      0.611  0.600    0.568      4.20
+rrf:0.3*bm25_heading_and_text+dense:medembed-small:text       value           0.892  0.844    0.795      4.20
+rrf:0.3*bm25_heading_and_text+dense:medembed-small:text       all             0.782  0.790    0.744      4.20
+rrf:0.5*bm25_heading_and_text+dense:medembed-small:text       exact           0.867  0.919    0.873      4.20
+rrf:0.5*bm25_heading_and_text+dense:medembed-small:text       paraphrase      0.585  0.536    0.529      4.20
+rrf:0.5*bm25_heading_and_text+dense:medembed-small:text       value           0.919  0.866    0.833      4.20
+rrf:0.5*bm25_heading_and_text+dense:medembed-small:text       all             0.781  0.772    0.743      4.20
+oracle:rrf:bm25_heading_and_text+dense:medembed-small:text|dense:medembed-small:text|rrf:bm25_heading_and_text+dense:medembed-small:textexact           0.870  0.928    0.880      4.17
+oracle:rrf:bm25_heading_and_text+dense:medembed-small:text|dense:medembed-small:text|rrf:bm25_heading_and_text+dense:medembed-small:textparaphrase      0.666  0.757    0.667      4.17
+oracle:rrf:bm25_heading_and_text+dense:medembed-small:text|dense:medembed-small:text|rrf:bm25_heading_and_text+dense:medembed-small:textvalue           0.938  0.924    0.893      4.17
+oracle:rrf:bm25_heading_and_text+dense:medembed-small:text|dense:medembed-small:text|rrf:bm25_heading_and_text+dense:medembed-small:textall             0.815  0.867    0.809      4.17
+oracle:bm25_heading_and_text|dense:medembed-small:text|bm25_heading_and_textexact           0.862  0.916    0.878      1.43
+oracle:bm25_heading_and_text|dense:medembed-small:text|bm25_heading_and_textparaphrase      0.666  0.757    0.667      1.43
+oracle:bm25_heading_and_text|dense:medembed-small:text|bm25_heading_and_textvalue           0.989  0.986    0.986      1.43
+oracle:bm25_heading_and_text|dense:medembed-small:text|bm25_heading_and_textall             0.825  0.878    0.831      1.43
+oracle:dense:medembed-small:text|dense:medembed-small:text|bm25_heading_and_textexact           0.809  0.918    0.814      2.76
+oracle:dense:medembed-small:text|dense:medembed-small:text|bm25_heading_and_textparaphrase      0.666  0.757    0.667      2.76
+oracle:dense:medembed-small:text|dense:medembed-small:text|bm25_heading_and_textvalue           0.989  0.986    0.986      2.76
+oracle:dense:medembed-small:text|dense:medembed-small:text|bm25_heading_and_textall             0.804  0.879    0.806      2.76
+
+MRR on all queries with its 95% range (ranges that overlap are not a real difference):
+  oracle:dense:medembed-small:text|dense:medembed-small:text|bm25_heading_and_text0.879  [0.837 to 0.919]
+  oracle:bm25_heading_and_text|dense:medembed-small:text|bm25_heading_and_text0.878  [0.835 to 0.918]
+  oracle:rrf:bm25_heading_and_text+dense:medembed-small:text|dense:medembed-small:text|rrf:bm25_heading_and_text+dense:medembed-small:text0.867  [0.825 to 0.906]
+  dense:medembed-small:text                                     0.837  [0.791 to 0.880]
+  rrf:0.1*bm25_heading_and_text+dense:medembed-small:text       0.821  [0.775 to 0.866]
+  rrf:0.2*bm25_heading_and_text+dense:medembed-small:text       0.802  [0.756 to 0.849]
+  rrf:0.3*bm25_heading_and_text+dense:medembed-small:text       0.790  [0.741 to 0.838]
+  dense:medcpt:heading                                          0.780  [0.730 to 0.827]
+  rrf:0.5*bm25_heading_and_text+dense:medembed-small:text       0.772  [0.723 to 0.823]
+  rrf:bm25_heading_and_text+dense:medembed-small:text           0.769  [0.716 to 0.821]
+  bm25_heading_and_text                                         0.662  [0.596 to 0.731]
+
+Does the merge beat each of its parts? (difference in MRR, 95% range; a range above 0 = real gain)
+  bm25_heading_and_text+dense:medembed-small:t vs bm25_heading_and_text               exact      +0.012  [-0.022 to +0.048]
+  bm25_heading_and_text+dense:medembed-small:t vs bm25_heading_and_text               paraphrase +0.336  [+0.239 to +0.440]
+  bm25_heading_and_text+dense:medembed-small:t vs bm25_heading_and_text               value      -0.062  [-0.112 to -0.018]
+  bm25_heading_and_text+dense:medembed-small:t vs bm25_heading_and_text               all        +0.107  [+0.063 to +0.155]
+  bm25_heading_and_text+dense:medembed-small:t vs dense:medembed-small:text           exact      +0.010  [-0.020 to +0.040]
+  bm25_heading_and_text+dense:medembed-small:t vs dense:medembed-small:text           paraphrase -0.280  [-0.382 to -0.190]
+  bm25_heading_and_text+dense:medembed-small:t vs dense:medembed-small:text           value      +0.103  [+0.047 to +0.170]
+  bm25_heading_and_text+dense:medembed-small:t vs dense:medembed-small:text           all        -0.068  [-0.112 to -0.025]
+  0.1*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           exact      +0.001  [+0.000 to +0.004]
+  0.1*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           paraphrase -0.047  [-0.097 to -0.005]
+  0.1*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           value      +0.000  [+0.000 to +0.000]
+  0.1*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           all        -0.016  [-0.034 to -0.001]
+  0.2*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           exact      +0.003  [+0.001 to +0.008]
+  0.2*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           paraphrase -0.106  [-0.174 to -0.048]
+  0.2*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           value      +0.004  [+0.000 to +0.012]
+  0.2*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           all        -0.035  [-0.060 to -0.013]
+  0.3*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           exact      +0.004  [-0.001 to +0.009]
+  0.3*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           paraphrase -0.157  [-0.237 to -0.085]
+  0.3*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           value      +0.024  [+0.005 to +0.051]
+  0.3*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           all        -0.048  [-0.078 to -0.019]
+  0.5*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           exact      +0.001  [-0.018 to +0.016]
+  0.5*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           paraphrase -0.220  [-0.314 to -0.135]
+  0.5*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           value      +0.045  [+0.014 to +0.087]
+  0.5*bm25_heading_and_text+dense:medembed-sma vs dense:medembed-small:text           all        -0.065  [-0.102 to -0.031]

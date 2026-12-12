@@ -2,8 +2,9 @@
 
 Usage:  python scripts/compare_retrieval.py [split] [method ...]
 Methods: bm25_text_only | bm25_heading_and_text | dense:<model>:<text|heading>
-         rrf:<method>+<method>[+...]   (merge of the listed methods)
-         dense-all | rrf-trial         (ready-made sets)
+         rrf:<method>+<method>[+...]   (merge; write 0.3*<method> to give a method less weight)
+         oracle:<exact method>|<paraphrase method>|<value method>   (perfect router, an upper bound)
+         dense-all | rrf-trial | weight-trial | oracle-trial        (ready-made sets)
 Models:  bge-small, medembed-small, pubmedbert, medcpt
 """
 import json
@@ -22,6 +23,8 @@ K = 10          # results we score
 DEPTH = 50      # how deep each method's list is before merging
 RRF_K = 60
 _encoders = {}
+style_of = {q["text"]: q["style"] for q in queries}      # only the oracle router may look at this
+STYLES = [style for style in ("exact", "paraphrase", "value") if style in set(style_of.values())] + ["all"]
 
 
 def encoder_for(model: str):
@@ -58,7 +61,7 @@ def dense_method(model: str, with_heading: bool):
     vectors = dense.cached("data/cache", f"{label}|passages|{mode}", keys,
                            lambda _: encoder_for(model).passages(items, with_heading))
     wanted = sorted({q["text"] for q in queries})
-    query_vectors = dense.cached("data/cache", f"{label}|queries", wanted, lambda t: encoder_for(model).queries(t))
+    query_vectors = dense.cached_each("data/cache", f"{label}|queries", wanted, lambda t: encoder_for(model).queries(t))
     by_text = dict(zip(wanted, query_vectors))
     index = dense.DenseIndex()
     index.add([p["pid"] for p in pool], vectors)
@@ -67,12 +70,23 @@ def dense_method(model: str, with_heading: bool):
 
 def build(name: str):
     """Returns (search function, encoding ms per query or None if it could not be measured)."""
+    if name.startswith("oracle:"):
+        exact, paraphrase, value = (build(part) for part in name[7:].split("|"))
+        chosen = {"exact": exact, "paraphrase": paraphrase, "value": value}
+        costs = [c for _, c in chosen.values()]
+        # the oracle only runs one method per query, so its cost is the average of the three
+        total = None if any(c is None for c in costs) else sum(costs) / 3
+        return (lambda text, k: chosen[style_of[text]][0](text, k)), total
     if name.startswith("rrf:"):
-        parts = [build(part) for part in name[4:].split("+")]
+        weights, parts = [], []
+        for part in name[4:].split("+"):
+            weight, _, rest = part.partition("*")
+            weights.append(float(weight) if rest else 1.0)
+            parts.append(build(rest or part))
         costs = [cost for _, cost in parts]
         total = None if any(c is None for c in costs) else sum(costs)
         searches = [search for search, _ in parts]
-        return (lambda text, k: [pid for pid, _ in fusion.rrf([s(text, DEPTH) for s in searches], RRF_K)][:k]), total
+        return (lambda text, k: [pid for pid, _ in fusion.rrf([s(text, DEPTH) for s in searches], RRF_K, weights)][:k]), total
     if name == "bm25_text_only":
         return bm25_method(False)
     if name == "bm25_heading_and_text":
@@ -83,6 +97,12 @@ def build(name: str):
 
 PRESETS = {
     "dense-all": [f"dense:{m}:{mode}" for m in dense.LABELS for mode in ("text", "heading")],
+    "weight-trial": [f"rrf:{w}*bm25_heading_and_text+dense:medembed-small:text" for w in (0.1, 0.2, 0.3, 0.5)],
+    "oracle-trial": [
+        "oracle:rrf:bm25_heading_and_text+dense:medembed-small:text|dense:medembed-small:text|rrf:bm25_heading_and_text+dense:medembed-small:text",
+        "oracle:bm25_heading_and_text|dense:medembed-small:text|bm25_heading_and_text",
+        "oracle:dense:medembed-small:text|dense:medembed-small:text|bm25_heading_and_text",
+    ],
     "rrf-trial": [
         "rrf:bm25_heading_and_text+dense:medembed-small:text",
         "rrf:bm25_heading_and_text+dense:medcpt:heading",
@@ -115,7 +135,7 @@ for name in names:
     per_query[name] = scores
     result = {"setup_seconds": setup, "search_ms_per_query": search_ms, "encode_ms_per_query": encode_ms,
               "total_ms_per_query": total_ms}
-    for style in ("exact", "paraphrase", "all"):
+    for style in STYLES:
         picked = [i for i, s in enumerate(scores["style"]) if style == "all" or s == style]
         result[style] = {"queries": len(picked)}
         for metric, key in (("recall@10", "recall"), ("mrr", "mrr"), ("ndcg@10", "ndcg")):
@@ -140,7 +160,7 @@ for name in names:
     for part in name[4:].split("+"):
         if part not in per_query:
             continue
-        for style in ("exact", "paraphrase", "all"):
+        for style in STYLES:
             picked = [i for i, s in enumerate(per_query[name]["style"]) if style == "all" or s == style]
             diff, low, high = metrics.paired_difference([per_query[name]["mrr"][i] for i in picked],
                                                         [per_query[part]["mrr"][i] for i in picked])
