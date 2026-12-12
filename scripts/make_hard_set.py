@@ -9,8 +9,8 @@ P, R = "patient", "relative"
 ROWS = []
 
 
-def add(category, text, target, status, subject=P, heading="", lead="", note=""):
-    ROWS.append((category, heading, lead, text, target, status, subject, note))
+def add(category, text, target, status, subject=P, heading="", lead="", note="", time=None):
+    ROWS.append((category, heading, lead, text, target, status, subject, note, time))
 
 
 # suspected, worded in ways the rules do not know
@@ -158,6 +158,42 @@ for text, target, status, subject in [
 ]:
     add("control", text, target, status, subject)
 
+# time: the same condition worded as an earlier event or as today's state. Written after the cue-word rule was fixed.
+for text, target, status, time, heading, lead, note in [
+    ("Stroke in 2019.", "stroke", "present", "past", "", "", ""),
+    ("Fractured wrist as a child.", "wrist fracture", "present", "past", "", "", ""),
+    ("Pneumonia last winter.", "pneumonia", "present", "past", "", "", ""),
+    ("Resolved anaemia.", "anaemia", "present", "past", "", "", "check: resolved, so not present now"),
+    ("Had chest pain two years ago.", "chest pain", "present", "past", "", "", ""),
+    ("Previously diagnosed with asthma.", "asthma", "present", "past", "", "", ""),
+    ("Was a smoker until 2018.", "smoking", "present", "past", "", "", ""),
+    ("Gout flare in March.", "gout", "present", "past", "", "", ""),
+    ("Prior myocardial infarction.", "heart attack", "present", "past", "", "", ""),
+    ("Diabetes diagnosed ten years ago.", "diabetes", "present", "past", "", "", "check: diagnosis is past, the condition may be ongoing"),
+    ("Migraine since childhood.", "migraine", "present", "current", "", "", "check: ongoing, so current"),
+    ("No previous surgery.", "surgery", "denied", "past", "", "", ""),
+    ("Never had a stroke.", "stroke", "denied", "past", "", "", ""),
+    ("Denied any fever last week.", "fever", "denied", "past", "", "", ""),
+    ("Stroke this week.", "stroke", "present", "current", "", "", ""),
+    ("Chest pain today.", "chest pain", "present", "current", "", "", ""),
+    ("Currently has pneumonia.", "pneumonia", "present", "current", "", "", ""),
+    ("Gout flare ongoing.", "gout", "present", "current", "", "", ""),
+    ("Active smoker.", "smoking", "present", "current", "", "", ""),
+    ("Fever since yesterday.", "fever", "present", "current", "", "", ""),
+    ("Denies fever today.", "fever", "denied", "current", "", "", ""),
+    ("Chest pain on admission.", "chest pain", "present", "current", "", "", ""),
+    ("Anaemia, persisting.", "anaemia", "present", "current", "", "", ""),
+    ("Presently on amlodipine.", "amlodipine", "present", "current", "", "", ""),
+    ("Hypertension, ongoing.", "hypertension", "present", "current", "", "", ""),
+    ("Asthma.", "asthma", "present", "past", "Past medical history", "", ""),
+    ("Pneumonia.", "pneumonia", "present", "past", "Previous illnesses", "", ""),
+    ("Stroke.", "stroke", "present", "past", "", "History:", ""),
+    ("Appendectomy.", "appendectomy", "present", "past", "Surgical history", "", ""),
+    ("Hypertension.", "hypertension", "present", "current", "Current problems", "", ""),
+    ("Gout.", "gout", "present", "current", "Active problems", "", ""),
+]:
+    add("time", text, target, status, heading=heading, lead=lead, note=note, time=time)
+
 # time: "past" means the sentence describes an earlier time (history, "had", a dated event). Everything else is current.
 # "No history of X" counts as past: it denies earlier events, so it clashes with "stroke in 2019" but not with "denies chest pain".
 PAST = {
@@ -175,8 +211,8 @@ with open("datasets/hard_claims.csv", "w", newline="") as out:
     writer.writerow(["id", "category", "heading", "lead", "text", "target", "status", "subject", "time", "note",
                      "his_status", "his_subject", "his_time", "his_note"])
     for number, row in enumerate(ROWS, 1):
-        category, heading, lead, text, target, status, subject, note = row
-        time = "past" if text in PAST else "current"
+        category, heading, lead, text, target, status, subject, note, time = row
+        time = time or ("past" if text in PAST else "current")
         note = "; ".join(x for x in (note, PAST.get(text, ""), CHECK_CURRENT.get(text, "")) if x)
         writer.writerow([f"H{number:03}", category, heading, lead, text, target, status, subject, time, note,
                          "", "", "", ""])
