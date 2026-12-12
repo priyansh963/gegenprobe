@@ -28,3 +28,16 @@ def test_classification_report_counts_hits_and_misses():
     assert report["accuracy"] == 0.75
     assert report["a"]["recall"] == 0.5 and report["a"]["precision"] == 1.0
     assert report["b"]["precision"] == 2 / 3 and report["b"]["recall"] == 1.0
+
+
+def test_hard_set_has_valid_labels_unique_ids_and_his_label_wins(tmp_path):
+    examples, _ = claims.load_hard_set()
+    assert len(examples) > 100
+    assert len({e["id"] for e in examples}) == len(examples)
+    assert {e["status"] for e in examples} <= set(claims.STATUSES)
+    assert {e["subject"] for e in examples} <= set(claims.SUBJECTS)
+    sheet = tmp_path / "h.csv"
+    sheet.write_text("id,category,heading,lead,text,target,status,subject,note,his_status,his_subject,his_note\n"
+                     "H1,c,,,Gout.,gout,present,patient,,suspected,,\n")
+    loaded, reviewed = claims.load_hard_set(sheet)
+    assert loaded[0]["status"] == "suspected" and loaded[0]["subject"] == "patient" and reviewed == 1

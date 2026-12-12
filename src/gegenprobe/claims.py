@@ -89,3 +89,18 @@ def rule_subject(example: dict, use_context: bool) -> str:
     if use_context:
         text = norm(f"{example['lead']} {example['heading']} {example['text']}")
     return "relative" if RELATIVE.search(text) else "patient"
+
+
+def load_hard_set(path="datasets/hard_claims.csv") -> tuple[list[dict], int]:
+    """Hard examples. A label he wrote in his_status / his_subject replaces mine. Also returns how many are reviewed."""
+    import csv
+    examples, reviewed = [], 0
+    with open(path, newline="") as handle:
+        for row in csv.DictReader(handle):
+            status = row["his_status"].strip() or row["status"]
+            subject = row["his_subject"].strip() or row["subject"]
+            reviewed += bool(row["his_status"].strip() or row["his_subject"].strip())
+            examples.append({"id": row["id"], "category": row["category"], "heading": row["heading"],
+                             "lead": row["lead"], "text": row["text"], "target": row["target"],
+                             "status": status, "subject": subject})
+    return examples, reviewed
