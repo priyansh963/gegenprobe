@@ -1,0 +1,382 @@
+{
+ "letters": {
+  "rules": {
+   "entities": {
+    "CONDITION": {
+     "precision": 0.9704142011834319,
+     "recall": 0.9704142011834319,
+     "f1": 0.9704142011834319,
+     "gold": 338
+    },
+    "DRUG": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 152
+    },
+    "DOSE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 114
+    },
+    "LAB": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 39
+    },
+    "DATE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 78
+    },
+    "VALUE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 78
+    },
+    "RELATIVE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 17
+    },
+    "REACTION": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 4
+    },
+    "ALL": {
+     "precision": 0.9878048780487805,
+     "recall": 0.9878048780487805,
+     "f1": 0.9878048780487805,
+     "gold": 820
+    }
+   },
+   "relations": {
+    "has_dose": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 114,
+     "f1": 1.0
+    },
+    "causes_reaction": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 4,
+     "f1": 1.0
+    },
+    "family": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 21,
+     "f1": 1.0
+    },
+    "measured": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 78,
+     "f1": 1.0
+    },
+    "ALL": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 217,
+     "f1": 1.0
+    }
+   },
+   "f1_range": [
+    0.9780361757105943,
+    0.9951515151515151
+   ]
+  },
+  "fine-tuned": {
+   "entities": {
+    "CONDITION": {
+     "precision": 0.9712643678160919,
+     "recall": 1.0,
+     "f1": 0.9854227405247813,
+     "gold": 338
+    },
+    "DRUG": {
+     "precision": 1.0,
+     "recall": 0.9342105263157895,
+     "f1": 0.9659863945578232,
+     "gold": 152
+    },
+    "DOSE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 114
+    },
+    "LAB": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 39
+    },
+    "DATE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 78
+    },
+    "VALUE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 78
+    },
+    "RELATIVE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 17
+    },
+    "REACTION": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 4
+    },
+    "ALL": {
+     "precision": 0.9878048780487805,
+     "recall": 0.9878048780487805,
+     "f1": 0.9878048780487805,
+     "gold": 820
+    }
+   },
+   "relations": {
+    "has_dose": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 114,
+     "f1": 1.0
+    },
+    "causes_reaction": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 4,
+     "f1": 1.0
+    },
+    "family": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 21,
+     "f1": 1.0
+    },
+    "measured": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 78,
+     "f1": 1.0
+    },
+    "ALL": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "gold": 217,
+     "f1": 1.0
+    }
+   },
+   "f1_range": [
+    0.979746835443038,
+    0.995049504950495
+   ]
+  }
+ },
+ "hard": {
+  "rules": {
+   "entities": {
+    "CONDITION": {
+     "precision": 1.0,
+     "recall": 0.7368421052631579,
+     "f1": 0.8484848484848484,
+     "gold": 19
+    },
+    "DRUG": {
+     "precision": 1.0,
+     "recall": 0.9375,
+     "f1": 0.967741935483871,
+     "gold": 16
+    },
+    "DOSE": {
+     "precision": 0.9166666666666666,
+     "recall": 0.9166666666666666,
+     "f1": 0.9166666666666666,
+     "gold": 12
+    },
+    "LAB": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 4
+    },
+    "DATE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 5
+    },
+    "VALUE": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "gold": 4
+    },
+    "RELATIVE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 10
+    },
+    "REACTION": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0,
+     "gold": 4
+    },
+    "ALL": {
+     "precision": 0.9833333333333333,
+     "recall": 0.7972972972972973,
+     "f1": 0.8805970149253731,
+     "gold": 74
+    }
+   },
+   "relations": {
+    "has_dose": {
+     "precision": 0.9090909090909091,
+     "recall": 0.8333333333333334,
+     "gold": 12,
+     "f1": 0.8695652173913043
+    },
+    "causes_reaction": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "gold": 4,
+     "f1": 0.0
+    },
+    "family": {
+     "precision": 1.0,
+     "recall": 0.7777777777777778,
+     "gold": 9,
+     "f1": 0.8750000000000001
+    },
+    "measured": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "gold": 0,
+     "f1": 0.0
+    },
+    "ALL": {
+     "precision": 0.9444444444444444,
+     "recall": 0.68,
+     "gold": 25,
+     "f1": 0.7906976744186047
+    }
+   },
+   "f1_range": [
+    0.8244274809160305,
+    0.9285714285714286
+   ]
+  },
+  "fine-tuned": {
+   "entities": {
+    "CONDITION": {
+     "precision": 0.782608695652174,
+     "recall": 0.9473684210526315,
+     "f1": 0.8571428571428571,
+     "gold": 19
+    },
+    "DRUG": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 16
+    },
+    "DOSE": {
+     "precision": 0.5333333333333333,
+     "recall": 0.6666666666666666,
+     "f1": 0.5925925925925926,
+     "gold": 12
+    },
+    "LAB": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 4
+    },
+    "DATE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 5
+    },
+    "VALUE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 4
+    },
+    "RELATIVE": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "gold": 10
+    },
+    "REACTION": {
+     "precision": 0.5,
+     "recall": 0.75,
+     "f1": 0.6,
+     "gold": 4
+    },
+    "ALL": {
+     "precision": 0.8192771084337349,
+     "recall": 0.918918918918919,
+     "f1": 0.8662420382165605,
+     "gold": 74
+    }
+   },
+   "relations": {
+    "has_dose": {
+     "precision": 0.6666666666666666,
+     "recall": 0.6666666666666666,
+     "gold": 12,
+     "f1": 0.6666666666666666
+    },
+    "causes_reaction": {
+     "precision": 0.6,
+     "recall": 0.75,
+     "gold": 4,
+     "f1": 0.6666666666666665
+    },
+    "family": {
+     "precision": 0.9,
+     "recall": 1.0,
+     "gold": 9,
+     "f1": 0.9473684210526316
+    },
+    "measured": {
+     "precision": 0.0,
+     "recall": 0.0,
+     "gold": 0,
+     "f1": 0.0
+    },
+    "ALL": {
+     "precision": 0.7407407407407407,
+     "recall": 0.8,
+     "gold": 25,
+     "f1": 0.7692307692307692
+    }
+   },
+   "f1_range": [
+    0.7922077922077922,
+    0.923076923076923
+   ]
+  }
+ }
+}
