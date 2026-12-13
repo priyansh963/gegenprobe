@@ -1,0 +1,220 @@
+text,label
+metformin 500 mg,exact
+HbA1c 7.2,exact
+does P05 take lisinopril,exact
+sertraline dose,exact
+LDL cholesterol 3.1,exact
+aspirin allergy,exact
+BMI 31.4,exact
+penicillin,exact
+systolic blood pressure 140,exact
+warfarin 5 mg,exact
+ferritin 12,exact
+atorvastatin 40 mg,exact
+has anyone been prescribed metoprolol,exact
+eGFR 45,exact
+insulin glargine 20 units,exact
+hemoglobin 9.8,exact
+creatinine 1.4,exact
+sleep apnea,exact
+type 2 diabetes mellitus,exact
+does the patient have asthma,exact
+albuterol dose,exact
+clopidogrel 75 mg,exact
+TSH 6.1,exact
+potassium 5.2,exact
+heart attack,exact
+codeine allergy,exact
+osteoporosis,exact
+amlodipine 5 mg,exact
+triglycerides 2.3,exact
+show anaemia,exact
+is the patient on simvastatin,exact
+carpal tunnel syndrome,exact
+hyperlipidaemia,exact
+ischaemic heart disease,exact
+paracetamol 162.5 mg twice daily,exact
+glucose 7.8,exact
+allergic to sulfa,exact
+epilepsy,exact
+furosemide 40 mg,exact
+medicine to thin the blood,meaning
+trouble breathing at night,meaning
+high sugar levels in the blood,meaning
+swollen and painful joints,meaning
+weak and brittle bones,meaning
+pill for high blood pressure,meaning
+chest pain when walking,meaning
+low iron in the blood,meaning
+reaction to a painkiller,meaning
+kidneys not filtering well,meaning
+drug that lowers cholesterol,meaning
+the patient stops breathing while asleep,meaning
+shortness of breath on exertion,meaning
+tablet for water retention,meaning
+irregular heartbeat,meaning
+infection of the lungs,meaning
+skin rash after taking medicine,meaning
+difficulty falling asleep,meaning
+nerve damage in the feet,meaning
+high pressure inside the eye,meaning
+blocked arteries in the heart,meaning
+sugar disease,meaning
+pain medicine for arthritis,meaning
+feeling very tired all the time,meaning
+swelling of the ankles,meaning
+allergic to nuts,meaning
+stomach acid medication,meaning
+low mood and sadness,meaning
+blood sugar medication,meaning
+breathing medicine for wheezing,meaning
+fatty liver,meaning
+bone thinning with age,meaning
+memory loss,meaning
+frequent urination at night,meaning
+trouble swallowing,meaning
+cloudy vision,meaning
+sore throat and fever,meaning
+heart muscle weakness,meaning
+thyroid that is underactive,meaning
+fits and seizures,meaning
+hemoglobin before 2024,time
+allergies recorded after March 2025,time
+latest blood pressure reading,time
+medications in the 2023 clinic note,time
+has the dose changed since 2022,time
+when was diabetes first mentioned,time
+what did the 2022 discharge letter say about asthma,time
+history before the referral,time
+the newest letter,time
+earliest mention of hypertension,time
+between 2023 and 2025,time
+last year's lab results,time
+what changed since the previous visit,time
+most recent medication list,time
+diagnoses made before 2020,time
+which letter came first,time
+what was prescribed in 2024,time
+cholesterol trend over time,time
+the follow-up after the referral,time
+conditions noted in the last six months,time
+was the aspirin allergy mentioned before 2023,time
+blood sugar readings in 2025,time
+the oldest record for P03,time
+letters written in December 2023,time
+when did the dose of metoprolol change,time
+status as of January 2026,time
+recent allergies,time
+current medicines,time
+former conditions,time
+after the hospital discharge,time
+during 2023,time
+since the last referral,time
+as of today,time
+the previous medication list,time
+how has weight changed since 2022,time
+the second letter after the discharge,time
+is the allergy still current in 2026,time
+what was noted in the first letter,time
+new diagnoses this year,time
+what was the blood pressure in November 2023,time
+which relative had heart disease,relation
+does the brother have high blood pressure,relation
+who in the family has diabetes,relation
+what drug caused the rash,relation
+which medicine is linked to the cough,relation
+the father's illnesses,relation
+what does the mother suffer from,relation
+reaction caused by penicillin,relation
+conditions of the patient's sister,relation
+family members with cancer,relation
+side effects of metformin,relation
+which drug is the 10 mg dose for,relation
+who wrote the referral,relation
+which doctor ordered the lab,relation
+is the stroke on the mother's side,relation
+what illnesses run in the family,relation
+allergies of the patient's father,relation
+which medication goes with epilepsy,relation
+why was warfarin prescribed,relation
+what does the patient take for asthma,relation
+who referred the patient,relation
+which condition does aspirin treat here,relation
+family history of breast cancer,relation
+did a sibling have asthma,relation
+are any relatives diabetic,relation
+what medication is the allergy reaction tied to,relation
+which test measured the high sugar,relation
+what is linked to the kidney problems,relation
+who supplied the follow-up note,relation
+which drug interacts with clopidogrel,relation
+does anyone related have epilepsy,relation
+symptoms caused by the medication,relation
+the dose that belongs to each medicine,relation
+what caused the nausea,relation
+relatives with high cholesterol,relation
+the brother's diagnoses,relation
+what was prescribed for the arthritis,relation
+which drug is the patient allergic to and what reaction,relation
+her mother's heart attack,relation
+connection between diabetes and kidney disease,relation
+list all diagnoses from before March 2022,time
+what medications were active in mid 2024,time
+the last time the patient had a blood test,time
+when was the hypertension first written down,time
+everything recorded after the transfer,time
+medication changes over the past two years,time
+which letter is the most recent,time
+labs from the previous quarter,time
+has anything been added since 2025,time
+what did the earlier discharge say,time
+were there allergies before the referral,time
+oldest and newest blood pressure,time
+how long has the patient been on metformin,time
+changes between the first and second letters,time
+what is documented for April 2026,time
+the state of the allergy list in 2022,time
+findings dated before the follow-up,time
+the second most recent clinic note,time
+history up to the end of 2023,time
+did the diagnosis exist a year ago,time
+medicines at the time of discharge,time
+conditions that appeared later,time
+in which year was asthma first noted,time
+recent labs only,time
+what was true on 1 June 2025,time
+letters from the last month,time
+is the earlier dose still valid today,time
+newer letters that disagree,time
+what happened after the admission,time
+from the start of the record until now,time
+which relatives are named in the letters,relation
+does the patient's father have heart disease,relation
+what is the mother's diagnosis,relation
+did the brother or the sister have diabetes,relation
+medicine that triggered the allergy,relation
+which condition was the drug given for,relation
+the cause of the swelling,relation
+who is the author of the clinic note,relation
+which clinic wrote the discharge,relation
+is the illness the patient's own or a relative's,relation
+siblings with asthma,relation
+which side of the family has cancer,relation
+reaction connected to aspirin,relation
+which lab test belongs to the diabetes diagnosis,relation
+which drug did the cardiologist prescribe,relation
+the doctor behind the referral,relation
+diseases the grandmother had,relation
+what goes together with the high cholesterol,relation
+what the allergy was caused by,relation
+who in the family took insulin,relation
+which findings relate to the kidney disease,relation
+the patient's son and his conditions,relation
+a medicine and the reaction it produced,relation
+what else is linked to the sleep apnea,relation
+relatives with the same illness as the patient,relation
+which clinic supplied the medicine list,relation
+what is the sister being treated for,relation
+why is the patient on clopidogrel,relation
+a drug that causes a cough,relation
+who diagnosed the epilepsy,relation

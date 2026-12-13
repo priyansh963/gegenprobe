@@ -77,3 +77,45 @@ def test_summary_yes_no_conflict_and_relative():
 def test_context_names_the_brother():
     assert pipeline.context_of({"lead": "Family history:", "heading": "Brother"}) == "Family history > Brother"
     assert pipeline.context_of({"lead": "", "heading": ""}) == ""
+
+
+def test_parse_time_windows():
+    p = pipeline.parse_time
+    assert p("hemoglobin before 2024") == {"to": "2023-12-31"}
+    assert p("allergies recorded after March 2025") == {"from": "2025-04-01"}
+    assert p("between 2023 and 2025") == {"from": "2023-01-01", "to": "2025-12-31"}
+    assert p("blood pressure in November 2023") == {"from": "2023-11-01", "to": "2023-11-30"}
+    assert p("status as of January 2026") == {"to": "2026-01-31"}
+    assert p("medications in the 2023 clinic note") == {"from": "2023-01-01", "to": "2023-12-31"}
+    assert p("latest blood pressure reading") == {"pick": "newest"}
+    assert p("earliest mention of hypertension") == {"pick": "oldest"}
+    assert p("since the last referral") is None and p("no time here") is None
+
+
+def test_apply_time_and_pairs():
+    rows = [row("1", "present", "patient", "2022-01-01"), row("2", "present", "patient", "2024-05-01", "g"), row("3", "present", "patient", None, "h")]
+    kept, undated = pipeline.apply_time(rows, {"to": "2023-12-31"})
+    assert [r["id"] for r in kept] == ["1"] and undated == 1
+    newest, _ = pipeline.apply_time(rows, {"pick": "newest"})
+    assert [r["id"] for r in newest] == ["2"]
+    pair = {"a": {"date": "2022-01-01"}, "b": {"date": "2024-05-01"}}
+    assert not pipeline.pair_in_window(pair, {"to": "2023-12-31"}, {"2022-01-01"})
+    assert pipeline.pair_in_window(pair, {"pick": "newest"}, {"2024-05-01"})
+
+
+def test_relatives():
+    assert pipeline.relative_words("does the brother have high blood pressure") == ["brother"]
+    assert pipeline.relative_words("what illnesses run in the family") == []
+    assert pipeline.relative_words("hello") is None
+    rows = [row("1", "present", "relative", "2023-01-01"), row("2", "present", "patient", "2023-01-01", "g"), row("3", "present", "relative", "2023-01-01", "h")]
+    rows[0]["text"], rows[2]["text"] = "High blood pressure.", "High blood pressure."
+    claims = {"1": {"heading": "Brother", "lead": "Family history:"}, "3": {"heading": "Father", "lead": "Family history:"}}
+    assert [r["id"] for r in pipeline.filter_relatives(rows, ["brother"], claims)] == ["1"]
+    assert [r["id"] for r in pipeline.filter_relatives(rows, [], claims)] == ["1", "3"]
+
+
+def test_retrieve_topic_votes_by_rank():
+    rows = [{"concept": "a"}, {"concept": "b"}, {"concept": "b"}]
+    best, hits = pipeline.retrieve_topic(rows, ["x", "y", "z"], "q", lambda q, t, k: [1, 0, 2][:k], k=3)
+    assert best == "b" and len(hits) == 3
+    assert pipeline.retrieve_topic(rows, ["x"], "q", lambda q, t, k: [], k=3) == (None, [])
