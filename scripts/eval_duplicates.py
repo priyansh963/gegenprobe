@@ -22,17 +22,19 @@ rng = random.Random(11)
 PER_TYPE = 30
 
 # ---- the tune letters
-letters = {}
+letters, short = {}, {}
 for key_file in sorted(Path("data/key").glob("P*.json")):
     key = json.loads(key_file.read_text())
     if key["split"] != "tune":
         continue
     for doc in key["documents"]:
         text = "\n".join(p.text for p in load_document(Path("data/corpus") / key["patient"] / doc["file"]))
+        short[(key["patient"], doc["file"])] = text            # every letter, short lab reports too
         if len(text.split()) >= 40:
-            letters[(key["patient"], doc["file"])] = text
+            letters[(key["patient"], doc["file"])] = text      # only these are used to make the changed copies
 names = sorted(letters)
-print(f"{len(names)} tune letters from {len({p for p, _ in names})} patients")
+all_names = sorted(short)
+print(f"{len(all_names)} tune letters from {len({p for p, _ in all_names})} patients ({len(names)} are 40 words or longer and get changed copies)")
 
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -103,12 +105,15 @@ for group, make, label in (("format change", reformat, "near_copy"), ("one word 
             made += 1
         if made == PER_TYPE:
             break
-same = [(a, b) for a in names for b in names if a < b and a[0] == b[0]]
-cross = [(a, b) for a in names for b in names if a < b and a[0] != b[0]]
+same = [(a, b) for a in all_names for b in all_names if a < b and a[0] == b[0]]
+cross = [(a, b) for a in all_names for b in all_names if a < b and a[0] != b[0]]
+lab = [(a, b) for a, b in cross if "lab" in a[1] and "lab" in b[1]]
 for a, b in rng.sample(same, 60):
-    cases.append(("different letter, same patient", "different", letters[a], letters[b]))
+    cases.append(("different letter, same patient", "different", short[a], short[b]))
 for a, b in rng.sample(cross, 30):
-    cases.append(("different letter, other patient", "different", letters[a], letters[b]))
+    cases.append(("different letter, other patient", "different", short[a], short[b]))
+for a, b in rng.sample(lab, min(30, len(lab))):
+    cases.append(("lab reports of two patients", "different", short[a], short[b]))
 print(f"{len(cases)} cases:", dict(Counter(c[0] for c in cases)))
 
 # ---- score with three methods

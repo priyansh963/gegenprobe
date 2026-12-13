@@ -92,8 +92,8 @@ class Store:
         for name, in self._db.execute("SELECT name FROM documents ORDER BY id").fetchall():
             old_text = "\n".join(r[0] for r in self._db.execute(
                 "SELECT p.text FROM passages p JOIN documents d ON d.id = p.doc_id WHERE d.name = ? ORDER BY p.position", (name,)))
-            sim, same_numbers = duplicates.scores(new_text, old_text, **duplicates.BEST)
-            label = duplicates.classify(sim, same_numbers)
+            sim, changes = duplicates.scores(new_text, old_text, **duplicates.BEST)
+            label = duplicates.classify(sim, changes)
             if label != "different" and (best is None or sim > best[2]):
                 best = (label, name, sim)
         return best

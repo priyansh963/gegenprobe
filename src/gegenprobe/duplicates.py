@@ -76,18 +76,33 @@ def numbers(text: str) -> Counter:
     return Counter(_NUMBER.findall(text))
 
 
-def scores(a: str, b: str, num_hashes: int = 128, exact: bool = False, **options) -> tuple[float, bool]:
-    """(similarity, same numbers). exact=True uses the true Jaccard instead of the MinHash estimate.
+# An altered copy has FEW numbers changed. If most numbers differ it is another letter on the same template
+# (two patients' lab reports look alike once numbers are masked).
+ALWAYS_ALTERED = 4          # up to 2 numbers changed (each change removes one number and adds one) is always an altered copy
+MAX_SHARE = 0.3             # otherwise at most this share of the numbers may differ
+
+
+def number_changes(a: str, b: str) -> tuple[int, int]:
+    """(numbers that are in only one of the texts, how many numbers the longer list has)."""
+    ca, cb = numbers(a), numbers(b)
+    return sum((ca - cb).values()) + sum((cb - ca).values()), max(sum(ca.values()), sum(cb.values()))
+
+
+def scores(a: str, b: str, num_hashes: int = 128, exact: bool = False, **options) -> tuple[float, tuple[int, int]]:
+    """(similarity, (changed numbers, total numbers)). exact=True uses the true Jaccard instead of the MinHash estimate.
     options: by_line, mask_numbers (see `shingles`)."""
     sa, sb = shingles(a, **options), shingles(b, **options)
     sim = jaccard(sa, sb) if exact else estimate(signature(sa, num_hashes), signature(sb, num_hashes))
-    return sim, numbers(a) == numbers(b)
+    return sim, number_changes(a, b)
 
 
-def classify(sim: float, same_numbers: bool, threshold: float = 0.8) -> Label:
+def classify(sim: float, changes: tuple[int, int], threshold: float = 0.8) -> Label:
+    changed, total = changes
     if sim < threshold:
         return "different"
-    return "near_copy" if same_numbers else "altered_numbers"
+    if changed == 0:
+        return "near_copy"
+    return "altered_numbers" if changed <= ALWAYS_ALTERED or changed / (2 * total) <= MAX_SHARE else "different"
 
 
 def compare(a: str, b: str, threshold: float = 0.8, num_hashes: int = 128, exact: bool = False, **options) -> Label:

@@ -71,67 +71,75 @@
   "MinHash 128, per line": 1.0,
   "MinHash 128, per line, numbers masked": 1.0
  },
+ "lab reports of two patients": {
+  "n": 28,
+  "bytes identical only": 1.0,
+  "exact Jaccard (whole text)": 1.0,
+  "MinHash 128 (whole text)": 1.0,
+  "MinHash 128, per line": 1.0,
+  "MinHash 128, per line, numbers masked": 1.0
+ },
  "bytes identical only": {
-  "accuracy": 0.3515625,
+  "accuracy": 0.4154929577464789,
   "range": [
-   0.29296875,
-   0.41015625
+   0.3626760563380282,
+   0.47183098591549294
   ]
  },
  "exact Jaccard (whole text)": {
-  "accuracy": 0.86328125,
+  "accuracy": 0.8767605633802817,
   "range": [
-   0.8203125,
-   0.90234375
+   0.8380281690140845,
+   0.9154929577464789
   ]
  },
  "MinHash 128 (whole text)": {
-  "accuracy": 0.83984375,
+  "accuracy": 0.8556338028169014,
   "range": [
-   0.79296875,
-   0.8828125
+   0.8133802816901409,
+   0.8943661971830986
   ]
  },
  "MinHash 128, per line": {
-  "accuracy": 0.94140625,
+  "accuracy": 0.9471830985915493,
   "range": [
-   0.91015625,
-   0.96875
+   0.9190140845070423,
+   0.971830985915493
   ]
  },
  "MinHash 128, per line, numbers masked": {
-  "accuracy": 0.99609375,
+  "accuracy": 0.9964788732394366,
   "range": [
-   0.98828125,
+   0.9859154929577465,
    1.0
   ]
  },
  "hash sweep": {
   "16": {
-   "mean_error": 0.0575281311523801,
-   "worst": 0.2175
+   "mean_error": 0.05840581485721872,
+   "worst": 0.2975
   },
   "32": {
-   "mean_error": 0.03573032834601652,
-   "worst": 0.1310240963855422
+   "mean_error": 0.038956923022252656,
+   "worst": 0.14818548387096775
   },
   "64": {
-   "mean_error": 0.027313415476734628,
+   "mean_error": 0.027271520419807287,
    "worst": 0.16490963855421686
   },
   "128": {
-   "mean_error": 0.019448761472085904,
-   "worst": 0.09459713855421686
+   "mean_error": 0.019588625246471134,
+   "worst": 0.09795673076923078
   },
   "256": {
-   "mean_error": 0.014016073507477555,
-   "worst": 0.06699036214953272
+   "mean_error": 0.014401745976559091,
+   "worst": 0.07061298076923078
   },
   "512": {
-   "mean_error": 0.011132943091290351,
-   "worst": 0.048828125
+   "mean_error": 0.010148856454909937,
+   "worst": 0.04667467948717949
   }
  },
- "ms per comparison, exact Jaccard": 0.030082633338679443,
- "ms per comparison, MinHash 128": 0.9866736166713962
+ "ms per comparison, exact Jaccard": 0.03255276666701927,
+ "ms per comparison, MinHash 128": 0.9237131833363794
 }
