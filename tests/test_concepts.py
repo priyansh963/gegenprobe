@@ -70,3 +70,16 @@ def test_hard_link_set_points_only_at_known_concepts():
     assert len(rows) >= 50 and {r["split"] for r in rows} == {"dev", "test"}
     for r in rows:
         assert r["concept"] == "none" or r["concept"] in c.CONCEPTS, r
+
+
+def test_drug_class_phrases():
+    assert c.link_class("is the patient on a blood thinner?")[0] == "blood thinner"
+    assert c.link_class("any water tablet?")[0] == "water pill"
+    assert c.link_class("is she on simvastatin") is None          # 'statin' inside a drug name is not the class word
+    assert c.link_class("does he have high blood pressure") is None
+
+
+def test_drug_class_members_exist():
+    for name, (phrases, members) in c.DRUG_CLASSES.items():
+        for member in members:
+            assert member in c.CONCEPTS, (name, member)

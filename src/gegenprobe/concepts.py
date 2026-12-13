@@ -223,6 +223,45 @@ class EmbeddingLinker:
         return sorted(best.items(), key=lambda kv: -kv[1])[:n]
 
 
+# Everyday names for a group of drugs. The meaning model cannot know that 'blood thinner' is a drug class, so the group is
+# written down. WRITTEN BY CLAUDE, NOT CHECKED BY A CLINICIAN: the medical grouping is flagged in the report.
+# class name: (phrases people say, the drug concepts of that class)
+DRUG_CLASSES: dict[str, tuple[list[str], list[str]]] = {
+    "blood thinner": (["blood thinner", "blood thinners", "anticoagulant", "antiplatelet", "anti-clotting", "anticlotting"],
+                      ["warfarin", "clopidogrel", "prasugrel", "aspirin"]),
+    "painkiller": (["painkiller", "painkillers", "pain killer", "pain killers", "pain relief", "pain reliever", "analgesic"],
+                   ["acetaminophen", "ibuprofen", "naproxen", "codeine", "aspirin"]),
+    "anti-inflammatory": (["nsaid", "anti-inflammatory", "anti inflammatory"], ["ibuprofen", "naproxen", "aspirin"]),
+    "water pill": (["water pill", "water tablet", "diuretic"], ["hydrochlorothiazide"]),
+    "blood pressure medicine": (["blood pressure pill", "blood pressure tablet", "blood pressure medicine", "blood pressure medication",
+                                 "blood pressure drug", "antihypertensive"],
+                                ["lisinopril", "ramipril", "amlodipine", "atenolol", "metoprolol", "verapamil", "hydrochlorothiazide"]),
+    "cholesterol medicine": (["statin", "cholesterol pill", "cholesterol tablet", "cholesterol medicine", "cholesterol medication",
+                              "cholesterol drug"], ["simvastatin", "lovastatin", "rosuvastatin"]),
+    "diabetes medicine": (["diabetes pill", "diabetes medicine", "diabetes medication", "diabetes drug", "sugar pill", "sugar medicine"],
+                          ["metformin", "insulin"]),
+    "inhaler": (["inhaler", "puffer"], ["albuterol", "budesonide", "fluticasone"]),
+    "beta blocker": (["beta blocker", "beta-blocker"], ["atenolol", "metoprolol"]),
+}
+_CLASS_PATTERNS = sorted(((re.compile(r"(?<![a-z0-9])" + re.escape(normalise(phrase)) + r"(?![a-z0-9])"), name)
+                          for name, (phrases, _) in DRUG_CLASSES.items() for phrase in phrases),
+                         key=lambda item: -len(item[0].pattern))
+
+
+def link_class(text: str) -> tuple[str, list[str]] | None:
+    """(class name, its drug concepts) if the text uses an everyday drug-class phrase, else None. Longest phrase wins."""
+    clean = normalise(text)
+    for pattern, name in _CLASS_PATTERNS:
+        if pattern.search(clean):
+            return name, list(DRUG_CLASSES[name][1])
+    return None
+
+
+def gap_of(top: list[tuple[str, float]]) -> float:
+    """How far the best topic is ahead of the second best (a near-tie means the model is not sure)."""
+    return top[0][1] - top[1][1] if len(top) > 1 else 1.0
+
+
 def link_hybrid(text: str, embedding_answer: str | None) -> str | None:
     """The dictionary first. Only when it finds nothing is the meaning-based answer used."""
     return link_dictionary(text) or embedding_answer

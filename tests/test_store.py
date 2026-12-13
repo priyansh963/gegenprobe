@@ -59,3 +59,20 @@ def test_unknown_origin_is_refused(store, tmp_path):
     with pytest.raises(ValueError, match="origin"):
         store.add(make(tmp_path, "a.txt", "One."), "reviewer")
     assert store.passages() == []
+
+
+BODY = ("The patient was admitted on the first of March with chest pain and a raised blood pressure.\n\n"
+        "She takes clopidogrel 75 mg every morning and a statin at night. Her glucose was 1,200 at the first visit.\n\n"
+        "The team asked for a repeat test after two weeks and a review by the cardiology nurse.")
+
+
+def test_altered_copy_is_added_and_flagged(store, tmp_path):
+    store.add(make(tmp_path, "a.txt", BODY), "member")
+    result = store.add(make(tmp_path, "b.txt", BODY.replace("75 mg", "150 mg")), "member")
+    assert result.added and result.similar[:2] == ("altered_numbers", "a.txt")
+    assert len(store.passages()) == 6
+
+
+def test_unrelated_letter_is_not_flagged(store, tmp_path):
+    store.add(make(tmp_path, "a.txt", BODY), "member")
+    assert store.add(make(tmp_path, "b.txt", "Invoice for forty chairs, payable within thirty days of receipt."), "member").similar is None

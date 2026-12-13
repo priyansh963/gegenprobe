@@ -133,3 +133,10 @@ def test_second_opinion():
     assert pipeline.second_opinion("asthma", "sleep apnea", 0.80, 0.75, near)[0] == "sleep apnea"   # linker overrules
     assert pipeline.second_opinion("asthma", "sleep apnea", 0.60, 0.75, near)[0] == "asthma"        # guess in the top candidates
     assert pipeline.second_opinion("essential hypertension", "x", 0.40, 0.75, near)[0] is None      # not supported: refuse
+
+
+def test_second_opinion_gap():
+    near = [("anemia", 0.76), ("aspirin", 0.73), ("clopidogrel", 0.73)]
+    assert pipeline.second_opinion("essential hypertension", "anemia", 0.76, 0.75, near, gap=0.03, margin=0.05)[0] is None   # near tie
+    assert pipeline.second_opinion("essential hypertension", "anemia", 0.76, 0.75, near, gap=0.08, margin=0.05)[0] == "anemia"
+    assert pipeline.second_opinion("aspirin", "anemia", 0.76, 0.75, near, gap=0.03, margin=0.05)[0] == "aspirin"            # both support it

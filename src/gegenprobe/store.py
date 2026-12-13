@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from gegenprobe import duplicates
 from gegenprobe.loading import Passage, load_document
 
 Origin = Literal["official", "member"]
@@ -32,6 +33,7 @@ CREATE TABLE IF NOT EXISTS passages (
 class AddResult:
     doc_id: int
     added: bool
+    similar: tuple[str, str, float] | None = None   # (label, name of the stored letter, similarity): only for a new letter that copies one
 
 
 class Store:
@@ -57,6 +59,7 @@ class Store:
                         "UPDATE documents SET origin = 'official' WHERE id = ?", known
                     )
                 return AddResult(known[0], False)
+            similar = self._most_similar(passages)       # looked at before the insert, so a letter never matches itself
             doc_id = self._db.execute(
                 "INSERT INTO documents (name, sha256, origin) VALUES (?, ?, ?)",
                 (path.name, sha256, origin),
@@ -65,7 +68,7 @@ class Store:
                 "INSERT INTO passages (doc_id, position, text, heading) VALUES (?, ?, ?, ?)",
                 [(doc_id, p.position, p.text, p.heading) for p in passages],
             )
-        return AddResult(doc_id, True)
+        return AddResult(doc_id, True, similar)
 
     def passages(self) -> list[tuple[int, Passage]]:
         rows = self._db.execute(
@@ -81,3 +84,16 @@ class Store:
         if row is None:
             raise KeyError(doc_id)
         return row[0]
+
+    def _most_similar(self, passages: list[Passage]) -> tuple[str, str, float] | None:
+        """The stored letter this one most resembles, if it is a near copy or an altered copy of it (it is still added)."""
+        new_text = "\n".join(p.text for p in passages)
+        best = None
+        for name, in self._db.execute("SELECT name FROM documents ORDER BY id").fetchall():
+            old_text = "\n".join(r[0] for r in self._db.execute(
+                "SELECT p.text FROM passages p JOIN documents d ON d.id = p.doc_id WHERE d.name = ? ORDER BY p.position", (name,)))
+            sim, same_numbers = duplicates.scores(new_text, old_text, **duplicates.BEST)
+            label = duplicates.classify(sim, same_numbers)
+            if label != "different" and (best is None or sim > best[2]):
+                best = (label, name, sim)
+        return best

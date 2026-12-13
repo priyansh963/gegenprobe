@@ -255,17 +255,18 @@ def summarise_relatives(rows: list[dict], claims: dict) -> list[str]:
     return lines
 
 
-def second_opinion(guess, linked, score, tau, near):
+def second_opinion(guess, linked, score, tau, near, gap=1.0, margin=0.0):
     """The linker checks a BM25 topic guess. Returns (concept, note); concept is None when we should refuse.
 
-    linked/score: the linker's best concept and similarity. near: its closest concepts among the patient's own, best first.
-    - similarity at or above tau: the linker's concept wins (it reads meaning, BM25 only reads words).
+    linked/score: the linker's best concept among the patient's topics and its similarity. near: its closest, best first.
+    gap/margin: how far the best is ahead of the second best, and the smallest gap we trust.
+    - similarity at or above tau AND a clear gap: the linker's concept wins (it reads meaning, BM25 only reads words).
     - else the BM25 guess stands only if it is among the linker's closest concepts.
     - else refuse, so a lucky shared word ('blood') cannot pick the topic.
     """
-    if score >= tau:
-        return linked, f"the meaning link overruled the word match (similarity {score:.2f} >= {tau})" if linked != guess \
-            else f"the meaning link agrees (similarity {score:.2f})"
+    if score >= tau and gap >= margin:
+        return linked, (f"the meaning link overruled the word match (similarity {score:.2f} >= {tau}, gap {gap:.2f})" if linked != guess
+                        else f"the meaning link agrees (similarity {score:.2f})")
     if guess in [c for c, _ in near]:
         return guess, "the word match is among the meaning link's closest topics"
-    return None, "the meaning link does not support the word match"
+    return None, "the meaning link does not support the word match" + (" (too close to call)" if score >= tau else "")
