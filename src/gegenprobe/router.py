@@ -1,11 +1,13 @@
 """The query router: which kind of question is this? (so the right search or filter is used.)
 
-Four kinds:
+Five kinds:
     exact     the record's own words, a name, a number or a dose ('metformin 500 mg', 'HbA1c 7.2')  -> keyword search (BM25)
     meaning   a description in other words ('pill for high blood pressure')                          -> meaning search (dense)
     time      the question depends on when ('before 2024', 'latest', 'first mentioned')             -> search, then a date filter on the ledger
     relation  the question depends on who or what is connected ('the brother', 'caused by', 'who wrote')  -> search, then a subject/relation filter
-Labelling policy (decided by Claude, to be reviewed by Priyansh): if a question has a time word it is `time`; otherwise if it
+    multi     the question needs one answer before it can look for the next ('medicines when the anaemia was first recorded',
+              'are the blood thinners consistent', 'does the brother's problem match the patient's', 'which topics conflict')  -> planner.py
+Labelling policy (decided by Claude, to be reviewed by Priyansh): a question that needs a plan (two lookups) is `multi`; otherwise if it has a time word it is `time`; otherwise if it
 names a relative, a cause or a writer it is `relation`; otherwise it is `exact` when it uses the record's own terms or numbers
 and `meaning` when it describes them in other words. exact and value queries of the tune set are both `exact`.
 
@@ -15,7 +17,7 @@ import math
 import re
 from collections import Counter
 
-CLASSES = ["exact", "meaning", "time", "relation"]
+CLASSES = ["exact", "meaning", "time", "relation", "multi"]
 
 TIME = re.compile(r"\b(before|after|since|until|latest|newest|most recent|recent|earliest|oldest|first|last|previous|current|currently|"
                   r"as of|between|during|today|yesterday|year|month|20\d\d|19\d\d|january|february|march|april|may|june|july|"
@@ -24,8 +26,18 @@ RELATION = re.compile(r"\b(brother|sister|mother|father|family|relatives?|siblin
                       r"referred|wrote|written|supplied|ordered|side effects?|belongs?|tied to|connection|why)\b", re.IGNORECASE)
 
 
+MULTI_WORDS = re.compile(r"\b(consistent\w*|inconsistent\w*|conflicts?|contradict\w*|disagree\w*|same as|match\w*|compar\w*|both)\b", re.IGNORECASE)
+CONNECTOR = re.compile(r"\b(when|at the time of|after|before|since|following|prior to)\s+(?:the\s+)?([a-z\-]+)", re.IGNORECASE)
+DATE_WORD = re.compile(r"^(20\d\d|19\d\d|january|february|march|april|may|june|july|august|september|october|november|december|last|latest|first|previous|"
+                       r"next|today|yesterday|year|month|week)$", re.IGNORECASE)
+
+
 def rule_router(text: str) -> str:
-    """The hand-written baseline. Time words first, then relation words, then: short or with a number means exact."""
+    """The hand-written baseline. Multi-step words, or a connector followed by something that is not a date, first; then time
+    words, then relation words, then: short or with a number means exact."""
+    anchored = [m for m in CONNECTOR.finditer(text) if not DATE_WORD.match(m.group(2))]
+    if MULTI_WORDS.search(text) or anchored:
+        return "multi"
     if TIME.search(text):
         return "time"
     if RELATION.search(text):

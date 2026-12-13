@@ -243,7 +243,7 @@ DRUG_CLASSES: dict[str, tuple[list[str], list[str]]] = {
     "inhaler": (["inhaler", "puffer"], ["albuterol", "budesonide", "fluticasone"]),
     "beta blocker": (["beta blocker", "beta-blocker"], ["atenolol", "metoprolol"]),
 }
-_CLASS_PATTERNS = sorted(((re.compile(r"(?<![a-z0-9])" + re.escape(normalise(phrase)) + r"(?![a-z0-9])"), name)
+_CLASS_PATTERNS = sorted(((re.compile(r"(?<![a-z0-9])" + re.escape(normalise(phrase)) + r"s?(?![a-z0-9])"), name)
                           for name, (phrases, _) in DRUG_CLASSES.items() for phrase in phrases),
                          key=lambda item: -len(item[0].pattern))
 

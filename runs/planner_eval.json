@@ -1,0 +1,60 @@
+{
+ "anchored": {
+  "n": 60,
+  "plan": {
+   "accuracy": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "result": {
+   "accuracy": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "baseline": {
+   "accuracy": 0.35,
+   "range": [
+    0.23333333333333334,
+    0.4666666666666667
+   ]
+  }
+ },
+ "relative": {
+  "n": 52,
+  "plan": {
+   "accuracy": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "result": {
+   "accuracy": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "class": {
+  "n": 26,
+  "plan": {
+   "accuracy": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ]
+  },
+  "result": {
+   "accuracy": 1.0,
+   "range": [
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

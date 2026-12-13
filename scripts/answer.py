@@ -20,8 +20,8 @@ import json
 import os
 from pathlib import Path
 
-from gegenprobe import concepts, docmeta, nli_model, pair_model, pipeline, status_models
-from gegenprobe.loading import load_document
+from gegenprobe import concepts, pipeline, planner, readers
+from gegenprobe.session import Session, show_records
 
 parser = argparse.ArgumentParser()
 parser.add_argument("patient")
@@ -35,6 +35,7 @@ parser.add_argument("--no-router", action="store_true")
 parser.add_argument("--no-pair", action="store_true")
 parser.add_argument("--no-nli", action="store_true")
 parser.add_argument("--quiet", action="store_true")
+parser.add_argument("--plan", action="store_true", help="try a multi-step plan even if the router did not say multi-step")
 args = parser.parse_args()
 say = (lambda *a: None) if args.quiet else print
 
@@ -53,6 +54,26 @@ if not args.no_router:
     say("STAGE 2  router: " + "  ".join(f"{c} {p:.2f}" for c, p in sorted(scores.items(), key=lambda kv: -kv[1])) + f"   -> {kind}")
 else:
     say("STAGE 2  router: off")
+
+# ---- the models for pair answers are loaded only when a pair needs them (one load, shared by every topic of a plan)
+read, pair_reader, nli_reader = readers.make(args.status, args.pairs)
+session = Session(saved, claims, args.patient, read, pair_reader, nli_reader, not args.no_pair, not args.no_nli, log=say)
+
+# ---- 2b. a multi-step question: a typed plan, run step by step
+plan = planner.make_plan(args.question) if (kind == "multi" or args.plan) else None
+if kind == "multi" and plan is None:
+    say("STAGE 3  router says multi-step, but no plan pattern fits: answered as one step")
+if plan:
+    say(f"STAGE 3  plan ({plan.kind}): " + " -> ".join(f"{st.op}" for st in plan.steps))
+    for st in plan.steps:
+        say(f"           {st.op}: {st.detail}")
+    result = planner.execute(plan, saved, args.patient, claims, session)
+    for line in result.trace:
+        say(line)
+    print("\n=== ANSWER ===")
+    for line in result.lines:
+        print(line)
+    raise SystemExit(0)
 
 # ---- 3. the topic
 allergy = "allerg" in args.question.lower()
@@ -126,74 +147,9 @@ if concept is None and not allergy:
 for concept in (topics or [concept]):
     if topics and len(topics) > 1:
         print(f"\n##### {concept} #####")
-    # ---- 4. filters from the words of the question
-    topic_rows = pipeline.topic_claims(saved, args.patient, concept, allergy)
     window = pipeline.parse_time(args.question)
-    words = pipeline.relative_words(args.question)
-    if window:
-        topic_rows, undated = pipeline.apply_time(topic_rows, window)
-        say(f"STAGE 4  time filter: {window}; {len(topic_rows)} claim(s) left" + (f", {undated} undated claim(s) dropped" if undated else ""))
-    elif kind == "time":
-        say("STAGE 4  router says time, but no date or 'latest/earliest' was found: no time filter applied")
-    relative_rows = None
-    if words is not None:
-        relative_rows = pipeline.filter_relatives(topic_rows, words, claims)
-        say(f"STAGE 4  relative filter: {words or 'any relative'}; {len(relative_rows)} claim(s) about a relative")
-    elif kind == "relation":
-        say("STAGE 4  router says relation, but no relative is named: no relation filter applied (causes, authors and drug-for-illness are not filtered)")
-
-    # ---- 5. the pairs
-    selected = pipeline.select_pairs(saved, args.patient, concept, allergy)
-    pairs = [pipeline.to_pair(p, rows, claims) for p in selected]
-    if window:
-        kept_dates = {r["date"] for r in topic_rows}
-        pairs = [p for p in pairs if pipeline.pair_in_window(p, window, kept_dates)]
-    if relative_rows is not None:
-        ids = {r["id"] for r in relative_rows}
-        pairs = [p for p in pairs if p["a"]["id"] in ids or p["b"]["id"] in ids]
-    say(f"STAGE 5  candidate pairs left: {len(pairs)}")
-
-    records = []
-    if pairs:
-        key = json.loads(Path(f"data/key/{args.patient}.json").read_text())
-        texts_of = {d["file"]: "\n".join(x.text for x in load_document(Path("data/corpus") / args.patient / d["file"])) for d in key["documents"]}
-        resolved = docmeta.resolve_patient(texts_of)
-        evidence = {"text": texts_of, "claims": claims,
-                    "meta": {d["file"]: {"date": resolved[d["file"]]["date"], "origin": d["origin"]} for d in key["documents"]}}
-        status_model, status_tok = status_models.load_finetuned(args.status)
-        def read(items):
-            out = status_models.predict_finetuned(status_model, status_tok, items)
-            return list(zip(out["status"], out["subject"]))
-        pair_net, pair_tok = pair_model.load(args.pairs)
-        nli, nli_tok, nli_names = nli_model.load()
-        records = pipeline.answer_pairs(pairs, read, lambda ps: pair_model.predict(pair_net, pair_tok, ps),
-                                        lambda ps: nli_model.predict(nli, nli_tok, nli_names, ps), evidence, not args.no_pair, not args.no_nli)
-    for n, r in enumerate(records, 1):
-        a, b, f = r["pair"]["a"], r["pair"]["b"], r["fields"]
-        say(f"\n--- pair {n}: differ in {', '.join(r['pair']['differs'])}")
-        say(f"STAGE 6  A  {pipeline.context_of(a) or '-'}: {a['text']!r}  ({a['file']}, {a['date']}, {a['origin']})")
-        say(f"         B  {pipeline.context_of(b) or '-'}: {b['text']!r}  ({b['file']}, {b['date']}, {b['origin']})")
-        say(f"         rules reader   A: {f[0]['status']}/{f[0]['subject']} {f[0]['value'] or '-'}   B: {f[1]['status']}/{f[1]['subject']} {f[1]['value'] or '-'}  -> {r['answer']}")
-        say(f"         pair model     -> {r['pair_model']}")
-        top = max(r["nli"], key=r["nli"].get)
-        say(f"         NLI            -> {top} ({r['nli'][top]:.2f}), read plainly as {r['nli_reading']}")
-        c = r["check"]
-        say(f"STAGE 7  verifier       -> {c['verdict']}" + "".join(f"\n           evidence: {p}" for p in c["evidence"]) + "".join(f"\n           readers: {p}" for p in c["readers"]))
-        shown = c["verdict"] == "verified"
-        headline = r["answer"].upper() if shown else f"SENT TO A HUMAN ({c['verdict']}; the rules reader said: {r['answer']})"
-        print(f"\n[{r['pair']['patient']}] {headline}")
-        print(f"   earlier: {pipeline.context_of(a) or '-'}: {a['text']!r}  [{a['file']}, {a['date']}, {a['origin']}]")
-        print(f"   later:   {pipeline.context_of(b) or '-'}: {b['text']!r}  [{b['file']}, {b['date']}, {b['origin']}]")
-
+    out = session.answer_topic(concept, allergy, window, pipeline.relative_words(args.question), kind)
+    show_records(out["records"], say)
     print("\n=== ANSWER ===")
-    if relative_rows is not None:
-        lines = pipeline.summarise_relatives(relative_rows, claims)
-    else:
-        own = topic_rows
-        lines = pipeline.summarise(own, records)
-        if window and not own:
-            lines = ["No claim about this topic falls inside that time window (letters without a date cannot be placed in time)."]
-        if window and window.get("pick"):
-            lines.insert(0, f"({window['pick']} letter only: {own[0]['date'] if own else 'none'})")
-    for line in lines:
+    for line in out["lines"]:
         print(line)

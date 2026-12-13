@@ -85,7 +85,7 @@ medications in the 2023 clinic note,time
 has the dose changed since 2022,time
 when was diabetes first mentioned,time
 what did the 2022 discharge letter say about asthma,time
-history before the referral,time
+history before the referral,multi
 the newest letter,time
 earliest mention of hypertension,time
 between 2023 and 2025,time
@@ -168,17 +168,17 @@ which letter is the most recent,time
 labs from the previous quarter,time
 has anything been added since 2025,time
 what did the earlier discharge say,time
-were there allergies before the referral,time
+were there allergies before the referral,multi
 oldest and newest blood pressure,time
 how long has the patient been on metformin,time
 changes between the first and second letters,time
 what is documented for April 2026,time
 the state of the allergy list in 2022,time
-findings dated before the follow-up,time
+findings dated before the follow-up,multi
 the second most recent clinic note,time
 history up to the end of 2023,time
 did the diagnosis exist a year ago,time
-medicines at the time of discharge,time
+medicines at the time of discharge,multi
 conditions that appeared later,time
 in which year was asthma first noted,time
 recent labs only,time
@@ -186,7 +186,7 @@ what was true on 1 June 2025,time
 letters from the last month,time
 is the earlier dose still valid today,time
 newer letters that disagree,time
-what happened after the admission,time
+what happened after the admission,multi
 from the start of the record until now,time
 which relatives are named in the letters,relation
 does the patient's father have heart disease,relation
@@ -218,3 +218,79 @@ what is the sister being treated for,relation
 why is the patient on clopidogrel,relation
 a drug that causes a cough,relation
 who diagnosed the epilepsy,relation
+what medicines was the patient on when the anaemia was first recorded,multi
+which drugs were listed at the time of the heart attack,multi
+medicines taken after the osteoporosis was diagnosed,multi
+was the blood thinner started before the anaemia,multi
+did the clopidogrel dose change after the hypertension was recorded,multi
+allergies recorded before the first heart attack,multi
+what conditions were noted since the polyp was found,multi
+which medicines did the patient take once the type 2 diabetes appeared,multi
+was metformin prescribed after the type 2 diabetes was first written down,multi
+medication before the sleep apnea diagnosis,multi
+what was the blood pressure drug when the anaemia was first noted,multi
+conditions recorded before the first asthma entry,multi
+everything recorded after the first referral,multi
+what happened before the discharge letter,multi
+history before the follow-up,multi
+which medicines appear after the latest clinic note,multi
+what was written after the lab report came back,multi
+medicines since the most recent referral,multi
+what changed in the allergy list after the follow-up,multi
+was the painkiller changed since the discharge,multi
+drugs listed before the hypertension was first recorded,multi
+which conditions were known when the stroke was recorded,multi
+what did the letters say about medicines after the gout diagnosis,multi
+statin use before the high cholesterol was noted,multi
+was insulin added after the type 2 diabetes was recorded,multi
+what medicines were noted at the time of the first discharge,multi
+did any dose change after the heart attack,multi
+which conditions were recorded after the first clinic note,multi
+did the blood thinner dose change since the referral,multi
+what was prescribed before the anaemia was first mentioned,multi
+are the blood pressure drugs consistent across the letters,multi
+do all letters agree on the blood thinners,multi
+is the painkiller dose the same in every letter,multi
+did the cholesterol medicine change between letters,multi
+are the diabetes pills stable over time,multi
+do the letters conflict about the blood thinners,multi
+is the water pill the same in all letters,multi
+are the inhalers listed consistently,multi
+do the statins differ between letters,multi
+have the blood pressure tablets changed,multi
+are the painkillers consistent,multi
+did the anti-inflammatory drugs change,multi
+is the beta blocker dose stable,multi
+do the letters agree about the cholesterol pills,multi
+any differences in the blood thinner across letters,multi
+does the brother's high blood pressure match the patient's,multi
+is the patient's type 2 diabetes the same as the mother's,multi
+do the patient and the father both have a heart attack recorded,multi
+does hypertension run in the family and does the patient have it,multi
+is the patient's cholesterol problem also in the sister,multi
+compare the patient's asthma with the brother's,multi
+do the patient and his mother share the same stroke history,multi
+did both the patient and the father have a heart attack,multi
+is the high blood pressure in the family also in the patient,multi
+"does the patient have the same condition as the brother, high blood pressure",multi
+is osteoporosis recorded for both the patient and the mother,multi
+compare the patient's gout to the family history of gout,multi
+do the patient and the sister both have anaemia,multi
+does the grandmother's type 2 diabetes match the patient's,multi
+is the father's stroke also found in the patient's own record,multi
+same breast cancer in the mother and the patient,multi
+which topics have conflicts in the letters,multi
+list all the conflicts between letters,multi
+what do the letters disagree about,multi
+are there any contradictions in this patient's record,multi
+show every conflict in the records,multi
+which conditions are inconsistent across the letters,multi
+give an overview of conflicting statements,multi
+what are the verified conflicts for this patient,multi
+any contradictions between the letters,multi
+which medicines conflict across the documents,multi
+summary of all disagreements between letters,multi
+find all conflicts in the file,multi
+where do the letters contradict each other,multi
+which allergy or condition entries conflict,multi
+list the inconsistent entries,multi

@@ -110,11 +110,12 @@ class MedCPTEncoder:
 
 MODELS = {
     "bge-small": lambda: SentenceEncoder("BAAI/bge-small-en-v1.5"),
+    "bge-base": lambda: SentenceEncoder("BAAI/bge-base-en-v1.5"),
     "medembed-small": lambda: SentenceEncoder("abhinand/MedEmbed-small-v0.1"),
     "pubmedbert": lambda: SentenceEncoder("NeuML/pubmedbert-base-embeddings"),
     "medcpt": MedCPTEncoder,
 }
 
 # Names used in saved-vector labels, so cached results can be reused without loading the model.
-LABELS = {"bge-small": "BAAI/bge-small-en-v1.5", "medembed-small": "abhinand/MedEmbed-small-v0.1",
+LABELS = {"bge-small": "BAAI/bge-small-en-v1.5", "bge-base": "BAAI/bge-base-en-v1.5", "medembed-small": "abhinand/MedEmbed-small-v0.1",
           "pubmedbert": "NeuML/pubmedbert-base-embeddings", "medcpt": "ncbi/MedCPT"}

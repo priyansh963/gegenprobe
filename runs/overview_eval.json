@@ -1,0 +1,81 @@
+{
+ "tp": 8,
+ "fp": 0,
+ "fn": 0,
+ "precision": 1.0,
+ "recall": 1.0,
+ "per_patient": {
+  "P01": {
+   "gold": [
+    "allergy"
+   ],
+   "found": [
+    "allergy"
+   ],
+   "sent_to_human": 1
+  },
+  "P05": {
+   "gold": [
+    "allergy"
+   ],
+   "found": [
+    "allergy"
+   ],
+   "sent_to_human": 0
+  },
+  "P07": {
+   "gold": [
+    "polyp of colon"
+   ],
+   "found": [
+    "polyp of colon"
+   ],
+   "sent_to_human": 4
+  },
+  "P21": {
+   "gold": [
+    "stroke"
+   ],
+   "found": [
+    "stroke"
+   ],
+   "sent_to_human": 4
+  },
+  "P24": {
+   "gold": [
+    "chronic kidney disease stage 1"
+   ],
+   "found": [
+    "chronic kidney disease stage 1"
+   ],
+   "sent_to_human": 0
+  },
+  "P27": {
+   "gold": [
+    "diabetes mellitus type 2"
+   ],
+   "found": [
+    "diabetes mellitus type 2"
+   ],
+   "sent_to_human": 1
+  },
+  "P30": {
+   "gold": [
+    "chronic kidney disease stage 2"
+   ],
+   "found": [
+    "chronic kidney disease stage 2"
+   ],
+   "sent_to_human": 0
+  },
+  "P33": {
+   "gold": [
+    "polyp of colon"
+   ],
+   "found": [
+    "polyp of colon"
+   ],
+   "sent_to_human": 0
+  }
+ }
+}
