@@ -212,6 +212,16 @@ class EmbeddingLinker:
     def link(self, mentions: list[str]) -> list[str | None]:
         return [concept if score >= self.threshold else None for concept, score in self.scores(mentions)]
 
+    def top_concepts(self, mention: str, allowed=None, n: int = 3) -> list[tuple[str, float]]:
+        """The n closest concepts to a mention (best name per concept), optionally only among `allowed` concepts.
+        Used to say 'did you mean ...' when the best score is under the threshold."""
+        similarity = self._unit(self._encode([mention])) @ self._vectors.T
+        best: dict = {}
+        for (name, concept), score in zip(self._names, similarity[0]):
+            if allowed is None or concept in allowed:
+                best[concept] = max(best.get(concept, -1.0), float(score))
+        return sorted(best.items(), key=lambda kv: -kv[1])[:n]
+
 
 def link_hybrid(text: str, embedding_answer: str | None) -> str | None:
     """The dictionary first. Only when it finds nothing is the meaning-based answer used."""

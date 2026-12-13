@@ -36,3 +36,19 @@ def test_train_and_select_do_not_share_passages():
     a = {group(r) for r in read("data/router_train.jsonl") if r["qid"] is not None}
     b = {group(r) for r in read("data/router_select.jsonl") if r["qid"] is not None}
     assert not (a & b)
+
+
+def test_linker_top_concepts_and_threshold():
+    import numpy as np
+    from gegenprobe import concepts
+    names = [n for n, _ in concepts._NAMES]
+    rng = np.random.default_rng(0)
+    vectors = {n: rng.normal(size=16) for n in names}
+    vectors["blood thinner"] = vectors[names[0]] + 0.01
+    encode = lambda texts: np.stack([vectors.get(t, rng.normal(size=16)) for t in texts])
+    linker = concepts.EmbeddingLinker(encode, threshold=0.9)
+    best, score = linker.scores(["blood thinner"])[0]
+    assert best == concepts._NAMES[0][1] and score > 0.99
+    top = linker.top_concepts("blood thinner", allowed={concepts._NAMES[0][1], concepts._NAMES[1][1]}, n=2)
+    assert top[0][0] == concepts._NAMES[0][1] and len(top) <= 2
+    assert linker.link(["unrelated words xyz"]) == [None]

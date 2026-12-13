@@ -65,12 +65,20 @@ else:
         corpus = [r for r in saved["ledger"] if r["patient"] == args.patient and r["topic"] not in ("lab", "allergy")]
         texts = [f"{claims[r['id']]['heading']} {r['text']}" for r in corpus]
         if kind == "meaning":
+            # a meaning question: the concept linker with its tuned cut-off. Below the cut-off nothing is answered.
             from gegenprobe import dense
-            encoder = dense.MODELS["medembed-small"]()
-            index = dense.DenseIndex()
-            index.add(list(range(len(corpus))), encoder.passages([(claims[r["id"]]["heading"], r["text"]) for r in corpus], True))
-            search = lambda q, t, k: [pid for pid, _ in index.search(encoder.queries([q])[0], k)]
-            how = "dense search (MedEmbed), a guess from the best matching claims"
+            tau = float(json.load(open("runs/linking_compare.json"))["tau"])
+            linker = concepts.EmbeddingLinker(dense.MODELS["medembed-small"]().queries, threshold=tau)
+            mention = concepts.mention_of(args.question)
+            best, score = linker.scores([mention])[0]
+            if score >= tau:
+                concept, how = best, f"meaning link (MedEmbed, {mention!r} -> {best}, similarity {score:.2f} >= {tau})"
+            else:
+                mine = {r["concept"] for r in saved["ledger"] if r["patient"] == args.patient and r["topic"] != "lab"}
+                near = linker.top_concepts(mention, mine)
+                raise SystemExit(f"STAGE 3  topic: not sure. The closest meaning ({best}, similarity {score:.2f}) is under the cut-off {tau}.\n"
+                                 f"Did you mean one of these topics in {args.patient}'s letters? " + ", ".join(f"{c} ({v:.2f})" for c, v in near)
+                                 + "\nAsk again with the topic's name.")
         else:
             from gegenprobe.bm25 import BM25
             index = BM25()
@@ -78,10 +86,27 @@ else:
                 index.add(i, t)
             search = lambda q, t, k: [pid for pid, score in index.search(q, k) if score > 0]
             how = "BM25 search, a guess from the best matching claims"
-        concept, hits = pipeline.retrieve_topic(corpus, texts, args.question, search)
-        for h in hits:
-            say(f"           hit: {h['text']!r} ({h['concept']}) [{h['file']}]")
-say(f"STAGE 3  topic: {'all allergies' if allergy else concept}   (found by {how})")
+            concept, hits = pipeline.retrieve_topic(corpus, texts, args.question, search)
+            for h in hits:
+                print(f"           hit: {h['text']!r} ({h['concept']}) [{h['file']}]")   # a guessed topic is never hidden, even with --quiet
+            if concept is not None:
+                # a second opinion: the meaning link must support the word match
+                from gegenprobe import dense
+                tau = float(json.load(open("runs/linking_compare.json"))["tau"])
+                linker = concepts.EmbeddingLinker(dense.MODELS["medembed-small"]().queries, threshold=tau)
+                mention = concepts.mention_of(args.question)
+                best, score = linker.scores([mention])[0]
+                mine = {r["concept"] for r in saved["ledger"] if r["patient"] == args.patient and r["topic"] != "lab"}
+                near = linker.top_concepts(mention, mine)
+                guess = concept
+                concept, note = pipeline.second_opinion(guess, best, score, tau, near)
+                if concept is None:
+                    raise SystemExit(f"STAGE 3  topic: not sure. BM25 guessed {guess!r}, but {note}.\n"
+                                     f"Did you mean one of these topics in {args.patient}'s letters? " + ", ".join(f"{c} ({v:.2f})" for c, v in near)
+                                     + "\nAsk again with the topic's name.")
+                how += f"; {note}"
+if how != "dictionary lookup" or not args.quiet:
+    print(f"STAGE 3  topic: {'all allergies' if allergy else concept}   (found by {how})")
 if concept is None and not allergy:
     known = sorted({r["concept"] for r in saved["ledger"] if r["patient"] == args.patient and r["topic"] != "lab"})
     raise SystemExit(f"No topic found in the question. Topics in {args.patient}'s letters: {', '.join(known)}")

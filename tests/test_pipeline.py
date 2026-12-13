@@ -119,3 +119,17 @@ def test_retrieve_topic_votes_by_rank():
     best, hits = pipeline.retrieve_topic(rows, ["x", "y", "z"], "q", lambda q, t, k: [1, 0, 2][:k], k=3)
     assert best == "b" and len(hits) == 3
     assert pipeline.retrieve_topic(rows, ["x"], "q", lambda q, t, k: [], k=3) == (None, [])
+
+
+def test_summary_does_not_say_no_conflict_when_a_verified_conflict_involves_the_claims():
+    lines = pipeline.summarise([row("2", "present", "patient", "2026-05-11", "g")], [rec("real conflict", verifier.VERIFIED)])
+    assert lines[0].startswith("YES:") and "on 2026-05-11" in lines[0] and "verified conflict" in lines[0] and "no conflict" not in lines[0]
+    quiet = pipeline.summarise([row("2", "denied", "patient", "2026-05-11", "g")], [])
+    assert quiet[0].startswith("NO, no conflict")
+
+
+def test_second_opinion():
+    near = [("sleep apnea", 0.7), ("asthma", 0.6), ("copd", 0.5)]
+    assert pipeline.second_opinion("asthma", "sleep apnea", 0.80, 0.75, near)[0] == "sleep apnea"   # linker overrules
+    assert pipeline.second_opinion("asthma", "sleep apnea", 0.60, 0.75, near)[0] == "asthma"        # guess in the top candidates
+    assert pipeline.second_opinion("essential hypertension", "x", 0.40, 0.75, near)[0] is None      # not supported: refuse

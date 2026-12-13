@@ -97,12 +97,17 @@ def summarise(rows: list[dict], records: list[dict]) -> list[str]:
                      f"The newest ({_where(latest)}) says {latest['status']}. A person should decide.")
         if not conflicts:
             lines.append("  (no pair answer was verified as a conflict, so treat this as unconfirmed)")
-    elif by_status["present"]:
-        dates = [r["date"] for r in by_status["present"] if r["date"]]
-        span = f" from {dates[0]} to {dates[-1]}" if dates else ""
-        lines.append(f"YES, no conflict: {len(by_status['present'])} claim(s) say the patient has it{span}.")
-    elif by_status["denied"]:
-        lines.append(f"NO, no conflict: {len(by_status['denied'])} claim(s) say the patient does not have it.")
+    elif by_status["present"] or by_status["denied"]:
+        said = "present" if by_status["present"] else "denied"
+        group = by_status[said]
+        dates = sorted({r["date"] for r in group if r["date"]})
+        span = "" if not dates else f" on {dates[0]}" if len(dates) == 1 else f" from {dates[0]} to {dates[-1]}"
+        verb = "say the patient has it" if said == "present" else "say the patient does not have it"
+        if conflicts:
+            lines.append(f"{'YES' if said == 'present' else 'NO'}: {len(group)} claim(s) {verb}{span}. "
+                         f"But {len(conflicts)} verified conflict(s) with other letters involve these claims (shown above). A person should decide.")
+        else:
+            lines.append(f"{'YES' if said == 'present' else 'NO'}, no conflict: {len(group)} claim(s) {verb}{span}.")
     elif by_status["suspected"]:
         lines.append("ONLY SUSPECTED: no letter states it as fact.")
     else:
@@ -248,3 +253,19 @@ def summarise_relatives(rows: list[dict], claims: dict) -> list[str]:
         where = " > ".join(x.rstrip(":") for x in (c.get("lead"), c.get("heading")) if x)
         lines.append(f"  {where or '-'}: {r['text']!r}  [{r['file']}, {r['date']}, {r['origin']}]")
     return lines
+
+
+def second_opinion(guess, linked, score, tau, near):
+    """The linker checks a BM25 topic guess. Returns (concept, note); concept is None when we should refuse.
+
+    linked/score: the linker's best concept and similarity. near: its closest concepts among the patient's own, best first.
+    - similarity at or above tau: the linker's concept wins (it reads meaning, BM25 only reads words).
+    - else the BM25 guess stands only if it is among the linker's closest concepts.
+    - else refuse, so a lucky shared word ('blood') cannot pick the topic.
+    """
+    if score >= tau:
+        return linked, f"the meaning link overruled the word match (similarity {score:.2f} >= {tau})" if linked != guess \
+            else f"the meaning link agrees (similarity {score:.2f})"
+    if guess in [c for c, _ in near]:
+        return guess, "the word match is among the meaning link's closest topics"
+    return None, "the meaning link does not support the word match"
