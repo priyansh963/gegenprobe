@@ -20,6 +20,7 @@ parser.add_argument("--pairs", default="data/models/pairs_bge_s42")
 parser.add_argument("--status", default="data/models/status_bge_v2_s42")
 parser.add_argument("--nli", default=nli_model.DEFAULT)
 parser.add_argument("--tag", default="")
+parser.add_argument("--plain-nli", action="store_true", help="NLI sees the bare sentences only (the old setting)")
 args = parser.parse_args()
 
 tune = [json.loads(l) for l in open("data/pairs_tune.jsonl")]
@@ -51,7 +52,7 @@ results = {}
 saved = {}
 for name, pairs in sets.items():
     gold = [p["label"] for p in pairs]
-    nli_probs = nli_model.predict(nli, nli_tok, nli_names, pairs)
+    nli_probs = nli_model.predict(nli, nli_tok, nli_names, pairs, context=not args.plain_nli)
     predictions = {"rules": reasons.predict_rules(pairs, read),
                    "NLI only": [reasons.nli_to_class(p) for p in nli_probs],
                    "fine-tuned pair model": pair_model.predict(pair, pair_tok, pairs)}

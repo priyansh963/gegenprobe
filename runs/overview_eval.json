@@ -30,7 +30,7 @@
    "found": [
     "polyp of colon"
    ],
-   "sent_to_human": 4
+   "sent_to_human": 3
   },
   "P21": {
    "gold": [
@@ -39,7 +39,7 @@
    "found": [
     "stroke"
    ],
-   "sent_to_human": 4
+   "sent_to_human": 1
   },
   "P24": {
    "gold": [

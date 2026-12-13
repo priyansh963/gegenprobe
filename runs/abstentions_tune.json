@@ -1,0 +1,152 @@
+[
+ {
+  "patient": "P01",
+  "topic": "heart attack",
+  "verdict": "abstain: readers disagree",
+  "answer": "different context",
+  "pair_model": "real conflict",
+  "nli_reading": "real conflict",
+  "check": {
+   "verdict": "abstain: readers disagree",
+   "evidence": [],
+   "readers": [
+    "the second reader says 'real conflict'"
+   ]
+  },
+  "a": [
+   "Heart attack.",
+   "P01_03_clinic_note.txt",
+   "2023-12-21"
+  ],
+  "b": [
+   "No history of heart attack.",
+   "P01_05_medicine_list.txt",
+   "2024-11-25"
+  ]
+ },
+ {
+  "patient": "P07",
+  "topic": "essential hypertension",
+  "verdict": "abstain: readers disagree",
+  "answer": "different context",
+  "pair_model": "real conflict",
+  "nli_reading": "real conflict",
+  "check": {
+   "verdict": "abstain: readers disagree",
+   "evidence": [],
+   "readers": [
+    "the second reader says 'real conflict'"
+   ]
+  },
+  "a": [
+   "High blood pressure.",
+   "P07_03_clinic_note.txt",
+   "2024-01-22"
+  ],
+  "b": [
+   "No history of high blood pressure.",
+   "P07_08_follow_up.txt",
+   "2026-10-13"
+  ]
+ },
+ {
+  "patient": "P07",
+  "topic": "tuberculosis",
+  "verdict": "abstain: readers disagree",
+  "answer": "no real difference",
+  "pair_model": "no real difference",
+  "nli_reading": "real conflict",
+  "check": {
+   "verdict": "abstain: readers disagree",
+   "evidence": [],
+   "readers": [
+    "NLI sees a contradiction"
+   ]
+  },
+  "a": [
+   "No history of tuberculosis.",
+   "P07_03_clinic_note.txt",
+   "2024-01-22"
+  ],
+  "b": [
+   "Tuberculosis.",
+   "P07_08_follow_up.txt",
+   "2026-10-13"
+  ]
+ },
+ {
+  "patient": "P07",
+  "topic": "tuberculosis",
+  "verdict": "abstain: readers disagree",
+  "answer": "no real difference",
+  "pair_model": "no real difference",
+  "nli_reading": "real conflict",
+  "check": {
+   "verdict": "abstain: readers disagree",
+   "evidence": [],
+   "readers": [
+    "NLI sees a contradiction"
+   ]
+  },
+  "a": [
+   "No history of tuberculosis.",
+   "P07_06_clinic_note.docx",
+   "2026-05-06"
+  ],
+  "b": [
+   "Tuberculosis.",
+   "P07_08_follow_up.txt",
+   "2026-10-13"
+  ]
+ },
+ {
+  "patient": "P21",
+  "topic": "stroke",
+  "verdict": "abstain: readers disagree",
+  "answer": "no real difference",
+  "pair_model": "no real difference",
+  "nli_reading": "real conflict",
+  "check": {
+   "verdict": "abstain: readers disagree",
+   "evidence": [],
+   "readers": [
+    "NLI sees a contradiction"
+   ]
+  },
+  "a": [
+   "No history of stroke.",
+   "P21_02_clinic_note.docx",
+   "2023-01-17"
+  ],
+  "b": [
+   "Stroke.",
+   "P21_03_clinic_note.txt",
+   "2023-06-30"
+  ]
+ },
+ {
+  "patient": "P27",
+  "topic": "diabetes mellitus type 2",
+  "verdict": "abstain: readers disagree",
+  "answer": "real conflict",
+  "pair_model": "different context",
+  "nli_reading": "real conflict",
+  "check": {
+   "verdict": "abstain: readers disagree",
+   "evidence": [],
+   "readers": [
+    "the second reader says 'different context'"
+   ]
+  },
+  "a": [
+   "Type 2 diabetes.",
+   "P27_02_clinic_note.docx",
+   "2023-05-15"
+  ],
+  "b": [
+   "No history of T2DM.",
+   "P27_06_clinic_note.docx",
+   "2024-12-20"
+  ]
+ }
+]

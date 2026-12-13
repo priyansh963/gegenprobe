@@ -1,0 +1,2240 @@
+{
+ "letters, key-labelled": [
+  {
+   "id": "P01-s006|P01-s070",
+   "gold": "different dose or use",
+   "source": "planted",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9963243901729584,
+    "entailment": 0.0004904862144030631,
+    "neutral": 0.0031851185485720634
+   }
+  },
+  {
+   "id": "P01-s027|P01-s070",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9985193908214569,
+    "entailment": 8.938660175772384e-05,
+    "neutral": 0.0013912579888710752
+   }
+  },
+  {
+   "id": "P01-s041|P01-s070",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.997873455286026,
+    "entailment": 0.00016728079208405688,
+    "neutral": 0.001959263812750578
+   }
+  },
+  {
+   "id": "P01-s051|P01-s070",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.992818683385849,
+    "entailment": 0.0005188661889405921,
+    "neutral": 0.006662467552814633
+   }
+  },
+  {
+   "id": "P01-s012|P01-s088",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.903092235326767,
+    "entailment": 0.00022936975074117072,
+    "neutral": 0.09667840972542763
+   }
+  },
+  {
+   "id": "P01-s024|P01-s088",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.903092235326767,
+    "entailment": 0.00022936975074117072,
+    "neutral": 0.09667840972542763
+   }
+  },
+  {
+   "id": "P01-s048|P01-s088",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.5431790687143803,
+    "entailment": 8.643578985356726e-05,
+    "neutral": 0.4567344627866987
+   }
+  },
+  {
+   "id": "P01-s088|P01-s087",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.5431790687143803,
+    "entailment": 8.643578985356726e-05,
+    "neutral": 0.4567344627866987
+   }
+  },
+  {
+   "id": "P01-s013|P01-s089",
+   "gold": "different context",
+   "source": "planted",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.989626944065094,
+    "entailment": 0.0001025261044560466,
+    "neutral": 0.01027059530315455
+   }
+  },
+  {
+   "id": "P01-s034|P01-s089",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9893257319927216,
+    "entailment": 0.00014372220175573602,
+    "neutral": 0.010530581304919906
+   }
+  },
+  {
+   "id": "P05-s006|P05-s047",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.8630711436271667,
+    "entailment": 8.301192428916693e-05,
+    "neutral": 0.13684583493159153
+   }
+  },
+  {
+   "id": "P05-s013|P05-s047",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9946716129779816,
+    "entailment": 0.0001939186404342763,
+    "neutral": 0.005134477745741606
+   }
+  },
+  {
+   "id": "P05-s026|P05-s047",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.8630711436271667,
+    "entailment": 8.301192428916693e-05,
+    "neutral": 0.13684583493159153
+   }
+  },
+  {
+   "id": "P05-s047|P05-s046",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9946716129779816,
+    "entailment": 0.0001939186404342763,
+    "neutral": 0.005134477745741606
+   }
+  },
+  {
+   "id": "P05-s007|P05-s048",
+   "gold": "different context",
+   "source": "planted",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9850039184093475,
+    "entailment": 9.04096905287588e-05,
+    "neutral": 0.014905722811818123
+   }
+  },
+  {
+   "id": "P07-s007|P07-s068",
+   "gold": "different dose or use",
+   "source": "planted",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9972343444824219,
+    "entailment": 0.00010634133286657743,
+    "neutral": 0.002659316814970225
+   }
+  },
+  {
+   "id": "P07-s026|P07-s068",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9977366328239441,
+    "entailment": 0.0001820066972868517,
+    "neutral": 0.002081391226965934
+   }
+  },
+  {
+   "id": "P07-s038|P07-s068",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9965242743492126,
+    "entailment": 0.00019515368330758065,
+    "neutral": 0.0032805728260427713
+   }
+  },
+  {
+   "id": "P07-s046|P07-s068",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9965242743492126,
+    "entailment": 0.00019515368330758065,
+    "neutral": 0.0032805728260427713
+   }
+  },
+  {
+   "id": "P07-s013|P07-s088",
+   "gold": "different context",
+   "source": "planted",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.8302893042564392,
+    "entailment": 0.000322653453622479,
+    "neutral": 0.16938805376412347
+   }
+  },
+  {
+   "id": "P07-s031|P07-s088",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9750099182128906,
+    "entailment": 0.00010052542711491697,
+    "neutral": 0.02488948794780299
+   }
+  },
+  {
+   "id": "P07-s058|P07-s087",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9996643364429474,
+    "entailment": 0.000175456065335311,
+    "neutral": 0.00016021146075217985
+   }
+  },
+  {
+   "id": "P07-s066|P07-s087",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9955679178237915,
+    "entailment": 0.0004196591835352592,
+    "neutral": 0.004012424578831997
+   }
+  },
+  {
+   "id": "P21-s002|P21-s003",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9974957406520844,
+    "entailment": 7.503301094402559e-05,
+    "neutral": 0.0024292069902003277
+   }
+  },
+  {
+   "id": "P21-s002|P21-s022",
+   "gold": "different context",
+   "source": "planted",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9956087470054626,
+    "entailment": 7.90573740232503e-05,
+    "neutral": 0.004312209668569267
+   }
+  },
+  {
+   "id": "P21-s002|P21-s014",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9972164630889893,
+    "entailment": 9.595135634299368e-05,
+    "neutral": 0.0026875431067310274
+   }
+  },
+  {
+   "id": "P21-s002|P21-s021",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9992925226688385,
+    "entailment": 0.0003071272585657425,
+    "neutral": 0.0004003944850410335
+   }
+  },
+  {
+   "id": "P21-s002|P21-s018",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9962938129901886,
+    "entailment": 0.00010538738933973946,
+    "neutral": 0.00360077632649336
+   }
+  },
+  {
+   "id": "P21-s003|P21-s008",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9974957406520844,
+    "entailment": 7.503301094402559e-05,
+    "neutral": 0.0024292069902003277
+   }
+  },
+  {
+   "id": "P21-s022|P21-s008",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9956087470054626,
+    "entailment": 7.90573740232503e-05,
+    "neutral": 0.004312209668569267
+   }
+  },
+  {
+   "id": "P21-s008|P21-s014",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9972164630889893,
+    "entailment": 9.595135634299368e-05,
+    "neutral": 0.0026875431067310274
+   }
+  },
+  {
+   "id": "P21-s008|P21-s021",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9992925226688385,
+    "entailment": 0.0003071272585657425,
+    "neutral": 0.0004003944850410335
+   }
+  },
+  {
+   "id": "P21-s008|P21-s018",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9962938129901886,
+    "entailment": 0.00010538738933973946,
+    "neutral": 0.00360077632649336
+   }
+  },
+  {
+   "id": "P24-s002|P24-s098",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9983856081962585,
+    "entailment": 0.0009402461491845315,
+    "neutral": 0.0006741198812960647
+   }
+  },
+  {
+   "id": "P24-s015|P24-s098",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9983856081962585,
+    "entailment": 0.0009402461491845315,
+    "neutral": 0.0006741198812960647
+   }
+  },
+  {
+   "id": "P24-s098|P24-s058",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9946866631507874,
+    "entailment": 0.0013538182774937013,
+    "neutral": 0.003959474524890538
+   }
+  },
+  {
+   "id": "P24-s098|P24-s067",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9983856081962585,
+    "entailment": 0.0009402461491845315,
+    "neutral": 0.0006741198812960647
+   }
+  },
+  {
+   "id": "P24-s098|P24-s090",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9536502361297607,
+    "entailment": 0.004571603762087761,
+    "neutral": 0.04177817184245214
+   }
+  },
+  {
+   "id": "P24-s007|P24-s074",
+   "gold": "different dose or use",
+   "source": "planted",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9963380992412567,
+    "entailment": 0.0005434093909570947,
+    "neutral": 0.003118495806120336
+   }
+  },
+  {
+   "id": "P24-s007|P24-s100",
+   "gold": "cannot tell",
+   "source": "planted",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9981376230716705,
+    "entailment": 0.000314910284942016,
+    "neutral": 0.0015474236279260367
+   }
+  },
+  {
+   "id": "P24-s023|P24-s074",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9955078065395355,
+    "entailment": 0.00041873217560350895,
+    "neutral": 0.0040734519716352224
+   }
+  },
+  {
+   "id": "P24-s023|P24-s100",
+   "gold": "cannot tell",
+   "source": "inherited",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9987374246120453,
+    "entailment": 0.0002898446182371117,
+    "neutral": 0.0009727305441629142
+   }
+  },
+  {
+   "id": "P24-s036|P24-s074",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9963380992412567,
+    "entailment": 0.0005434093909570947,
+    "neutral": 0.003118495806120336
+   }
+  },
+  {
+   "id": "P24-s036|P24-s100",
+   "gold": "cannot tell",
+   "source": "inherited",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9981376230716705,
+    "entailment": 0.000314910284942016,
+    "neutral": 0.0015474236279260367
+   }
+  },
+  {
+   "id": "P24-s046|P24-s074",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9957327842712402,
+    "entailment": 0.00029476477357093245,
+    "neutral": 0.0039725134265609086
+   }
+  },
+  {
+   "id": "P24-s046|P24-s100",
+   "gold": "cannot tell",
+   "source": "inherited",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9994266331195831,
+    "entailment": 0.0001256828873010818,
+    "neutral": 0.0004476548347156495
+   }
+  },
+  {
+   "id": "P24-s010|P24-s099",
+   "gold": "different context",
+   "source": "planted",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.99362912774086,
+    "entailment": 0.000266049501078669,
+    "neutral": 0.006104848172981292
+   }
+  },
+  {
+   "id": "P24-s030|P24-s099",
+   "gold": "different context",
+   "source": "inherited",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.99362912774086,
+    "entailment": 0.000266049501078669,
+    "neutral": 0.006104848172981292
+   }
+  },
+  {
+   "id": "P27-s001|P27-s058",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9250877499580383,
+    "entailment": 0.004780166593263857,
+    "neutral": 0.070132109336555
+   }
+  },
+  {
+   "id": "P27-s011|P27-s058",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9909403622150421,
+    "entailment": 0.0017838403446148732,
+    "neutral": 0.007275785887031816
+   }
+  },
+  {
+   "id": "P27-s058|P27-s040",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9995058178901672,
+    "entailment": 0.00023707352920609992,
+    "neutral": 0.0002570844299043529
+   }
+  },
+  {
+   "id": "P27-s058|P27-s052",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9963729083538055,
+    "entailment": 0.0006356539734042599,
+    "neutral": 0.0029914731057942845
+   }
+  },
+  {
+   "id": "P27-s005|P27-s045",
+   "gold": "different dose or use",
+   "source": "planted",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9930024743080139,
+    "entailment": 0.001420638625859283,
+    "neutral": 0.005576901254244149
+   }
+  },
+  {
+   "id": "P27-s018|P27-s045",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9930024743080139,
+    "entailment": 0.001420638625859283,
+    "neutral": 0.005576901254244149
+   }
+  },
+  {
+   "id": "P27-s026|P27-s045",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9982822239398956,
+    "entailment": 8.954658733273391e-05,
+    "neutral": 0.0016281771822832525
+   }
+  },
+  {
+   "id": "P27-s031|P27-s045",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9982822239398956,
+    "entailment": 8.954658733273391e-05,
+    "neutral": 0.0016281771822832525
+   }
+  },
+  {
+   "id": "P30-s003|P30-s092",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9502606391906738,
+    "entailment": 0.004603785511790193,
+    "neutral": 0.04513553479046095
+   }
+  },
+  {
+   "id": "P30-s021|P30-s092",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9502606391906738,
+    "entailment": 0.004603785511790193,
+    "neutral": 0.04513553479046095
+   }
+  },
+  {
+   "id": "P30-s092|P30-s057",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9948389530181885,
+    "entailment": 0.0013125431796652265,
+    "neutral": 0.003848533746349858
+   }
+  },
+  {
+   "id": "P30-s092|P30-s066",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9502606391906738,
+    "entailment": 0.004603785511790193,
+    "neutral": 0.04513553479046095
+   }
+  },
+  {
+   "id": "P30-s092|P30-s084",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9948389530181885,
+    "entailment": 0.0013125431796652265,
+    "neutral": 0.003848533746349858
+   }
+  },
+  {
+   "id": "P30-s010|P30-s073",
+   "gold": "different dose or use",
+   "source": "planted",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9961972534656525,
+    "entailment": 0.0002671042748261243,
+    "neutral": 0.0035356144653633237
+   }
+  },
+  {
+   "id": "P30-s010|P30-s093",
+   "gold": "cannot tell",
+   "source": "planted",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9981376230716705,
+    "entailment": 0.000314910284942016,
+    "neutral": 0.0015474236279260367
+   }
+  },
+  {
+   "id": "P30-s031|P30-s073",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9961972534656525,
+    "entailment": 0.0002671042748261243,
+    "neutral": 0.0035356144653633237
+   }
+  },
+  {
+   "id": "P30-s031|P30-s093",
+   "gold": "cannot tell",
+   "source": "inherited",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9981376230716705,
+    "entailment": 0.00031491057598032057,
+    "neutral": 0.0015474239480681717
+   }
+  },
+  {
+   "id": "P30-s042|P30-s073",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9943166971206665,
+    "entailment": 0.0009300826350226998,
+    "neutral": 0.004753186251036823
+   }
+  },
+  {
+   "id": "P30-s042|P30-s093",
+   "gold": "cannot tell",
+   "source": "inherited",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9994266331195831,
+    "entailment": 0.00012568293459480628,
+    "neutral": 0.00044765516940969974
+   }
+  },
+  {
+   "id": "P30-s050|P30-s073",
+   "gold": "different dose or use",
+   "source": "inherited",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9943166971206665,
+    "entailment": 0.0009300826350226998,
+    "neutral": 0.004753186251036823
+   }
+  },
+  {
+   "id": "P30-s050|P30-s093",
+   "gold": "cannot tell",
+   "source": "inherited",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9994266331195831,
+    "entailment": 0.00012568293459480628,
+    "neutral": 0.00044765516940969974
+   }
+  },
+  {
+   "id": "P33-s002|P33-s032",
+   "gold": "real conflict",
+   "source": "planted",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9996643364429474,
+    "entailment": 0.000175456065335311,
+    "neutral": 0.00016021146075217985
+   }
+  },
+  {
+   "id": "P33-s008|P33-s032",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9996643364429474,
+    "entailment": 0.000175456065335311,
+    "neutral": 0.00016021146075217985
+   }
+  },
+  {
+   "id": "P33-s032|P33-s022",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9955679178237915,
+    "entailment": 0.00041965920354414266,
+    "neutral": 0.004012423229141859
+   }
+  },
+  {
+   "id": "P33-s032|P33-s024",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9996643364429474,
+    "entailment": 0.000175456065335311,
+    "neutral": 0.00016021146075217985
+   }
+  },
+  {
+   "id": "P33-s032|P33-s030",
+   "gold": "real conflict",
+   "source": "inherited",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9955679178237915,
+    "entailment": 0.00041965920354414266,
+    "neutral": 0.004012423229141859
+   }
+  },
+  {
+   "id": "P33-s004|P33-s033",
+   "gold": "different context",
+   "source": "planted",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.8917044401168823,
+    "entailment": 0.0003021440061274916,
+    "neutral": 0.10799340583616868
+   }
+  }
+ ],
+ "letters, policy-labelled": [
+  {
+   "id": "P01-s002|P01-s035",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0019434262067079544,
+    "entailment": 0.4862824779993389,
+    "neutral": 0.5117740780115128
+   }
+  },
+  {
+   "id": "P01-s014|P01-s018",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0028246244182810187,
+    "entailment": 0.48479766270611435,
+    "neutral": 0.5123777184635401
+   }
+  },
+  {
+   "id": "P01-s014|P01-s059",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.002263045753352344,
+    "entailment": 0.33123346444335766,
+    "neutral": 0.6665035486221313
+   }
+  },
+  {
+   "id": "P01-s014|P01-s065",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.4682097714394331,
+    "entailment": 0.0017228521755896509,
+    "neutral": 0.5300673544406891
+   }
+  },
+  {
+   "id": "P01-s014|P01-s082",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0006859515051473863,
+    "entailment": 0.4542644894681871,
+    "neutral": 0.5450495593249798
+   }
+  },
+  {
+   "id": "P01-s018|P01-s035",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.004479725728742778,
+    "entailment": 0.4907209486118518,
+    "neutral": 0.5047993222251534
+   }
+  },
+  {
+   "id": "P01-s035|P01-s059",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0033257458126172423,
+    "entailment": 0.4208493367914343,
+    "neutral": 0.5758248791098595
+   }
+  },
+  {
+   "id": "P01-s035|P01-s065",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.11297655070666224,
+    "entailment": 0.015886489185504615,
+    "neutral": 0.8711369335651398
+   }
+  },
+  {
+   "id": "P01-s035|P01-s082",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0007681744027649984,
+    "entailment": 0.46844710811274126,
+    "neutral": 0.5307846926152706
+   }
+  },
+  {
+   "id": "P07-s011|P07-s051",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.998391717672348,
+    "entailment": 0.0004531304875854403,
+    "neutral": 0.0011551386560313404
+   }
+  },
+  {
+   "id": "P07-s011|P07-s073",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9992445707321167,
+    "entailment": 0.00014325262236525305,
+    "neutral": 0.000612171133980155
+   }
+  },
+  {
+   "id": "P07-s030|P07-s051",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9986541867256165,
+    "entailment": 0.00020345657685538754,
+    "neutral": 0.0011423573596403003
+   }
+  },
+  {
+   "id": "P07-s030|P07-s073",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9979353249073029,
+    "entailment": 0.00027593964478001,
+    "neutral": 0.0017887599242385477
+   }
+  },
+  {
+   "id": "P07-s042|P07-s051",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9990969896316528,
+    "entailment": 0.00017549462063470855,
+    "neutral": 0.0007274886011146009
+   }
+  },
+  {
+   "id": "P07-s042|P07-s073",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9974839091300964,
+    "entailment": 0.00040172182343667373,
+    "neutral": 0.0021143770136404783
+   }
+  },
+  {
+   "id": "P07-s024|P07-s076",
+   "gold": "no real difference",
+   "source": "policy",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.5131742171943188,
+    "entailment": 0.47316769615281373,
+    "neutral": 0.013658097479492426
+   }
+  },
+  {
+   "id": "P07-s044|P07-s076",
+   "gold": "no real difference",
+   "source": "policy",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.5131742171943188,
+    "entailment": 0.47316769615281373,
+    "neutral": 0.013658097479492426
+   }
+  },
+  {
+   "id": "P07-s074|P07-s076",
+   "gold": "no real difference",
+   "source": "policy",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.49612628971226513,
+    "entailment": 0.002237442065961659,
+    "neutral": 0.5016362373717129
+   }
+  },
+  {
+   "id": "P21-s002|P21-s006",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.49058002803940326,
+    "entailment": 0.0009027546038851142,
+    "neutral": 0.5085172168910503
+   }
+  },
+  {
+   "id": "P21-s003|P21-s006",
+   "gold": "no real difference",
+   "source": "policy",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.5007941853255033,
+    "entailment": 0.48757728445343673,
+    "neutral": 0.011628520675003529
+   }
+  },
+  {
+   "id": "P21-s003|P21-s021",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0005286246305331588,
+    "entailment": 0.49674338835757226,
+    "neutral": 0.5027280026115477
+   }
+  },
+  {
+   "id": "P21-s022|P21-s006",
+   "gold": "no real difference",
+   "source": "policy",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.261749206809327,
+    "entailment": 0.003679042507428676,
+    "neutral": 0.7345717698335648
+   }
+  },
+  {
+   "id": "P21-s022|P21-s021",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0004480034695006907,
+    "entailment": 0.4850688783917576,
+    "neutral": 0.514483131468296
+   }
+  },
+  {
+   "id": "P21-s006|P21-s014",
+   "gold": "no real difference",
+   "source": "policy",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.4735947302542627,
+    "entailment": 0.0030613220296800137,
+    "neutral": 0.5233439393341541
+   }
+  },
+  {
+   "id": "P21-s006|P21-s021",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.4898920441046357,
+    "entailment": 0.001291669614147395,
+    "neutral": 0.5088162990286946
+   }
+  },
+  {
+   "id": "P21-s006|P21-s018",
+   "gold": "no real difference",
+   "source": "policy",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.4928110829787329,
+    "entailment": 0.0033989177900366485,
+    "neutral": 0.5037900004535913
+   }
+  },
+  {
+   "id": "P21-s021|P21-s018",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0013345104234758765,
+    "entailment": 0.48373373597860336,
+    "neutral": 0.5149317253381014
+   }
+  },
+  {
+   "id": "P24-s074|P24-s100",
+   "gold": "cannot tell",
+   "source": "policy",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9994445741176605,
+    "entailment": 6.805935845477507e-05,
+    "neutral": 0.0004873714497080073
+   }
+  },
+  {
+   "id": "P24-s027|P24-s051",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9988234043121338,
+    "entailment": 0.0001958288085006643,
+    "neutral": 0.0009806723246583715
+   }
+  },
+  {
+   "id": "P24-s027|P24-s079",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9988234043121338,
+    "entailment": 0.0001958288085006643,
+    "neutral": 0.0009806723246583715
+   }
+  },
+  {
+   "id": "P24-s040|P24-s051",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9987891614437103,
+    "entailment": 0.00016842647892190143,
+    "neutral": 0.0010424379142932594
+   }
+  },
+  {
+   "id": "P24-s040|P24-s079",
+   "gold": "different dose or use",
+   "source": "policy",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9987891614437103,
+    "entailment": 0.00016842647892190143,
+    "neutral": 0.0010424379142932594
+   }
+  },
+  {
+   "id": "P27-s001|P27-s020",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0017439535731682554,
+    "entailment": 0.3587620208563749,
+    "neutral": 0.6394940465688705
+   }
+  },
+  {
+   "id": "P27-s008|P27-s011",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0029973310593049973,
+    "entailment": 0.2253726794879185,
+    "neutral": 0.7716299891471863
+   }
+  },
+  {
+   "id": "P27-s008|P27-s058",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9946877658367157,
+    "entailment": 0.00015196239473880269,
+    "neutral": 0.005160251814231742
+   }
+  },
+  {
+   "id": "P27-s008|P27-s040",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.018714357167482376,
+    "entailment": 0.46914047008613124,
+    "neutral": 0.5121451895684004
+   }
+  },
+  {
+   "id": "P27-s008|P27-s052",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.002940745936939493,
+    "entailment": 0.4216407052590512,
+    "neutral": 0.5754185542464256
+   }
+  },
+  {
+   "id": "P27-s011|P27-s020",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0029973310593049973,
+    "entailment": 0.2253726794879185,
+    "neutral": 0.7716299891471863
+   }
+  },
+  {
+   "id": "P27-s020|P27-s058",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9946877658367157,
+    "entailment": 0.00015196239473880269,
+    "neutral": 0.005160251814231742
+   }
+  },
+  {
+   "id": "P27-s020|P27-s040",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.018714357167482376,
+    "entailment": 0.46914047008613124,
+    "neutral": 0.5121451895684004
+   }
+  },
+  {
+   "id": "P27-s020|P27-s052",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.002940745936939493,
+    "entailment": 0.4216407052590512,
+    "neutral": 0.5754185542464256
+   }
+  },
+  {
+   "id": "P30-s006|P30-s036",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0011409711660235189,
+    "entailment": 0.4543883253936656,
+    "neutral": 0.5444706752896309
+   }
+  },
+  {
+   "id": "P30-s016|P30-s024",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0011409711660235189,
+    "entailment": 0.4543883253936656,
+    "neutral": 0.5444706752896309
+   }
+  },
+  {
+   "id": "P30-s016|P30-s060",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.49732498824596405,
+    "entailment": 0.0011899966048076749,
+    "neutral": 0.501484964042902
+   }
+  },
+  {
+   "id": "P30-s016|P30-s069",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0011409711660235189,
+    "entailment": 0.4543883253936656,
+    "neutral": 0.5444706752896309
+   }
+  },
+  {
+   "id": "P30-s016|P30-s087",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.8068468570709229,
+    "entailment": 0.03613566957938019,
+    "neutral": 0.15701747499406338
+   }
+  },
+  {
+   "id": "P30-s024|P30-s036",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0011409711660235189,
+    "entailment": 0.4543883253936656,
+    "neutral": 0.5444706752896309
+   }
+  },
+  {
+   "id": "P30-s036|P30-s060",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.49732498824596405,
+    "entailment": 0.0011899966048076749,
+    "neutral": 0.501484964042902
+   }
+  },
+  {
+   "id": "P30-s036|P30-s069",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0011409711660235189,
+    "entailment": 0.4543883253936656,
+    "neutral": 0.5444706752896309
+   }
+  },
+  {
+   "id": "P30-s036|P30-s087",
+   "gold": "different context",
+   "source": "policy",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.8068468570709229,
+    "entailment": 0.03613566957938019,
+    "neutral": 0.15701747499406338
+   }
+  },
+  {
+   "id": "P30-s073|P30-s093",
+   "gold": "cannot tell",
+   "source": "policy",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9987612664699554,
+    "entailment": 0.0002957408141810447,
+    "neutral": 0.0009429851779714227
+   }
+  }
+ ],
+ "hard pairs": [
+  {
+   "id": "HP001",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9993083775043488,
+    "entailment": 0.00043425803596619517,
+    "neutral": 0.00025738713156897575
+   }
+  },
+  {
+   "id": "HP002",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9993609488010406,
+    "entailment": 0.0003561300181900151,
+    "neutral": 0.0002828901451721322
+   }
+  },
+  {
+   "id": "HP003",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.9991316795349121,
+    "entailment": 0.0005608397004834842,
+    "neutral": 0.00030751325539313257
+   }
+  },
+  {
+   "id": "HP004",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.9986289739608765,
+    "entailment": 0.0005886404542252421,
+    "neutral": 0.0007823385822121054
+   }
+  },
+  {
+   "id": "HP005",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.49455537676112726,
+    "entailment": 0.007302495185285807,
+    "neutral": 0.4981421777047217
+   }
+  },
+  {
+   "id": "HP006",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.5912051424384117,
+    "entailment": 0.010661670712579507,
+    "neutral": 0.3981332308467245
+   }
+  },
+  {
+   "id": "HP007",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9991558790206909,
+    "entailment": 0.00011126325625809841,
+    "neutral": 0.0007328649553528521
+   }
+  },
+  {
+   "id": "HP008",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9994179904460907,
+    "entailment": 0.00011778251428040676,
+    "neutral": 0.00046421938168350607
+   }
+  },
+  {
+   "id": "HP009",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9995273351669312,
+    "entailment": 4.490321225603111e-05,
+    "neutral": 0.0004276991603546776
+   }
+  },
+  {
+   "id": "HP010",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9933143854141235,
+    "entailment": 8.023484951991122e-05,
+    "neutral": 0.0066053987393388525
+   }
+  },
+  {
+   "id": "HP011",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.999234139919281,
+    "entailment": 0.00015645507846784312,
+    "neutral": 0.0006094308046158403
+   }
+  },
+  {
+   "id": "HP012",
+   "gold": "real conflict",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.49531271448358893,
+    "entailment": 0.49050029047066346,
+    "neutral": 0.01418699836358428
+   }
+  },
+  {
+   "id": "HP013",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9770528376102448,
+    "entailment": 0.00021566403847828042,
+    "neutral": 0.02273152863199357
+   }
+  },
+  {
+   "id": "HP014",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9991046786308289,
+    "entailment": 0.00029458460630849004,
+    "neutral": 0.0006007040938129649
+   }
+  },
+  {
+   "id": "HP015",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.5018857747782022,
+    "entailment": 0.0003310672036604956,
+    "neutral": 0.49778310721740127
+   }
+  },
+  {
+   "id": "HP016",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.00027445955129223876,
+    "entailment": 0.008000036439625546,
+    "neutral": 0.991725504398346
+   }
+  },
+  {
+   "id": "HP017",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.999014288187027,
+    "entailment": 8.12433245300781e-05,
+    "neutral": 0.0009044413454830647
+   }
+  },
+  {
+   "id": "HP018",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0015576780788251199,
+    "entailment": 0.007707228996878257,
+    "neutral": 0.9907350540161133
+   }
+  },
+  {
+   "id": "HP019",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.5980341285467148,
+    "entailment": 0.0003410368226468563,
+    "neutral": 0.40162480551953195
+   }
+  },
+  {
+   "id": "HP020",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.5025316572282463,
+    "entailment": 0.00016680247790645808,
+    "neutral": 0.4973015612922609
+   }
+  },
+  {
+   "id": "HP021",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "real conflict",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.9855041205883026,
+    "entailment": 0.011484581715194508,
+    "neutral": 0.003011297434568405
+   }
+  },
+  {
+   "id": "HP022",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.003141482942737639,
+    "entailment": 0.07221906227641739,
+    "neutral": 0.9246394038200378
+   }
+  },
+  {
+   "id": "HP023",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.9433885812759399,
+    "entailment": 6.334071622404736e-05,
+    "neutral": 0.05654808469262207
+   }
+  },
+  {
+   "id": "HP024",
+   "gold": "different context",
+   "source": "hard",
+   "rules": "different context",
+   "pair": "different context",
+   "nli": {
+    "contradiction": 0.0005497992096934468,
+    "entailment": 0.0003693031976581551,
+    "neutral": 0.9990808665752411
+   }
+  },
+  {
+   "id": "HP025",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9896413683891296,
+    "entailment": 7.07891531419591e-05,
+    "neutral": 0.010287882992997766
+   }
+  },
+  {
+   "id": "HP026",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9952400922775269,
+    "entailment": 0.0002606739362818189,
+    "neutral": 0.004499256610870361
+   }
+  },
+  {
+   "id": "HP027",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.993423581123352,
+    "entailment": 0.00015302353858714923,
+    "neutral": 0.006423397222533822
+   }
+  },
+  {
+   "id": "HP028",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9993855655193329,
+    "entailment": 0.0001664764786255546,
+    "neutral": 0.0004479860363062471
+   }
+  },
+  {
+   "id": "HP029",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9988624155521393,
+    "entailment": 8.88960094016511e-05,
+    "neutral": 0.0010487339313840494
+   }
+  },
+  {
+   "id": "HP030",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9988917410373688,
+    "entailment": 0.00020748602037201636,
+    "neutral": 0.0009008121560327709
+   }
+  },
+  {
+   "id": "HP031",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.999351978302002,
+    "entailment": 9.759035128809046e-05,
+    "neutral": 0.0005504907021531835
+   }
+  },
+  {
+   "id": "HP032",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9979163706302643,
+    "entailment": 0.0001359364359814208,
+    "neutral": 0.0019476826128084213
+   }
+  },
+  {
+   "id": "HP033",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9996379315853119,
+    "entailment": 7.204984285635874e-05,
+    "neutral": 0.00029006675322307274
+   }
+  },
+  {
+   "id": "HP034",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9301771223545074,
+    "entailment": 0.00029937276121927425,
+    "neutral": 0.06952356593683362
+   }
+  },
+  {
+   "id": "HP035",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9994439482688904,
+    "entailment": 0.00010594370360195171,
+    "neutral": 0.0004501014045672491
+   }
+  },
+  {
+   "id": "HP036",
+   "gold": "different dose or use",
+   "source": "hard",
+   "rules": "different dose or use",
+   "pair": "different dose or use",
+   "nli": {
+    "contradiction": 0.9990164339542389,
+    "entailment": 0.00019841726680169813,
+    "neutral": 0.0007851506816223264
+   }
+  },
+  {
+   "id": "HP037",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9644547402858734,
+    "entailment": 0.000514735460455995,
+    "neutral": 0.03503055390319787
+   }
+  },
+  {
+   "id": "HP038",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9991247057914734,
+    "entailment": 0.00016227762534981593,
+    "neutral": 0.0007129872392397374
+   }
+  },
+  {
+   "id": "HP039",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9991560876369476,
+    "entailment": 0.00018861132048186846,
+    "neutral": 0.0006553010025527328
+   }
+  },
+  {
+   "id": "HP040",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.49792916170554236,
+    "entailment": 0.0002992545341840014,
+    "neutral": 0.5017715971916914
+   }
+  },
+  {
+   "id": "HP041",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9995795488357544,
+    "entailment": 0.00012950309246662073,
+    "neutral": 0.0002909524191636592
+   }
+  },
+  {
+   "id": "HP042",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9990129768848419,
+    "entailment": 0.0006671913724858314,
+    "neutral": 0.0003197373152943328
+   }
+  },
+  {
+   "id": "HP043",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.5020824805833399,
+    "entailment": 0.025791848311200738,
+    "neutral": 0.4721256662160158
+   }
+  },
+  {
+   "id": "HP044",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9946948885917664,
+    "entailment": 0.0001887492344394559,
+    "neutral": 0.00511639207979897
+   }
+  },
+  {
+   "id": "HP045",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9997000992298126,
+    "entailment": 9.720372327137738e-05,
+    "neutral": 0.00020274992129998282
+   }
+  },
+  {
+   "id": "HP046",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9991126954555511,
+    "entailment": 0.00037525522930081934,
+    "neutral": 0.0005120123678352684
+   }
+  },
+  {
+   "id": "HP047",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9996203184127808,
+    "entailment": 0.00017664108236203901,
+    "neutral": 0.00020304644931457005
+   }
+  },
+  {
+   "id": "HP048",
+   "gold": "cannot tell",
+   "source": "hard",
+   "rules": "cannot tell",
+   "pair": "cannot tell",
+   "nli": {
+    "contradiction": 0.9990164339542389,
+    "entailment": 0.00019841726680169813,
+    "neutral": 0.0007851506816223264
+   }
+  },
+  {
+   "id": "HP049",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.00011974682092841249,
+    "entailment": 0.974364310503006,
+    "neutral": 0.025515934452414513
+   }
+  },
+  {
+   "id": "HP050",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.00030847961170366034,
+    "entailment": 0.9831888675689697,
+    "neutral": 0.01650265499483794
+   }
+  },
+  {
+   "id": "HP051",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.0002433616973576136,
+    "entailment": 0.9945358335971832,
+    "neutral": 0.0052207832923159
+   }
+  },
+  {
+   "id": "HP052",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.0001223106010002084,
+    "entailment": 0.9874712526798248,
+    "neutral": 0.01240640226751566
+   }
+  },
+  {
+   "id": "HP053",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.00012587861056090333,
+    "entailment": 0.9968971610069275,
+    "neutral": 0.0029770132387056947
+   }
+  },
+  {
+   "id": "HP054",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.00018220608035335317,
+    "entailment": 0.5047257505357265,
+    "neutral": 0.49509202875196934
+   }
+  },
+  {
+   "id": "HP055",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.0001181109000754077,
+    "entailment": 0.9978356957435608,
+    "neutral": 0.002046196023002267
+   }
+  },
+  {
+   "id": "HP056",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.0002569716307334602,
+    "entailment": 0.49171303340699524,
+    "neutral": 0.5080299898982048
+   }
+  },
+  {
+   "id": "HP057",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.0005755815654993057,
+    "entailment": 0.9798521399497986,
+    "neutral": 0.01957227406091988
+   }
+  },
+  {
+   "id": "HP058",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "real conflict",
+   "nli": {
+    "contradiction": 0.0002228968805866316,
+    "entailment": 0.9949975311756134,
+    "neutral": 0.004779660725034773
+   }
+  },
+  {
+   "id": "HP059",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.0003653594321804121,
+    "entailment": 0.6520947962999344,
+    "neutral": 0.34753988590091467
+   }
+  },
+  {
+   "id": "HP060",
+   "gold": "no real difference",
+   "source": "hard",
+   "rules": "no real difference",
+   "pair": "no real difference",
+   "nli": {
+    "contradiction": 0.000122620549518615,
+    "entailment": 0.9969741702079773,
+    "neutral": 0.0029032827587798238
+   }
+  }
+ ]
+}

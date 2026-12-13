@@ -18,9 +18,10 @@ def load(name: str = DEFAULT):
     return model, tokenizer, names
 
 
-def predict(model, tokenizer, names, pairs, batch=32):
-    """pairs: [{a: {text}, b: {text}}]. Returns [{contradiction, entailment, neutral}] averaged over both directions."""
+def predict(model, tokenizer, names, pairs, batch=32, context=True):
+    """pairs: [{a: {text, heading, lead}, b: {...}}]; context=False shows the model the bare sentences only. Returns [{contradiction, entailment, neutral}] averaged over both directions."""
     import torch
+    from gegenprobe.reasons import nli_text
     device = next(model.parameters()).device
     out = []
     with torch.no_grad():
@@ -28,7 +29,7 @@ def predict(model, tokenizer, names, pairs, batch=32):
             chunk = pairs[s:s + batch]
             total = [{"contradiction": 0.0, "entailment": 0.0, "neutral": 0.0} for _ in chunk]
             for first, second in (("a", "b"), ("b", "a")):
-                enc = tokenizer([p[first]["text"] for p in chunk], [p[second]["text"] for p in chunk],
+                enc = tokenizer([nli_text(p[first], context) for p in chunk], [nli_text(p[second], context) for p in chunk],
                                 truncation=True, max_length=128, padding=True, return_tensors="pt")
                 probs = model(**{k: v.to(device) for k, v in enc.items()}).logits.softmax(-1).cpu()
                 for row, p in enumerate(probs):

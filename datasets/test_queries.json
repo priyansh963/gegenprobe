@@ -1,0 +1,768 @@
+[
+ {
+  "patient": "P04",
+  "group": "conflict",
+  "question": "Is the sulfonamide antibiotic allergy listed for P04 contradicted anywhere in the letters?",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P04-s010",
+    "P04-s092"
+   ],
+   "texts": [
+    "Sulfonamide antibiotics (nausea).",
+    "No known drug allergies."
+   ],
+   "topic": "allergy"
+  },
+  "id": "T01",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P04",
+  "group": "conflict",
+  "question": "P04's discharge letter says the mother had asthma, and a later note says no history of asthma. Do these conflict?",
+  "gold": {
+   "label": "different context",
+   "statements": [
+    "P04-s011",
+    "P04-s093"
+   ],
+   "texts": [
+    "Mother had asthma.",
+    "No history of asthma."
+   ],
+   "topic": "asthma"
+  },
+  "id": "T02",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P04",
+  "group": "conflict",
+  "question": "Did P04's aspirin dose change between the discharge letter and the referral?",
+  "gold": {
+   "label": "different dose or use",
+   "statements": [
+    "P04-s004",
+    "P04-s071"
+   ],
+   "texts": [
+    "Aspirin 81 mg.",
+    "Aspirin 40.5 mg twice daily."
+   ],
+   "topic": "aspirin"
+  },
+  "id": "T03",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P04",
+  "group": "conflict",
+  "question": "How does the aspirin dose on the undated medicine list compare with the one in the discharge letter?",
+  "gold": {
+   "label": "cannot tell",
+   "statements": [
+    "P04-s004",
+    "P04-s094"
+   ],
+   "texts": [
+    "Aspirin 81 mg.",
+    "Aspirin 243 mg."
+   ],
+   "topic": "aspirin"
+  },
+  "id": "T04",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P12",
+  "group": "conflict",
+  "question": "Does P12 have an ibuprofen allergy or not? The letters seem to disagree.",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P12-s003",
+    "P12-s037"
+   ],
+   "texts": [
+    "Ibuprofen (rash).",
+    "No known drug allergies."
+   ],
+   "topic": "allergy"
+  },
+  "id": "T05",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P12",
+  "group": "conflict",
+  "question": "Is the sister's asthma in P12's discharge letter in conflict with a later 'no history of asthma'?",
+  "gold": {
+   "label": "different context",
+   "statements": [
+    "P12-s004",
+    "P12-s038"
+   ],
+   "texts": [
+    "Sister had asthma.",
+    "No history of asthma."
+   ],
+   "topic": "asthma"
+  },
+  "id": "T06",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P12",
+  "group": "conflict",
+  "question": "Compare the lisinopril doses for P12 in the referral and on the undated list.",
+  "gold": {
+   "label": "cannot tell",
+   "statements": [
+    "P12-s027",
+    "P12-s039"
+   ],
+   "texts": [
+    "Lisinopril 10 mg.",
+    "Lisinopril 30 mg."
+   ],
+   "topic": "lisinopril"
+  },
+  "id": "T07",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P14",
+  "group": "conflict",
+  "question": "Do P14's letters agree on whether the patient has chronic migraine?",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P14-s022",
+    "P14-s032"
+   ],
+   "texts": [
+    "Chronic intractable migraine without aura.",
+    "No history of chronic intractable migraine without aura."
+   ],
+   "topic": "chronic intractable migraine without aura"
+  },
+  "id": "T08",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P14",
+  "group": "conflict",
+  "question": "P14's mother had a heart attack. Does the patient's own 'no history of heart attack' contradict that?",
+  "gold": {
+   "label": "different context",
+   "statements": [
+    "P14-s004",
+    "P14-s033"
+   ],
+   "texts": [
+    "Mother had heart attack.",
+    "No history of heart attack."
+   ],
+   "topic": "heart attack"
+  },
+  "id": "T09",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P15",
+  "group": "conflict",
+  "question": "Is anaemia in P15's record both present and denied?",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P15-s008",
+    "P15-s037"
+   ],
+   "texts": [
+    "Low haemoglobin.",
+    "No history of anemia."
+   ],
+   "topic": "anemia"
+  },
+  "id": "T10",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P15",
+  "group": "conflict",
+  "question": "P15's referral says no history of stroke, while the discharge letter lists one in the family. A real conflict?",
+  "gold": {
+   "label": "different context",
+   "statements": [
+    "P15-s005",
+    "P15-s038"
+   ],
+   "texts": [
+    "Mother had stroke.",
+    "No history of stroke."
+   ],
+   "topic": "stroke"
+  },
+  "id": "T11",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P15",
+  "group": "conflict",
+  "question": "Was the naproxen dose for P15 changed between the discharge letter and the referral?",
+  "gold": {
+   "label": "different dose or use",
+   "statements": [
+    "P15-s003",
+    "P15-s029"
+   ],
+   "texts": [
+    "Naproxen 220 mg.",
+    "Naproxen 110 mg twice daily."
+   ],
+   "topic": "naproxen"
+  },
+  "id": "T12",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P17",
+  "group": "conflict",
+  "question": "Does P17 have a seizure disorder? One letter says yes, another says no.",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P17-s003",
+    "P17-s039"
+   ],
+   "texts": [
+    "Seizure disorder.",
+    "No history of seizure disorder."
+   ],
+   "topic": "seizure disorder"
+  },
+  "id": "T13",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P17",
+  "group": "conflict",
+  "question": "The father's asthma against P17's own 'no history of asthma': is that a contradiction?",
+  "gold": {
+   "label": "different context",
+   "statements": [
+    "P17-s005",
+    "P17-s040"
+   ],
+   "texts": [
+    "Father had asthma.",
+    "No history of asthma."
+   ],
+   "topic": "asthma"
+  },
+  "id": "T14",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P34",
+  "group": "conflict",
+  "question": "Are P34's letters consistent about chronic migraine?",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P34-s001",
+    "P34-s026"
+   ],
+   "texts": [
+    "Chronic intractable migraine without aura.",
+    "No history of chronic intractable migraine without aura."
+   ],
+   "topic": "chronic intractable migraine without aura"
+  },
+  "id": "T15",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P34",
+  "group": "conflict",
+  "question": "The brother's stroke in P34's discharge letter and a later 'no history of stroke': do they conflict?",
+  "gold": {
+   "label": "different context",
+   "statements": [
+    "P34-s003",
+    "P34-s027"
+   ],
+   "texts": [
+    "Brother had stroke.",
+    "No history of stroke."
+   ],
+   "topic": "stroke"
+  },
+  "id": "T16",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "conflict",
+  "question": "Is metabolic syndrome recorded as present and later as denied for P35?",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P35-s077",
+    "P35-s110"
+   ],
+   "texts": [
+    "Metabolic syndrome x.",
+    "No history of metabolic syndrome x."
+   ],
+   "topic": "metabolic syndrome x"
+  },
+  "id": "T17",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "conflict",
+  "question": "Did the clopidogrel dose for P35 differ between the discharge letter and the referral?",
+  "gold": {
+   "label": "different dose or use",
+   "statements": [
+    "P35-s007",
+    "P35-s087"
+   ],
+   "texts": [
+    "Clopidogrel 75 mg.",
+    "Clopidogrel 37.5 mg twice daily."
+   ],
+   "topic": "clopidogrel"
+  },
+  "id": "T18",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P37",
+  "group": "conflict",
+  "question": "Is P37's codeine allergy contradicted by a later letter?",
+  "gold": {
+   "label": "real conflict",
+   "statements": [
+    "P37-s010",
+    "P37-s063"
+   ],
+   "texts": [
+    "Codeine (facial swelling).",
+    "No known drug allergies."
+   ],
+   "topic": "allergy"
+  },
+  "id": "T19",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P37",
+  "group": "conflict",
+  "question": "Is the amlodipine dose the same in P37's discharge letter and the referral?",
+  "gold": {
+   "label": "different dose or use",
+   "statements": [
+    "P37-s007",
+    "P37-s050"
+   ],
+   "texts": [
+    "Amlodipine 2.5 mg.",
+    "Amlodipine 1.25 mg twice daily."
+   ],
+   "topic": "amlodipine"
+  },
+  "id": "T20",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "multi",
+  "question": "Which medicines was P35 taking at the time atrial fibrillation was first noted?",
+  "gold": {
+   "plan": "anchored",
+   "anchor": "atrial fibrillation",
+   "relation": "when",
+   "anchor_date": "2022-10-13",
+   "medicines": [
+    "clopidogrel",
+    "digoxin",
+    "metoprolol",
+    "nitroglycerin",
+    "simvastatin",
+    "verapamil",
+    "warfarin"
+   ]
+  },
+  "id": "T21",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P37",
+  "group": "multi",
+  "question": "What medicines were noted after the polyp was first found for P37?",
+  "gold": {
+   "plan": "anchored",
+   "anchor": "polyp of colon",
+   "relation": "after",
+   "anchor_date": "2022-07-12",
+   "medicines": [
+    "amlodipine",
+    "hydrochlorothiazide",
+    "lisinopril"
+   ]
+  },
+  "id": "T22",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "multi",
+  "question": "What medicines were noted before the high blood pressure was first recorded for P35?",
+  "gold": {
+   "plan": "anchored",
+   "anchor": "essential hypertension",
+   "relation": "before",
+   "anchor_date": "2022-12-10",
+   "medicines": [
+    "clopidogrel",
+    "digoxin",
+    "metoprolol",
+    "nitroglycerin",
+    "simvastatin",
+    "verapamil",
+    "warfarin"
+   ]
+  },
+  "id": "T23",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "multi",
+  "question": "Are the blood pressure medicines for P35 consistent across the letters?",
+  "gold": {
+   "plan": "class",
+   "class": "blood pressure medicine",
+   "members": [
+    "amlodipine",
+    "hydrochlorothiazide",
+    "lisinopril",
+    "metoprolol",
+    "verapamil"
+   ]
+  },
+  "id": "T24",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P37",
+  "group": "multi",
+  "question": "Do P37's blood pressure pills agree across the letters?",
+  "gold": {
+   "plan": "class",
+   "class": "blood pressure medicine",
+   "members": [
+    "amlodipine",
+    "hydrochlorothiazide",
+    "lisinopril"
+   ]
+  },
+  "id": "T25",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P34",
+  "group": "multi",
+  "question": "Does P34's brother's stroke match the patient's own record?",
+  "gold": {
+   "plan": "relative",
+   "topic": "stroke",
+   "own": false,
+   "relative": true
+  },
+  "id": "T26",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P17",
+  "group": "multi",
+  "question": "Does the father's asthma match P17's own history?",
+  "gold": {
+   "plan": "relative",
+   "topic": "asthma",
+   "own": false,
+   "relative": true
+  },
+  "id": "T27",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P15",
+  "group": "multi",
+  "question": "Which topics have conflicts in P15's letters?",
+  "gold": {
+   "plan": "overview",
+   "conflict_topics": [
+    "anemia"
+   ]
+  },
+  "id": "T28",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P12",
+  "group": "multi",
+  "question": "Which topics have conflicts in P12's letters?",
+  "gold": {
+   "plan": "overview",
+   "conflict_topics": [
+    "allergy"
+   ]
+  },
+  "id": "T29",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P14",
+  "group": "multi",
+  "question": "Are there any conflicts in P14's record?",
+  "gold": {
+   "plan": "overview",
+   "conflict_topics": [
+    "chronic intractable migraine without aura"
+   ]
+  },
+  "id": "T30",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "meaning",
+  "question": "Is there a record of an irregular heartbeat for P35?",
+  "gold": {
+   "topic": "atrial fibrillation"
+  },
+  "id": "T31",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P17",
+  "group": "meaning",
+  "question": "Has P17 had trouble with swollen, blocked sinuses?",
+  "gold": {
+   "topic": "chronic sinusitis"
+  },
+  "id": "T32",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P17",
+  "group": "meaning",
+  "question": "Does P17 have fits?",
+  "gold": {
+   "topic": "seizure disorder"
+  },
+  "id": "T33",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P12",
+  "group": "meaning",
+  "question": "Is there a head pain problem that keeps coming back for P12?",
+  "gold": {
+   "topic": "chronic intractable migraine without aura"
+  },
+  "id": "T34",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P15",
+  "group": "meaning",
+  "question": "Does P15 have a worn knee joint?",
+  "gold": {
+   "topic": "osteoarthritis of knee"
+  },
+  "id": "T35",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P37",
+  "group": "meaning",
+  "question": "Does P37 have a small growth in the large bowel?",
+  "gold": {
+   "topic": "polyp of colon"
+  },
+  "id": "T36",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P04",
+  "group": "meaning",
+  "question": "Is P04 recorded as having a low blood count?",
+  "gold": {
+   "topic": "anemia"
+  },
+  "id": "T37",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P35",
+  "group": "meaning",
+  "question": "Does P35 have too much fat in the blood?",
+  "gold": {
+   "topic": "hypertriglyceridemia"
+  },
+  "id": "T38",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P12",
+  "group": "lookup",
+  "question": "Is P12 on lisinopril?",
+  "gold": {
+   "type": "exact",
+   "topic": "lisinopril",
+   "answer": "YES"
+  },
+  "id": "T39",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "lookup",
+  "question": "Does P35 take warfarin?",
+  "gold": {
+   "type": "exact",
+   "topic": "warfarin",
+   "answer": "YES"
+  },
+  "id": "T40",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P37",
+  "group": "lookup",
+  "question": "What is the most recent allergy entry for P37?",
+  "gold": {
+   "type": "time",
+   "topic": "allergy",
+   "dates": [
+    "2026-08-19"
+   ]
+  },
+  "id": "T41",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P15",
+  "group": "lookup",
+  "question": "What did P15's letters say about anemia before 2023?",
+  "gold": {
+   "type": "time",
+   "topic": "anemia",
+   "dates": [
+    "2022-02-17",
+    "2022-05-13"
+   ]
+  },
+  "id": "T42",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P14",
+  "group": "lookup",
+  "question": "Did P14's mother have a heart attack?",
+  "gold": {
+   "type": "relation",
+   "topic": "heart attack",
+   "relative": "mother",
+   "dates": [
+    "2022-08-31",
+    "2023-02-18"
+   ]
+  },
+  "id": "T43",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P35",
+  "group": "lookup",
+  "question": "Does the sister have high blood pressure?",
+  "gold": {
+   "type": "relation",
+   "topic": "essential hypertension",
+   "relative": "sister",
+   "dates": [
+    "2022-10-13",
+    "2023-02-05"
+   ]
+  },
+  "id": "T44",
+  "labelled_by": "key"
+ },
+ {
+  "patient": "P14",
+  "group": "absent",
+  "question": "Is P14 taking warfarin?",
+  "gold": {
+   "absent": "warfarin"
+  },
+  "id": "T45",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P12",
+  "group": "absent",
+  "question": "Is P12 on a blood thinner?",
+  "gold": {
+   "absent": "blood thinner"
+  },
+  "id": "T46",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P17",
+  "group": "absent",
+  "question": "Does P17 have diabetes?",
+  "gold": {
+   "absent": "diabetes mellitus type 2"
+  },
+  "id": "T47",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P34",
+  "group": "absent",
+  "question": "Does P34 take a painkiller?",
+  "gold": {
+   "absent": "painkiller"
+  },
+  "id": "T48",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P04",
+  "group": "absent",
+  "question": "Is P04 on a water pill?",
+  "gold": {
+   "absent": "water pill"
+  },
+  "id": "T49",
+  "labelled_by": "claude (checked against the key)"
+ },
+ {
+  "patient": "P35",
+  "group": "absent",
+  "question": "Does P35 have any cancer?",
+  "gold": {
+   "absent": "cancer"
+  },
+  "id": "T50",
+  "labelled_by": "claude (checked against the key)"
+ }
+]

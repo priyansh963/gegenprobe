@@ -69,3 +69,10 @@ def test_hard_pairs_labels_follow_the_policy_on_their_own_fields():
     assert len(rows) == 60 and {r["label"] for r in rows} == set(reasons.CLASSES)
     undated = [r for r in rows if not r["date_b"]]
     assert all(r["label"] == "cannot tell" for r in undated) and len(undated) == 12
+
+
+def test_nli_text_keeps_the_line_above_and_heading():
+    claim = {"text": "Stroke.", "heading": "On review", "lead": "Ruled out:"}
+    assert reasons.nli_text(claim) == "[On review] Ruled out: Stroke."
+    assert reasons.nli_text(claim, context=False) == "Stroke."
+    assert reasons.nli_text({"text": "Stroke."}) == "Stroke."

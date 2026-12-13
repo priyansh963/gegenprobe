@@ -16,6 +16,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest"]
 plots = ["matplotlib"]
+app = ["streamlit"]
 dense = ["numpy", "sentence-transformers", "transformers", "torch"]
 
 [tool.setuptools.packages.find]

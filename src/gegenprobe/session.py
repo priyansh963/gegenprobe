@@ -13,14 +13,14 @@ from gegenprobe.loading import load_document
 
 class Session:
     def __init__(self, saved, claims, patient, read, pair_reader, nli_reader, use_pair=True, use_nli=True,
-                 corpus="data/corpus", key="data/key", log=None):
+                 corpus="data/corpus", key="data/key", log=None, evidence=None):
         self.saved, self.claims, self.patient = saved, claims, patient
         self.rows = {r["id"]: r for r in saved["ledger"]}
         self.read, self.pair_reader, self.nli_reader = read, pair_reader, nli_reader
         self.use_pair, self.use_nli = use_pair, use_nli
         self.corpus, self.key = Path(corpus), Path(key)
         self.log = log or (lambda *a: None)
-        self._evidence = None
+        self._evidence = evidence          # given for uploaded letters (they have no key file); otherwise read from the corpus
 
     def evidence(self) -> dict:
         """The letters' own text, their dates and origins, and the stored claims: what the verifier checks quotes against."""

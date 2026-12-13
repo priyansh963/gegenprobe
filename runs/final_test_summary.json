@@ -1,0 +1,109 @@
+{
+ "n": 50,
+ "frozen": true,
+ "variants": {
+  "full": {
+   "correct": 43
+  },
+  "no-router": {
+   "correct": 34
+  },
+  "no-planner": {
+   "correct": 34
+  },
+  "plain-nli": {
+   "correct": 43
+  }
+ },
+ "paired_vs_full": {
+  "no-router": {
+   "full_wins": 9,
+   "full_losses": 0,
+   "sign_test_two_sided_p": 0.0039,
+   "ids_full_wins": [
+    "T21",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30"
+   ]
+  },
+  "no-planner": {
+   "full_wins": 9,
+   "full_losses": 0,
+   "sign_test_two_sided_p": 0.0039,
+   "ids_full_wins": [
+    "T21",
+    "T23",
+    "T24",
+    "T25",
+    "T26",
+    "T27",
+    "T28",
+    "T29",
+    "T30"
+   ]
+  },
+  "plain-nli": {
+   "full_wins": 0,
+   "full_losses": 0,
+   "sign_test_two_sided_p": 1.0,
+   "ids_full_wins": []
+  }
+ },
+ "failures_full": [
+  {
+   "id": "T22",
+   "outcome": "missing",
+   "group": "multi",
+   "route": "multi"
+  },
+  {
+   "id": "T31",
+   "outcome": "refused",
+   "group": "meaning",
+   "route": "multi"
+  },
+  {
+   "id": "T32",
+   "outcome": "wrong",
+   "group": "meaning",
+   "route": "relation"
+  },
+  {
+   "id": "T33",
+   "outcome": "refused",
+   "group": "meaning",
+   "route": "time"
+  },
+  {
+   "id": "T34",
+   "outcome": "refused",
+   "group": "meaning",
+   "route": "time"
+  },
+  {
+   "id": "T36",
+   "outcome": "refused",
+   "group": "meaning",
+   "route": "meaning"
+  },
+  {
+   "id": "T38",
+   "outcome": "refused",
+   "group": "meaning",
+   "route": "meaning"
+  }
+ ],
+ "doctype_test": {
+  "naive_bayes_full_text": "66/66",
+  "title_rule": "66/66",
+  "majority": "24/66",
+  "title_removed": "39/66 (0.591)",
+  "half_letter": "39/66 (0.591)"
+ }
+}

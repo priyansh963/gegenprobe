@@ -17,9 +17,10 @@ parser.add_argument("split", choices=["train", "tune", "test"])
 parser.add_argument("--labels", choices=["key", "model"], default="key")
 parser.add_argument("--folder", default="data/models/status_bge_v2_s42")
 parser.add_argument("--linker", choices=["dictionary", "hybrid"], default="dictionary")
+parser.add_argument("--final", action="store_true", help="required for the test split")
 args = parser.parse_args()
-if args.split == "test":
-    raise SystemExit("The test split is for the final numbers. Do not build on it yet.")
+if args.split == "test" and not args.final:
+    raise SystemExit("The test split is for the final numbers. Add --final when you really mean it.")
 
 rows = [json.loads(line) for line in open(f"data/claims_{args.split}.jsonl")]
 if args.labels == "model":

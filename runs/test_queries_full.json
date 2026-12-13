@@ -1,0 +1,784 @@
+[
+ {
+  "id": "T01",
+  "group": "conflict",
+  "patient": "P04",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Is the sulfonamide antibiotic allergy listed for P04 contradicted anywhere in the letters?",
+  "ms": 2245.1011249995645
+ },
+ {
+  "id": "T02",
+  "group": "conflict",
+  "patient": "P04",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different context",
+   "gold": "different context",
+   "rules": "different context",
+   "pair_model": "different context",
+   "nli_only": "real conflict"
+  },
+  "question": "P04's discharge letter says the mother had asthma, and a later note says no history of asthma. Do these conflict?",
+  "ms": 90.63000000060129
+ },
+ {
+  "id": "T03",
+  "group": "conflict",
+  "patient": "P04",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different dose or use",
+   "gold": "different dose or use",
+   "rules": "different dose or use",
+   "pair_model": "different dose or use",
+   "nli_only": "real conflict"
+  },
+  "question": "Did P04's aspirin dose change between the discharge letter and the referral?",
+  "ms": 136.46262499969453
+ },
+ {
+  "id": "T04",
+  "group": "conflict",
+  "patient": "P04",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "cannot tell",
+   "gold": "cannot tell",
+   "rules": "cannot tell",
+   "pair_model": "cannot tell",
+   "nli_only": "real conflict"
+  },
+  "question": "How does the aspirin dose on the undated medicine list compare with the one in the discharge letter?",
+  "ms": 90.71458399921539
+ },
+ {
+  "id": "T05",
+  "group": "conflict",
+  "patient": "P12",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Does P12 have an ibuprofen allergy or not? The letters seem to disagree.",
+  "ms": 68.03366700114566
+ },
+ {
+  "id": "T06",
+  "group": "conflict",
+  "patient": "P12",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different context",
+   "gold": "different context",
+   "rules": "different context",
+   "pair_model": "different context",
+   "nli_only": "real conflict"
+  },
+  "question": "Is the sister's asthma in P12's discharge letter in conflict with a later 'no history of asthma'?",
+  "ms": 53.728499999124324
+ },
+ {
+  "id": "T07",
+  "group": "conflict",
+  "patient": "P12",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "cannot tell",
+   "gold": "cannot tell",
+   "rules": "cannot tell",
+   "pair_model": "cannot tell",
+   "nli_only": "real conflict"
+  },
+  "question": "Compare the lisinopril doses for P12 in the referral and on the undated list.",
+  "ms": 65.83074999980454
+ },
+ {
+  "id": "T08",
+  "group": "conflict",
+  "patient": "P14",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Do P14's letters agree on whether the patient has chronic migraine?",
+  "ms": 1519.467457999781
+ },
+ {
+  "id": "T09",
+  "group": "conflict",
+  "patient": "P14",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different context",
+   "gold": "different context",
+   "rules": "different context",
+   "pair_model": "different context",
+   "nli_only": "real conflict"
+  },
+  "question": "P14's mother had a heart attack. Does the patient's own 'no history of heart attack' contradict that?",
+  "ms": 78.29429100092966
+ },
+ {
+  "id": "T10",
+  "group": "conflict",
+  "patient": "P15",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Is anaemia in P15's record both present and denied?",
+  "ms": 94.18175000064366
+ },
+ {
+  "id": "T11",
+  "group": "conflict",
+  "patient": "P15",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different context",
+   "gold": "different context",
+   "rules": "different context",
+   "pair_model": "different context",
+   "nli_only": "real conflict"
+  },
+  "question": "P15's referral says no history of stroke, while the discharge letter lists one in the family. A real conflict?",
+  "ms": 85.40766700025415
+ },
+ {
+  "id": "T12",
+  "group": "conflict",
+  "patient": "P15",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different dose or use",
+   "gold": "different dose or use",
+   "rules": "different dose or use",
+   "pair_model": "different dose or use",
+   "nli_only": "real conflict"
+  },
+  "question": "Was the naproxen dose for P15 changed between the discharge letter and the referral?",
+  "ms": 66.87466700168443
+ },
+ {
+  "id": "T13",
+  "group": "conflict",
+  "patient": "P17",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Does P17 have a seizure disorder? One letter says yes, another says no.",
+  "ms": 66.97358299970801
+ },
+ {
+  "id": "T14",
+  "group": "conflict",
+  "patient": "P17",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different context",
+   "gold": "different context",
+   "rules": "different context",
+   "pair_model": "different context",
+   "nli_only": "real conflict"
+  },
+  "question": "The father's asthma against P17's own 'no history of asthma': is that a contradiction?",
+  "ms": 59.25537499933853
+ },
+ {
+  "id": "T15",
+  "group": "conflict",
+  "patient": "P34",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Are P34's letters consistent about chronic migraine?",
+  "ms": 231.74679200019455
+ },
+ {
+  "id": "T16",
+  "group": "conflict",
+  "patient": "P34",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different context",
+   "gold": "different context",
+   "rules": "different context",
+   "pair_model": "different context",
+   "nli_only": "real conflict"
+  },
+  "question": "The brother's stroke in P34's discharge letter and a later 'no history of stroke': do they conflict?",
+  "ms": 55.56166699898313
+ },
+ {
+  "id": "T17",
+  "group": "conflict",
+  "patient": "P35",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Is metabolic syndrome recorded as present and later as denied for P35?",
+  "ms": 73.78837500073132
+ },
+ {
+  "id": "T18",
+  "group": "conflict",
+  "patient": "P35",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different dose or use",
+   "gold": "different dose or use",
+   "rules": "different dose or use",
+   "pair_model": "different dose or use",
+   "nli_only": "real conflict"
+  },
+  "question": "Did the clopidogrel dose for P35 differ between the discharge letter and the referral?",
+  "ms": 74.51929099988774
+ },
+ {
+  "id": "T19",
+  "group": "conflict",
+  "patient": "P37",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "real conflict",
+   "gold": "real conflict",
+   "rules": "real conflict",
+   "pair_model": "real conflict",
+   "nli_only": "real conflict"
+  },
+  "question": "Is P37's codeine allergy contradicted by a later letter?",
+  "ms": 71.70237500031362
+ },
+ {
+  "id": "T20",
+  "group": "conflict",
+  "patient": "P37",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "match": "exact",
+   "verdict": "verified",
+   "said": "different dose or use",
+   "gold": "different dose or use",
+   "rules": "different dose or use",
+   "pair_model": "different dose or use",
+   "nli_only": "real conflict"
+  },
+  "question": "Is the amlodipine dose the same in P37's discharge letter and the referral?",
+  "ms": 71.42183300129545
+ },
+ {
+  "id": "T21",
+  "group": "multi",
+  "patient": "P35",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "anchor_date": "2022-10-13",
+   "got": [
+    "clopidogrel",
+    "digoxin",
+    "metoprolol",
+    "nitroglycerin",
+    "simvastatin",
+    "verapamil",
+    "warfarin"
+   ]
+  },
+  "question": "Which medicines was P35 taking at the time atrial fibrillation was first noted?",
+  "ms": 6.409749999875203
+ },
+ {
+  "id": "T22",
+  "group": "multi",
+  "patient": "P37",
+  "route": "multi",
+  "outcome": "missing",
+  "detail": {
+   "plan": null
+  },
+  "question": "What medicines were noted after the polyp was first found for P37?",
+  "ms": 19.431208000241895
+ },
+ {
+  "id": "T23",
+  "group": "multi",
+  "patient": "P35",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "anchor_date": "2022-12-10",
+   "got": [
+    "clopidogrel",
+    "digoxin",
+    "metoprolol",
+    "nitroglycerin",
+    "simvastatin",
+    "verapamil",
+    "warfarin"
+   ]
+  },
+  "question": "What medicines were noted before the high blood pressure was first recorded for P35?",
+  "ms": 6.792874999518972
+ },
+ {
+  "id": "T24",
+  "group": "multi",
+  "patient": "P35",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "got": [
+    "amlodipine",
+    "hydrochlorothiazide",
+    "lisinopril",
+    "metoprolol",
+    "verapamil"
+   ]
+  },
+  "question": "Are the blood pressure medicines for P35 consistent across the letters?",
+  "ms": 72.50816700070573
+ },
+ {
+  "id": "T25",
+  "group": "multi",
+  "patient": "P37",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "got": [
+    "amlodipine",
+    "hydrochlorothiazide",
+    "lisinopril"
+   ]
+  },
+  "question": "Do P37's blood pressure pills agree across the letters?",
+  "ms": 81.82183299868484
+ },
+ {
+  "id": "T26",
+  "group": "multi",
+  "patient": "P34",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "got": {
+    "own": false,
+    "relative": true
+   }
+  },
+  "question": "Does P34's brother's stroke match the patient's own record?",
+  "ms": 6.65599999956612
+ },
+ {
+  "id": "T27",
+  "group": "multi",
+  "patient": "P17",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "got": {
+    "own": false,
+    "relative": true
+   }
+  },
+  "question": "Does the father's asthma match P17's own history?",
+  "ms": 5.699625000488595
+ },
+ {
+  "id": "T28",
+  "group": "multi",
+  "patient": "P15",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "got": [
+    "anemia"
+   ],
+   "sent_to_human": 0
+  },
+  "question": "Which topics have conflicts in P15's letters?",
+  "ms": 315.1477499995963
+ },
+ {
+  "id": "T29",
+  "group": "multi",
+  "patient": "P12",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "got": [
+    "allergy"
+   ],
+   "sent_to_human": 1
+  },
+  "question": "Which topics have conflicts in P12's letters?",
+  "ms": 125.87412500033679
+ },
+ {
+  "id": "T30",
+  "group": "multi",
+  "patient": "P14",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "got": [
+    "chronic intractable migraine without aura"
+   ],
+   "sent_to_human": 0
+  },
+  "question": "Are there any conflicts in P14's record?",
+  "ms": 100.69891599960101
+ },
+ {
+  "id": "T31",
+  "group": "meaning",
+  "patient": "P35",
+  "route": "multi",
+  "outcome": "refused",
+  "detail": {},
+  "question": "Is there a record of an irregular heartbeat for P35?",
+  "ms": 18.12229200004367
+ },
+ {
+  "id": "T32",
+  "group": "meaning",
+  "patient": "P17",
+  "route": "relation",
+  "outcome": "wrong",
+  "detail": {
+   "topic": "asthma"
+  },
+  "question": "Has P17 had trouble with swollen, blocked sinuses?",
+  "ms": 63.150124999083346
+ },
+ {
+  "id": "T33",
+  "group": "meaning",
+  "patient": "P17",
+  "route": "time",
+  "outcome": "refused",
+  "detail": {},
+  "question": "Does P17 have fits?",
+  "ms": 24.135499999829335
+ },
+ {
+  "id": "T34",
+  "group": "meaning",
+  "patient": "P12",
+  "route": "time",
+  "outcome": "refused",
+  "detail": {},
+  "question": "Is there a head pain problem that keeps coming back for P12?",
+  "ms": 15.49433299987868
+ },
+ {
+  "id": "T35",
+  "group": "meaning",
+  "patient": "P15",
+  "route": "meaning",
+  "outcome": "correct",
+  "detail": {
+   "topic": "osteoarthritis of knee"
+  },
+  "question": "Does P15 have a worn knee joint?",
+  "ms": 81.41791699927126
+ },
+ {
+  "id": "T36",
+  "group": "meaning",
+  "patient": "P37",
+  "route": "meaning",
+  "outcome": "refused",
+  "detail": {},
+  "question": "Does P37 have a small growth in the large bowel?",
+  "ms": 16.5639579990966
+ },
+ {
+  "id": "T37",
+  "group": "meaning",
+  "patient": "P04",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "topic": "anemia"
+  },
+  "question": "Is P04 recorded as having a low blood count?",
+  "ms": 6.779875000574975
+ },
+ {
+  "id": "T38",
+  "group": "meaning",
+  "patient": "P35",
+  "route": "meaning",
+  "outcome": "refused",
+  "detail": {},
+  "question": "Does P35 have too much fat in the blood?",
+  "ms": 15.659833999961847
+ },
+ {
+  "id": "T39",
+  "group": "lookup",
+  "patient": "P12",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "topic": "lisinopril",
+   "first_line": [
+    "YES, no conflict: 2 claim(s) say the patient has it on 2025-04-20."
+   ]
+  },
+  "question": "Is P12 on lisinopril?",
+  "ms": 63.75750000006519
+ },
+ {
+  "id": "T40",
+  "group": "lookup",
+  "patient": "P35",
+  "route": "relation",
+  "outcome": "correct",
+  "detail": {
+   "topic": "warfarin",
+   "first_line": [
+    "YES, no conflict: 5 claim(s) say the patient has it from 2022-10-13 to 2026-06-08."
+   ]
+  },
+  "question": "Does P35 take warfarin?",
+  "ms": 9.726832999149337
+ },
+ {
+  "id": "T41",
+  "group": "lookup",
+  "patient": "P37",
+  "route": "time",
+  "outcome": "correct",
+  "detail": {
+   "dates": [
+    "2026-08-19"
+   ]
+  },
+  "question": "What is the most recent allergy entry for P37?",
+  "ms": 60.47237500024494
+ },
+ {
+  "id": "T42",
+  "group": "lookup",
+  "patient": "P15",
+  "route": "time",
+  "outcome": "correct",
+  "detail": {
+   "dates": [
+    "2022-02-17",
+    "2022-05-13"
+   ]
+  },
+  "question": "What did P15's letters say about anemia before 2023?",
+  "ms": 5.292624999128748
+ },
+ {
+  "id": "T43",
+  "group": "lookup",
+  "patient": "P14",
+  "route": "relation",
+  "outcome": "correct",
+  "detail": {
+   "dates": [
+    "2022-08-31",
+    "2023-02-18"
+   ]
+  },
+  "question": "Did P14's mother have a heart attack?",
+  "ms": 50.964250000106404
+ },
+ {
+  "id": "T44",
+  "group": "lookup",
+  "patient": "P35",
+  "route": "relation",
+  "outcome": "correct",
+  "detail": {
+   "dates": [
+    "2022-10-13",
+    "2023-02-05"
+   ]
+  },
+  "question": "Does the sister have high blood pressure?",
+  "ms": 89.17737499905343
+ },
+ {
+  "id": "T45",
+  "group": "absent",
+  "patient": "P14",
+  "route": "relation",
+  "outcome": "correct",
+  "detail": {
+   "first_line": [
+    "No letter mentions this topic."
+   ]
+  },
+  "question": "Is P14 taking warfarin?",
+  "ms": 5.158333999133902
+ },
+ {
+  "id": "T46",
+  "group": "absent",
+  "patient": "P12",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "first_line": [
+    "STAGE 3  topic: drug class 'blood thinner' (table: warfarin, clopidogrel, prasugrel, aspirin)"
+   ]
+  },
+  "question": "Is P12 on a blood thinner?",
+  "ms": 5.01720799911709
+ },
+ {
+  "id": "T47",
+  "group": "absent",
+  "patient": "P17",
+  "route": "relation",
+  "outcome": "correct",
+  "detail": {
+   "first_line": [
+    "No topic found in the question. Topics in P17's letters: anemia, asthma, chronic sinusitis, drug allergy, early cataract, nausea, palpitations, seizure disorder, stroke"
+   ]
+  },
+  "question": "Does P17 have diabetes?",
+  "ms": 15.29883399962273
+ },
+ {
+  "id": "T48",
+  "group": "absent",
+  "patient": "P34",
+  "route": "relation",
+  "outcome": "correct",
+  "detail": {
+   "first_line": [
+    "STAGE 3  topic: drug class 'painkiller' (table: acetaminophen, ibuprofen, naproxen, codeine, aspirin)"
+   ]
+  },
+  "question": "Does P34 take a painkiller?",
+  "ms": 6.37145899963798
+ },
+ {
+  "id": "T49",
+  "group": "absent",
+  "patient": "P04",
+  "route": "multi",
+  "outcome": "correct",
+  "detail": {
+   "first_line": [
+    "STAGE 3  topic: drug class 'water pill' (table: hydrochlorothiazide)"
+   ]
+  },
+  "question": "Is P04 on a water pill?",
+  "ms": 4.902041000605095
+ },
+ {
+  "id": "T50",
+  "group": "absent",
+  "patient": "P35",
+  "route": "relation",
+  "outcome": "correct",
+  "detail": {
+   "first_line": [
+    "No topic found in the question. Topics in P35's letters: amlodipine, anemia, atrial fibrillation, clopidogrel, diabetes mellitus type 2, digoxin, dizziness, drug allergy, essential hypertension, hydrochlorothiazide, hyperglycemia, hypertriglyceridemia, ischemic heart disease, lisinopril, metabolic syndrome x, metformin, metoprolol, night sweats, nitroglycerin, simvastatin, sleep apnea, verapamil, warfarin"
+   ]
+  },
+  "question": "Does P35 have any cancer?",
+  "ms": 15.279249999366584
+ }
+]

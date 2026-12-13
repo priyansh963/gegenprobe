@@ -1,7 +1,7 @@
 """Evaluate the verifier on its own, using the predictions saved by compare_reasons.py (runs/reasons_predictions.json).
 
     python scripts/compare_reasons.py     (once, writes the predictions)
-    python scripts/eval_verifier.py
+    python scripts/eval_verifier.py [tag]
 
 Part 1, faults made on purpose, on the tune letters pairs (they have real letters to check against). Each case is a CORRECT answer
 with one fault added. Catch rate = share of faulty answers that were not passed as verified.
@@ -20,13 +20,15 @@ Seeds are fixed. Faults for the 'wrong answer' type are also made on the hard pa
 import json
 import random
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 from gegenprobe import docmeta, reasons, verifier
 from gegenprobe.loading import load_document
 
-saved = json.load(open("runs/reasons_predictions.json"))
+TAG = sys.argv[1] if len(sys.argv) > 1 else ""            # e.g. _nlictx reads runs/reasons_predictions_nlictx.json
+saved = json.load(open(f"runs/reasons_predictions{TAG}.json"))
 rng = random.Random(3)
 
 # ---- evidence for the tune letters pairs

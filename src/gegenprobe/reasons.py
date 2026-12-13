@@ -90,6 +90,15 @@ def claim_text(claim: dict) -> str:
     return f"{claim['text']} [{claim.get('date') or 'no date'}, {claim.get('origin') or 'unknown'}]"
 
 
+def nli_text(claim: dict, context: bool = True) -> str:
+    """What the NLI model sees for one claim. With context, the heading and the line above come first
+    ('[On review] Ruled out: Stroke.'), because 'Stroke.' alone reads as a statement that the patient had one."""
+    if not context:
+        return claim["text"]
+    prefix = " ".join(part for part in (f"[{claim['heading']}]" if claim.get("heading") else "", claim.get("lead") or "") if part)
+    return f"{prefix} {claim['text']}".strip()
+
+
 def pair_input(pair: dict) -> tuple[str, str]:
     return claim_text(pair["a"]), claim_text(pair["b"])
 
