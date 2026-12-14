@@ -1,0 +1,1324 @@
+{
+ "model": "qwen3.5:9b",
+ "totals": {
+  "system: all its answers": {
+   "planted": 20,
+   "found": 20,
+   "right_label": 20,
+   "false_conflicts": 2,
+   "other_pairs": 9,
+   "invented_quotes": 0,
+   "seconds": 5.3327407500037225
+  },
+  "system: verified only": {
+   "planted": 20,
+   "found": 20,
+   "right_label": 20,
+   "false_conflicts": 2,
+   "other_pairs": 8,
+   "invented_quotes": 0,
+   "seconds": 5.3327407500037225
+  },
+  "RAG: all sentences": {
+   "planted": 20,
+   "found": 10,
+   "right_label": 10,
+   "false_conflicts": 1,
+   "other_pairs": 10,
+   "invented_quotes": 0,
+   "seconds": 50.7743665420021
+  }
+ },
+ "detail": [
+  {
+   "patient": "P04",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 4,
+    "found": 4,
+    "right_label": 4,
+    "false_conflicts": 0,
+    "other_pairs": 2,
+    "invented_quotes": 0,
+    "seconds": 4.04269316600039
+   },
+   "reported": [
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 40.5 mg twice daily.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Mother had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Sulfonamide antibiotics (nausea).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Sulfonamide antibiotics (nausea).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No known drug allergies.",
+     "b": "Sulfonamide antibiotics (nausea).",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P04",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 4,
+    "found": 4,
+    "right_label": 4,
+    "false_conflicts": 0,
+    "other_pairs": 2,
+    "invented_quotes": 0,
+    "seconds": 4.04269316600039
+   },
+   "reported": [
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Aspirin 81 mg.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Aspirin 40.5 mg twice daily.",
+     "b": "Aspirin 243 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Mother had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Simvastatin 10 mg.",
+     "b": "Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Sulfonamide antibiotics (nausea).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Sulfonamide antibiotics (nausea).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No known drug allergies.",
+     "b": "Sulfonamide antibiotics (nausea).",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P04",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 4,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 5,
+    "invented_quotes": 0,
+    "seconds": 16.652997959001368
+   },
+   "reported": [
+    {
+     "a": "Allergies: Sulfonamide antibiotics (nausea).",
+     "b": "Drug allergies: Sulfonamide antibiotics (nausea).",
+     "label": "cannot tell"
+    },
+    {
+     "a": "History: Denies nausea.",
+     "b": "Today: Denies nausea.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Assessment: Denies nausea.",
+     "b": "Today: Denies nausea.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Drug allergies: Sulfonamide antibiotics (nausea).",
+     "b": "Allergy status: No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Medication: Aspirin 81 mg.",
+     "b": "Current medicines: Aspirin 40.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Medication: Simvastatin 10 mg.",
+     "b": "Current medicines: Simvastatin 20 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Medication: Simvastatin 20 mg.",
+     "b": "Current medicines: Simvastatin 20 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "History: Suspected gout.",
+     "b": "Assessment: Possible gout.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Today: Suspected gout.",
+     "b": "History: Possible gout.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Medication: Simvastatin 20 mg.",
+     "b": "Medication: Simvastatin 10 mg.",
+     "label": "different dose or use"
+    }
+   ]
+  },
+  {
+   "patient": "P12",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 3,
+    "found": 3,
+    "right_label": 3,
+    "false_conflicts": 0,
+    "other_pairs": 1,
+    "invented_quotes": 0,
+    "seconds": 0.24204583300161175
+   },
+   "reported": [
+    {
+     "a": "Sister had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Lisinopril 10 mg.",
+     "b": "Lisinopril 30 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Ibuprofen (rash).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Ibuprofen (rash).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Ibuprofen (rash).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P12",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 3,
+    "found": 3,
+    "right_label": 3,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 0.24204583300161175
+   },
+   "reported": [
+    {
+     "a": "Sister had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Lisinopril 10 mg.",
+     "b": "Lisinopril 30 mg.",
+     "label": "cannot tell"
+    },
+    {
+     "a": "Ibuprofen (rash).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Ibuprofen (rash).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Ibuprofen (rash).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P12",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 3,
+    "found": 1,
+    "right_label": 1,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 3.634203041998262
+   },
+   "reported": [
+    {
+     "a": "Drug allergies: Ibuprofen (rash).",
+     "b": "Allergy status: No known drug allergies.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P14",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 0.1452404170013324
+   },
+   "reported": [
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Mother had heart attack.",
+     "b": "No history of heart attack.",
+     "label": "different context"
+    }
+   ]
+  },
+  {
+   "patient": "P14",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 0.1452404170013324
+   },
+   "reported": [
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Mother had heart attack.",
+     "b": "No history of heart attack.",
+     "label": "different context"
+    }
+   ]
+  },
+  {
+   "patient": "P14",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 2,
+    "found": 1,
+    "right_label": 1,
+    "false_conflicts": 0,
+    "other_pairs": 3,
+    "invented_quotes": 0,
+    "seconds": 5.339736499998253
+   },
+   "reported": [
+    {
+     "a": "Problems: Anaemia.",
+     "b": "Medical history: Anemia.",
+     "label": "different context"
+    },
+    {
+     "a": "Problems: Chronic intractable migraine without aura.",
+     "b": "Of note: No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Drug allergies: No known drug allergies.",
+     "b": "Allergies: No known drug allergies.",
+     "label": "different context"
+    },
+    {
+     "a": "Drug allergies: No known drug allergies.",
+     "b": "Drug allergies: NKDA.",
+     "label": "different context"
+    }
+   ]
+  },
+  {
+   "patient": "P15",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 3,
+    "found": 3,
+    "right_label": 3,
+    "false_conflicts": 2,
+    "other_pairs": 3,
+    "invented_quotes": 0,
+    "seconds": 0.21929004199773772
+   },
+   "reported": [
+    {
+     "a": "Anaemia.",
+     "b": "No history of anemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Low haemoglobin.",
+     "b": "No history of anemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of anemia.",
+     "b": "Anaemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of anemia.",
+     "b": "Anemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "Stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "Stroke.",
+     "label": "different context"
+    }
+   ]
+  },
+  {
+   "patient": "P15",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 3,
+    "found": 3,
+    "right_label": 3,
+    "false_conflicts": 2,
+    "other_pairs": 3,
+    "invented_quotes": 0,
+    "seconds": 0.21929004199773772
+   },
+   "reported": [
+    {
+     "a": "Anaemia.",
+     "b": "No history of anemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Low haemoglobin.",
+     "b": "No history of anemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of anemia.",
+     "b": "Anaemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of anemia.",
+     "b": "Anemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Naproxen 220 mg.",
+     "b": "Naproxen 110 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "Stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had stroke.",
+     "b": "Stroke.",
+     "label": "different context"
+    }
+   ]
+  },
+  {
+   "patient": "P15",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 3,
+    "found": 1,
+    "right_label": 1,
+    "false_conflicts": 1,
+    "other_pairs": 2,
+    "invented_quotes": 0,
+    "seconds": 5.230847583003197
+   },
+   "reported": [
+    {
+     "a": "Medical history: Anaemia.",
+     "b": "Of note: No history of anemia.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Drugs on admission: Naproxen 220 mg.",
+     "b": "Current medicines: Naproxen 220 mg.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Current medicines: Naproxen 110 mg twice daily.",
+     "b": "Drugs on admission: Naproxen 220 mg.",
+     "label": "different dose or use"
+    }
+   ]
+  },
+  {
+   "patient": "P17",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 0.12258400000064285
+   },
+   "reported": [
+    {
+     "a": "Father had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Father had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Seizure disorder.",
+     "b": "No history of seizure disorder.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Seizure disorder.",
+     "b": "No history of seizure disorder.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of seizure disorder.",
+     "b": "Seizure disorder.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of seizure disorder.",
+     "b": "Seizure disorder.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P17",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 0.12258400000064285
+   },
+   "reported": [
+    {
+     "a": "Father had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Father had asthma.",
+     "b": "No history of asthma.",
+     "label": "different context"
+    },
+    {
+     "a": "Seizure disorder.",
+     "b": "No history of seizure disorder.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Seizure disorder.",
+     "b": "No history of seizure disorder.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of seizure disorder.",
+     "b": "Seizure disorder.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of seizure disorder.",
+     "b": "Seizure disorder.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P17",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 2,
+    "found": 1,
+    "right_label": 1,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 3.3971102089999476
+   },
+   "reported": [
+    {
+     "a": "Medical history: Seizure disorder.",
+     "b": "Of note: No history of seizure disorder.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P34",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 0.12527304200193612
+   },
+   "reported": [
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Brother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    }
+   ]
+  },
+  {
+   "patient": "P34",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 0.12527304200193612
+   },
+   "reported": [
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Chronic intractable migraine without aura.",
+     "b": "No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No history of chronic intractable migraine without aura.",
+     "b": "Chronic intractable migraine without aura.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Brother had stroke.",
+     "b": "No history of stroke.",
+     "label": "different context"
+    }
+   ]
+  },
+  {
+   "patient": "P34",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 2,
+    "found": 1,
+    "right_label": 1,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 3.344614957997692
+   },
+   "reported": [
+    {
+     "a": "Diagnoses: Chronic intractable migraine without aura.",
+     "b": "Of note: No history of chronic intractable migraine without aura.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P35",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 2,
+    "invented_quotes": 0,
+    "seconds": 0.20400829199934378
+   },
+   "reported": [
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Essential hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Essential hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Essential hypertension.",
+     "b": "Sister had high blood pressure.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Essential hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P35",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 2,
+    "invented_quotes": 0,
+    "seconds": 0.20400829199934378
+   },
+   "reported": [
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Clopidogrel 75 mg.",
+     "b": "Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Essential hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Essential hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Essential hypertension.",
+     "b": "Sister had high blood pressure.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Sister had high blood pressure.",
+     "b": "Essential hypertension.",
+     "label": "different context"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Metabolic syndrome x.",
+     "b": "No history of metabolic syndrome x.",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P35",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 2,
+    "found": 1,
+    "right_label": 1,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 7.236096708002151
+   },
+   "reported": [
+    {
+     "a": "Medication: Clopidogrel 75 mg.",
+     "b": "Drugs on admission: Clopidogrel 37.5 mg twice daily.",
+     "label": "different dose or use"
+    }
+   ]
+  },
+  {
+   "patient": "P37",
+   "arm": "system: all its answers",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 1,
+    "invented_quotes": 0,
+    "seconds": 0.2316059580007277
+   },
+   "reported": [
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Malignant neoplasm of colon.",
+     "b": "Mother had colon cancer.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had colon cancer.",
+     "b": "Malignant neoplasm of colon.",
+     "label": "different context"
+    },
+    {
+     "a": "Malignant neoplasm of colon.",
+     "b": "Mother had colon cancer.",
+     "label": "different context"
+    },
+    {
+     "a": "Codeine (facial swelling).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Codeine (facial swelling).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Codeine (facial swelling).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No known drug allergies.",
+     "b": "Codeine (facial swelling).",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P37",
+   "arm": "system: verified only",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 1,
+    "invented_quotes": 0,
+    "seconds": 0.2316059580007277
+   },
+   "reported": [
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Amlodipine 2.5 mg.",
+     "b": "Amlodipine 1.25 mg twice daily.",
+     "label": "different dose or use"
+    },
+    {
+     "a": "Malignant neoplasm of colon.",
+     "b": "Mother had colon cancer.",
+     "label": "different context"
+    },
+    {
+     "a": "Mother had colon cancer.",
+     "b": "Malignant neoplasm of colon.",
+     "label": "different context"
+    },
+    {
+     "a": "Malignant neoplasm of colon.",
+     "b": "Mother had colon cancer.",
+     "label": "different context"
+    },
+    {
+     "a": "Codeine (facial swelling).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Codeine (facial swelling).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Codeine (facial swelling).",
+     "b": "No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "No known drug allergies.",
+     "b": "Codeine (facial swelling).",
+     "label": "real conflict"
+    }
+   ]
+  },
+  {
+   "patient": "P37",
+   "arm": "RAG: all sentences",
+   "score": {
+    "planted": 2,
+    "found": 2,
+    "right_label": 2,
+    "false_conflicts": 0,
+    "other_pairs": 0,
+    "invented_quotes": 0,
+    "seconds": 5.938759583001229
+   },
+   "reported": [
+    {
+     "a": "Allergies: Codeine (facial swelling).",
+     "b": "Allergy status: No known drug allergies.",
+     "label": "real conflict"
+    },
+    {
+     "a": "Medication: Amlodipine 1.25 mg twice daily.",
+     "b": "Current medicines: Amlodipine 2.5 mg.",
+     "label": "different dose or use"
+    }
+   ]
+  }
+ ]
+}

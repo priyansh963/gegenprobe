@@ -15,3 +15,14 @@ def make():
                    encoder=lambda texts: [[1.0, 0.0]] * len(texts))
     ws.seed(["P01", "P05"])
     return ws
+
+
+def make_llm():
+    def llm(system, user, schema):
+        from gegenprobe import chat
+        if system == chat.TRANSLATE_SYSTEM:
+            return {"action": "history", "topic": "none", "drug_class": "none", "want": "medicines", "about": "patient", "rewritten": "medicines"}
+        if system == chat.RAG_SYSTEM:
+            return {"verdict": "list", "items": ["warfarin"], "answer": "She takes warfarin."}
+        return {"sentences": "These are the recorded medicines."}
+    return llm

@@ -14,11 +14,23 @@ def run():
     return AppTest.from_file("../app.py", default_timeout=60).run()
 
 
+def test_version_2_is_a_chat_that_answers_from_the_system(tmp_path):
+    os.environ["GEGENPROBE_LLM_STUB"] = "app_stub:make_llm"
+    os.environ["GEGENPROBE_CHAT_LOG"] = str(tmp_path / "log.jsonl")
+    at = run()
+    at.sidebar.radio[0].set_value("2: chat").run()
+    assert not at.exception and len(at.tabs) == 0
+    at.chat_input[0].set_value("what is she taking?").run()
+    assert not at.exception
+    assert any("local language model" in c.value for c in at.caption)
+    assert (tmp_path / "log.jsonl").exists()
+
+
 def test_app_starts_and_lists_patients():
     at = run()
     assert not at.exception
     assert at.sidebar.selectbox[0].options == ["P01", "P05"]
-    assert len(at.tabs) == 4
+    assert len(at.tabs) == 6
 
 
 def test_asking_a_question_shows_the_answer_and_evidence():
@@ -36,3 +48,13 @@ def test_overview_tab_lists_the_allergy_conflict():
     [b for b in at.button if b.label == "Check all topics"][0].click().run()
     assert not at.exception
     assert any("allergy" in str(df.value) for df in at.dataframe)
+
+
+def test_an_advice_question_in_the_chat_shows_the_fixed_message(tmp_path):
+    os.environ["GEGENPROBE_LLM_STUB"] = "app_stub:make_llm"
+    os.environ["GEGENPROBE_CHAT_LOG"] = str(tmp_path / "log.jsonl")
+    at = run()
+    at.sidebar.radio[0].set_value("2: chat").run()
+    at.chat_input[0].set_value("what should I prescribe?").run()
+    assert not at.exception
+    assert any("Fixed message" in c.value for c in at.caption)

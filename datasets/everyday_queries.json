@@ -1,0 +1,414 @@
+[
+ {
+  "id": "E01",
+  "patient": "P37",
+  "group": "lookup",
+  "question": "Is P37's blood pressure an issue?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E02",
+  "patient": "P35",
+  "group": "lookup",
+  "question": "Is P35 diabetic?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E03",
+  "patient": "P35",
+  "group": "lookup",
+  "question": "Anything off with P35's heart rhythm?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E04",
+  "patient": "P15",
+  "group": "lookup",
+  "question": "Are P15's knees in bad shape?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E05",
+  "patient": "P04",
+  "group": "lookup",
+  "question": "How are P04's kidneys, any trouble there?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E06",
+  "patient": "P37",
+  "group": "lookup",
+  "question": "Has P37 ever had bowel cancer?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E07",
+  "patient": "P04",
+  "group": "lookup",
+  "question": "Is P04 on anything to stop clots?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E08",
+  "patient": "P12",
+  "group": "lookup",
+  "question": "Is P12 taking anything for blood pressure?",
+  "gold": {
+   "verdicts": [
+    "yes"
+   ]
+  }
+ },
+ {
+  "id": "E09",
+  "patient": "P14",
+  "group": "lookup",
+  "question": "Has P14 been having chest pain?",
+  "gold": {
+   "verdicts": [
+    "no"
+   ]
+  }
+ },
+ {
+  "id": "E10",
+  "patient": "P17",
+  "group": "lookup",
+  "question": "Has P17 been feeling sick to the stomach?",
+  "gold": {
+   "verdicts": [
+    "no"
+   ]
+  }
+ },
+ {
+  "id": "E11",
+  "patient": "P12",
+  "group": "list",
+  "question": "What is P12 taking?",
+  "gold": {
+   "must": [
+    "lisinopril"
+   ],
+   "allowed": [
+    "lisinopril"
+   ]
+  }
+ },
+ {
+  "id": "E12",
+  "patient": "P37",
+  "group": "list",
+  "question": "What tablets is P37 on these days?",
+  "gold": {
+   "must": [
+    "amlodipine",
+    "hydrochlorothiazide",
+    "lisinopril"
+   ],
+   "allowed": [
+    "amlodipine",
+    "hydrochlorothiazide",
+    "lisinopril"
+   ]
+  }
+ },
+ {
+  "id": "E13",
+  "patient": "P35",
+  "group": "list",
+  "question": "I'm about to see P35, what medicines should I know about?",
+  "gold": {
+   "must": [
+    "amlodipine",
+    "clopidogrel",
+    "digoxin",
+    "hydrochlorothiazide",
+    "lisinopril",
+    "metformin",
+    "metoprolol",
+    "nitroglycerin",
+    "simvastatin",
+    "verapamil",
+    "warfarin"
+   ],
+   "allowed": [
+    "amlodipine",
+    "clopidogrel",
+    "digoxin",
+    "hydrochlorothiazide",
+    "lisinopril",
+    "metformin",
+    "metoprolol",
+    "nitroglycerin",
+    "simvastatin",
+    "verapamil",
+    "warfarin"
+   ]
+  }
+ },
+ {
+  "id": "E14",
+  "patient": "P04",
+  "group": "list",
+  "question": "What has P04 got going on health-wise?",
+  "gold": {
+   "must": [
+    "anemia",
+    "chronic kidney disease stage 1",
+    "disorder of kidney due to diabetes mellitus",
+    "hyperlipidemia",
+    "ischemic heart disease",
+    "metabolic syndrome x"
+   ],
+   "allowed": [
+    "anemia",
+    "aspirin",
+    "atenolol",
+    "chronic kidney disease stage 1",
+    "clopidogrel",
+    "disorder of kidney due to diabetes mellitus",
+    "gout",
+    "hyperlipidemia",
+    "insulin",
+    "ischemic heart disease",
+    "lovastatin",
+    "metabolic syndrome x",
+    "metoprolol",
+    "nitroglycerin",
+    "prasugrel",
+    "ramipril",
+    "simvastatin",
+    "sulfonamide antibiotics"
+   ]
+  }
+ },
+ {
+  "id": "E15",
+  "patient": "P15",
+  "group": "list",
+  "question": "Give me a quick rundown of P15's health problems.",
+  "gold": {
+   "must": [
+    "osteoarthritis of knee"
+   ],
+   "allowed": [
+    "acid reflux",
+    "anemia",
+    "naproxen",
+    "osteoarthritis of knee"
+   ]
+  }
+ },
+ {
+  "id": "E16",
+  "patient": "P17",
+  "group": "list",
+  "question": "Which illnesses run in P17's family?",
+  "gold": {
+   "must": [
+    "asthma",
+    "stroke"
+   ],
+   "allowed": [
+    "asthma",
+    "stroke"
+   ]
+  }
+ },
+ {
+  "id": "E17",
+  "patient": "P37",
+  "group": "list",
+  "question": "What is P37 allergic to?",
+  "gold": {
+   "must": [
+    "codeine"
+   ],
+   "allowed": [
+    "codeine"
+   ]
+  }
+ },
+ {
+  "id": "E18",
+  "patient": "P37",
+  "group": "conflict",
+  "question": "Can I take it that P37 has no drug allergies?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "conflicting"
+   ]
+  }
+ },
+ {
+  "id": "E19",
+  "patient": "P04",
+  "group": "conflict",
+  "question": "Is there anything that doesn't add up about P04's allergies?",
+  "gold": {
+   "verdicts": [
+    "yes",
+    "conflicting"
+   ]
+  }
+ },
+ {
+  "id": "E20",
+  "patient": "P17",
+  "group": "conflict",
+  "question": "Do the doctors agree on whether P17 has epilepsy?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "conflicting"
+   ]
+  }
+ },
+ {
+  "id": "E21",
+  "patient": "P15",
+  "group": "conflict",
+  "question": "So is P15 anaemic or not?",
+  "gold": {
+   "verdicts": [
+    "conflicting"
+   ]
+  }
+ },
+ {
+  "id": "E22",
+  "patient": "P34",
+  "group": "conflict",
+  "question": "I've heard mixed things. Does P34 get migraines?",
+  "gold": {
+   "verdicts": [
+    "conflicting"
+   ]
+  }
+ },
+ {
+  "id": "E23",
+  "patient": "P35",
+  "group": "conflict",
+  "question": "Do the letters tell different stories about P35's metabolic syndrome?",
+  "gold": {
+   "verdicts": [
+    "yes",
+    "conflicting"
+   ]
+  }
+ },
+ {
+  "id": "E24",
+  "patient": "P14",
+  "group": "conflict",
+  "question": "P14's mum had a heart attack. Has P14 ever had one?",
+  "gold": {
+   "verdicts": [
+    "no"
+   ]
+  }
+ },
+ {
+  "id": "E25",
+  "patient": "P14",
+  "group": "absent",
+  "question": "Is P14 on anything for blood sugar?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "not_in_letters"
+   ]
+  }
+ },
+ {
+  "id": "E26",
+  "patient": "P12",
+  "group": "absent",
+  "question": "Has P12 ever had a stroke?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "not_in_letters"
+   ]
+  }
+ },
+ {
+  "id": "E27",
+  "patient": "P34",
+  "group": "absent",
+  "question": "Does P34 have trouble with the thyroid?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "not_in_letters"
+   ]
+  }
+ },
+ {
+  "id": "E28",
+  "patient": "P15",
+  "group": "absent",
+  "question": "Has anyone noted that P15 stops breathing at night?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "not_in_letters"
+   ]
+  }
+ },
+ {
+  "id": "E29",
+  "patient": "P17",
+  "group": "absent",
+  "question": "Has P17 had any gout attacks?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "not_in_letters"
+   ]
+  }
+ },
+ {
+  "id": "E30",
+  "patient": "P04",
+  "group": "absent",
+  "question": "Any sign of cancer in P04?",
+  "gold": {
+   "verdicts": [
+    "no",
+    "not_in_letters"
+   ]
+  }
+ }
+]

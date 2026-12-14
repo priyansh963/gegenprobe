@@ -47,6 +47,7 @@ st.title("gegenprobe: do the letters agree with each other?")
 st.caption("Synthetic patients only. Every answer quotes the sentences it rests on; when the checks disagree, it says so instead of guessing.")
 patient = st.sidebar.selectbox("Patient", ws.patients())
 st.sidebar.write(f"{len(ws.letters(patient))} letters")
+mode = st.sidebar.radio("Version", ["1: evidence view", "2: chat"], help="Version 1 is the system alone. Version 2 adds a local language model on top.")
 st.sidebar.markdown("**Answer kinds**  \n:green[verified] a conflict or difference all checks agree on  \n:orange[sent to a human] the checks disagree")
 
 
@@ -82,7 +83,110 @@ def show_answer(ans):
                 show_record(n, r)
 
 
-tab_ask, tab_letters, tab_overview, tab_results = st.tabs(["Ask", "Letters", "Conflict overview", "Results"])
+@st.cache_resource(show_spinner=False)
+def language_model():
+    """The local model. GEGENPROBE_LLM_STUB=module:function swaps in a stand-in (used by the tests)."""
+    custom = os.environ.get("GEGENPROBE_LLM_STUB")
+    if custom:
+        module, function = custom.split(":")
+        return getattr(importlib.import_module(module), function)()
+    from gegenprobe import llm
+    return llm.Ollama()
+
+
+def chat_patient(pid):
+    """What the chat needs about this patient, rebuilt from the current letters each time (a new upload counts at once)."""
+    from gegenprobe import chat
+    state = ws.state(pid)
+    encoder = ws.encoder
+    if encoder is None and not os.environ.get("GEGENPROBE_ENGINE"):
+        encoder = medembed
+    return chat.Patient(pid, state["saved"], state["claims"], ws.readers, router=ws.router, encoder=encoder, evidence=state["evidence"])
+
+
+@st.cache_resource(show_spinner=False)
+def embedding_model():
+    from gegenprobe import dense
+    return dense.MODELS["medembed-small"]()
+
+
+def medembed(texts):
+    return embedding_model().queries(texts)
+
+
+def show_reply(reply):
+    st.markdown(reply.text)
+    check = reply.check
+    if check is not None:
+        for line in check.conflicts:
+            st.warning(f"**The letters disagree.** {line}")
+        for line in check.problems:
+            st.error(f"**Check this answer:** {line}")
+        if check.status == "agrees":
+            st.success(f"Matches the claim records ({', '.join(check.topics) or 'allergies'}).")
+        elif check.status == "not_checked":
+            st.info("Not checked: no topic here that the claim records can be compared with.")
+        if check.evidence:
+            with st.expander("Evidence from the claim records"):
+                for r in check.evidence:
+                    st.markdown(f"- {r['status']}: \u201c{r['text']}\u201d `{r['file']}` · {r['date'] or 'no date'} · {r['origin']}")
+    if check is None:
+        st.caption(f"Fixed message ({reply.understood}); the language model was not asked.")
+    else:
+        st.caption(f"Written by a local language model; {reply.understood}. It can be wrong: read the evidence.")
+
+
+def chat_view(pid):
+    from gegenprobe import chat
+    st.caption("Ask in your own words. A local language model answers from this patient's letters; the evidence system then checks "
+               "the answer and warns about conflicts and gaps. Synthetic data only. No diagnosis or treatment advice.")
+    turns = st.session_state.setdefault("chats", {}).setdefault(pid, [])
+    for question, reply in turns:
+        st.chat_message("user").write(question)
+        with st.chat_message("assistant"):
+            show_reply(reply)
+    question = st.chat_input(f"Ask about {pid}")
+    if not question:
+        return
+    st.chat_message("user").write(question)
+    with st.chat_message("assistant"):
+        try:
+            with st.spinner("Reading the letters..."):
+                reply = chat.checked(language_model(), chat_patient(pid), question, earlier=[(q, r.text) for q, r in turns])
+        except RuntimeError as error:
+            st.error(str(error))
+            return
+        show_reply(reply)
+    turns.append((question, reply))
+    log = Path(os.environ.get("GEGENPROBE_CHAT_LOG", "data/chat_log.jsonl"))
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("a") as f:
+        f.write(json.dumps({"patient": pid, "question": question, "verdict": reply.verdict, "source": reply.source,
+                            "source": reply.source, "problems": reply.check.problems if reply.check else [],
+                            "conflicts": reply.check.conflicts if reply.check else [], "reply": reply.text}) + "\n")
+
+
+if mode.startswith("2"):
+    chat_view(patient)
+    st.stop()
+
+@st.cache_resource(show_spinner="Loading the entity model (once)...")
+def tagger():
+    """The fine-tuned entity tagger, or None when it is not on this machine (the rules are then used alone)."""
+    folder = "data/models/ner_bge_s42"
+    if os.environ.get("GEGENPROBE_ENGINE") or not Path(folder).exists():
+        return None
+    from gegenprobe import ner_model
+    model, tokenizer = ner_model.load(folder)
+    return lambda texts: ner_model.predict(model, tokenizer, texts)
+
+
+def patient_sentences(pid):
+    return [c for c in ws.state(pid)["claims"].values() if c.get("patient") == pid]
+
+
+tab_ask, tab_letters, tab_overview, tab_compare, tab_entities, tab_results = st.tabs(
+    ["Ask", "Letters", "Conflict overview", "Compare retrieval", "Entities and relations", "Results"])
 
 with tab_ask:
     examples = ["What is the patient's medical history?", "Does the patient have essential hypertension?", "Is the patient on a blood thinner?", "Which topics have conflicts in the letters?",
@@ -150,6 +254,35 @@ with tab_overview:
                 st.markdown(f"**{item['topic']}**")
                 for n, r in enumerate(flagged, 1):
                     show_record(n, r)
+
+with tab_compare:
+    from gegenprobe import views
+    st.caption("The same question searched in different ways over this patient's sentences. Scores are not comparable between methods.")
+    query = st.text_input("Search for", key="search_query", placeholder="e.g. high blood sugar")
+    k = st.slider("How many results", 3, 10, 5)
+    if query:
+        encoder = ws.encoder if os.environ.get("GEGENPROBE_ENGINE") else medembed
+        found = views.compare_retrieval(patient_sentences(patient), query, encoder, k)
+        if ws.router is not None:
+            scores = ws.router(query)
+            st.markdown(f"The router reads this as a **{max(scores, key=scores.get)}** question.")
+        for column, (name, hits) in zip(st.columns(len(found) or 1), found.items()):
+            column.markdown(f"**{name}**")
+            for n, (sentence, score) in enumerate(hits, 1):
+                column.markdown(f"{n}. {sentence['text']}  \n`{sentence['file']}` · {score:.3f}")
+            if not hits:
+                column.write("Nothing found.")
+
+with tab_entities:
+    from gegenprobe import views
+    st.caption("Named entities and the relations between them, per letter (uploaded letters too). Shown here for inspection.")
+    mine = patient_sentences(patient)
+    letter = st.selectbox("Letter", sorted({c["file"] for c in mine}))
+    things, links = views.extract([c for c in mine if c["file"] == letter], tagger())
+    st.markdown(f"**Entities ({len(things)})**")
+    st.dataframe(things, use_container_width=True, hide_index=True)
+    st.markdown(f"**Relations ({len(links)})**")
+    st.dataframe(links, use_container_width=True, hide_index=True)
 
 with tab_results:
     runs = Path("runs")

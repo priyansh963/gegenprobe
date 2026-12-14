@@ -1,0 +1,36 @@
+{
+ "wrong_answers_with_a_conflict_note": [
+  "E22"
+ ],
+ "run": "runs/three_way_run1.json",
+ "arm": "rag-all",
+ "answers": 30,
+ "real": {
+  "wrong answers warned": [
+   0,
+   2
+  ],
+  "right answers warned": [
+   0,
+   28
+  ]
+ },
+ "planted": {
+  "unrecorded medicine added": [
+   19,
+   28
+  ],
+  "made-up dose": [
+   28,
+   28
+  ],
+  "yes and no swapped": [
+   3,
+   10
+  ],
+  "one list entry removed": [
+   4,
+   4
+  ]
+ }
+}
