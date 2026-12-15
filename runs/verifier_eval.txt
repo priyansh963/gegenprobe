@@ -1,0 +1,44 @@
+=== Part 1: faults on the tune letters pairs (catch rate = not passed as verified) ===
+  made-up quote        1.000 [1.000, 1.000]  (126/126)
+  wrong source         1.000 [1.000, 1.000]  (126/126)
+  swapped dates        1.000 [1.000, 1.000]  (116/116)
+  date missing         1.000 [1.000, 1.000]  (116/116)
+  wrong date           1.000 [1.000, 1.000]  (126/126)
+  wrong heading        1.000 [1.000, 1.000]  (126/126)
+  wrong answer         1.000 [1.000, 1.000]  (126/126)
+  negation stripped    1.000 [1.000, 1.000]  (22/22)
+
+=== Part 2: correct answers, nothing wrong (pass rate = share verified) ===
+  letters, key-labelled      0.960 [0.920, 1.000]  (72/75)
+       stopped 2x: the second reader says 'real conflict'
+       stopped 1x: the second reader says 'different context'
+  letters, policy-labelled   0.863 [0.765, 0.941]  (44/51)
+       stopped 7x: NLI sees a contradiction
+  hard pairs                 0.867 [0.767, 0.933]  (52/60)
+       stopped 5x: the second reader says 'real conflict'
+       stopped 3x: the second reader says 'no real difference'
+
+=== Part 2b: wrong answers on the hard pairs (no letters, so only the reader checks can catch them) ===
+  wrong answer           0.983 [0.950, 1.000]  (59/60)
+
+=== Part 3: the answers the rules reader really gives ===
+  letters, key-labelled      shown right  72  shown wrong  0  abstained right  3  abstained wrong  0   accuracy 1.000 -> 1.000 on the 72/75 shown
+  letters, policy-labelled   shown right  44  shown wrong  0  abstained right  7  abstained wrong  0   accuracy 1.000 -> 1.000 on the 44/51 shown
+  hard pairs                 shown right  52  shown wrong  1  abstained right  6  abstained wrong  1   accuracy 0.967 -> 0.981 on the 53/60 shown
+
+=== Part 4: which reader check earns its place? (answers from the rules reader; evidence checks always on) ===
+  letters, key-labelled
+     evidence only              shown wrong  0   abstained right  0   abstained wrong  0   shown 75/75
+     evidence + second reader   shown wrong  0   abstained right  3   abstained wrong  0   shown 72/75
+     evidence + NLI             shown wrong  0   abstained right  0   abstained wrong  0   shown 75/75
+     all checks                 shown wrong  0   abstained right  3   abstained wrong  0   shown 72/75
+  letters, policy-labelled
+     evidence only              shown wrong  0   abstained right  0   abstained wrong  0   shown 51/51
+     evidence + second reader   shown wrong  0   abstained right  0   abstained wrong  0   shown 51/51
+     evidence + NLI             shown wrong  0   abstained right  7   abstained wrong  0   shown 44/51
+     all checks                 shown wrong  0   abstained right  7   abstained wrong  0   shown 44/51
+  hard pairs
+     evidence only              shown wrong  2   abstained right  0   abstained wrong  0   shown 60/60
+     evidence + second reader   shown wrong  2   abstained right  6   abstained wrong  0   shown 54/60
+     evidence + NLI             shown wrong  1   abstained right  0   abstained wrong  1   shown 59/60
+     all checks                 shown wrong  1   abstained right  6   abstained wrong  1   shown 53/60
